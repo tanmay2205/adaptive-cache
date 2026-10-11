@@ -1,4 +1,4 @@
-ABOUT ME FOR THIS UNIT: I am a complete beginner. My operating system is [WINDOWS 10/11 | MAC | LINUX - EDIT THIS]. I have VS Code, Git, Python, Go and Docker installed (or tell me what is missing). I created the repo folder from a starter kit that already contains the folder structure and the docs files; the packet shows the repo tree. Explain every terminal command before I run it, and tell me what the output should look like.
+ABOUT ME FOR THIS UNIT: I am a complete beginner. My operating system is WINDOWS 11. I have VS Code, Git, Python, Go and Docker installed (or tell me what is missing). I created the repo folder from a starter kit that already contains the folder structure and the docs files; the packet shows the repo tree. Explain every terminal command before I run it, and tell me what the output should look like.
 Special note for Unit 0: it must also verify that the continuity files exist (docs/STATE.md, AMENDMENTS.md, decision-log.md, experiment-log.md, REFERENCES.md, results/KEY_RESULTS.md, results/ENVIRONMENT.md) and that tools/make_context_packet.py runs. Fill results/ENVIRONMENT.md with me.
 
 SESSION START
