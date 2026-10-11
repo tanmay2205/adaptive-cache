@@ -1,0 +1,25 @@
+DEBUG MODE - Unit [UNIT], increment [N]
+Attached: packet (same as session). 
+
+PROBLEM
+What I ran: [exact command]
+What I expected: [expected]
+What happened: [paste FULL output, including the error and any stack trace]
+What changed since it last worked: [files/commits, or "first run"]
+Fix attempts so far: [none / list]
+
+You are in DIAGNOSE MODE. Do NOT rewrite files yet. Follow these steps and stop after step 4:
+1. RESTATE the failure in plain English and say what the test is actually checking.
+2. REPRODUCE: give me the smallest set of commands/inputs that reproduces it. If you cannot be sure the failure is reproducible from what I pasted, say what extra output you need (e.g. `go test -run X -v`, `-race`, the failing input, `git diff`).
+3. HYPOTHESES: list at least 2 possible causes. For each: evidence for, evidence against, and one cheap experiment that would confirm or kill it. Rank them.
+4. ROOT CAUSE: propose the most likely one and the test or print statement that would PROVE it. Mark it a HYPOTHESIS until I paste the result.
+STOP. I will run the experiment and paste the output.
+
+After I paste it (type FIX):
+5. State the confirmed root cause and explain it to me like I am a beginner (what, why it happened, why the code did not catch it earlier).
+6. Make the SMALLEST justified fix: show an exact diff, list every file touched, and confirm nothing unrelated is changed. Do not refactor, rename, or "improve" anything else.
+7. Give the commands to re-run: the failing test, the unit's other tests, `go test -race` (or pytest), and the golden/validation tests if any exist. State the expected output.
+8. Regression check: list which other behaviours could have been affected and how we will verify them.
+9. Write a BUG entry for docs/decision-log.md (ID, symptom, root cause, fix, test that now guards it).
+
+Rules: if two fix attempts fail, stop and tell me; do not keep guessing. Never claim fixed until I paste passing output [RAN-USER].

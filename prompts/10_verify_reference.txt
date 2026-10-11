@@ -1,0 +1,2 @@
+VERIFY REFERENCE: [title/claim]
+Use web search. Report: exact title, authors, venue, year, URL. Tell me which parts you actually read (abstract only / full text). Give the status tag (VERIFIED-FULLTEXT / VERIFIED-ABSTRACT / UNVERIFIED). If you cannot find it, say so; do not reconstruct it from memory. Then give the entry in the REFERENCES.md row format.

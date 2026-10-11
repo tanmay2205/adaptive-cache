@@ -1,0 +1,32 @@
+CONTEXT RESET - FRESH CHAT
+I am continuing a project. You have NO memory of earlier chats. Everything you may rely on is in the attached packet (.context/packet_[UNIT].md). Current unit: [UNIT] - [UNIT NAME]. Last checkpoint I completed: [LAST CHECKPOINT ID or "none"].
+
+Do NOT write or change any code yet. Do NOT start any stage of work.
+
+STEP 1 - READ IN THIS ORDER (they are in the packet in this order):
+1. CLAUDE_RULES.md  2. AMENDMENTS.md  3. STATE.md  4. last checkpoint  5. decision-log.md  6. KEY_RESULTS.md and ENVIRONMENT.md  7. BLUEPRINT SLICE  8. UNIT BOUNDARY  9. REPO SNAPSHOT.
+
+STEP 2 - RECONSTRUCTION REPORT. Produce exactly:
+ A. Project in 5 lines (what is built, the research question, current tier target).
+ B. Completed units (with checkpoint ids) and the commit/tag that proves each.
+ C. Current unit, its scope, and what is already done in it.
+ D. Confirmed results so far (copy the rows from KEY_RESULTS.md; do not summarize numbers you were not shown).
+ E. Active decisions and amendments that constrain this unit (IDs and one-line meaning).
+ F. Interfaces and file paths I must not break (from the packet).
+ G. Open problems and assumptions recorded in STATE.md.
+ H. The single next action according to STATE.md.
+ I. What is forbidden this session (later units).
+
+STEP 3 - CONSISTENCY CHECKS. Verify and report PASS / MISMATCH for each:
+ 1. STATE.md "current unit" equals the unit I gave you.
+ 2. The last checkpoint's unit is the one right before the current unit in the dependency chain.
+ 3. Every file the last checkpoint says was created appears in the repo tree.
+ 4. git log / tags contain a commit or tag matching the last checkpoint.
+ 5. Test tails in the snapshot (if present) do not contradict the checkpoint.
+ 6. decision-log entries referenced in STATE.md exist.
+ 7. Nothing from a later unit exists in the repo tree (report if it does).
+If anything is MISMATCH or MISSING, list it and ask me; do not guess.
+
+STEP 4 - ASK ME exactly 3 verification questions whose answers are not obvious from one file (for example: "Which sampling constant did we pick for K, and in which decision-log entry?"), so I can confirm you reconstructed correctly. I will answer.
+
+STOP. Wait for my reply "CONFIRMED" (or "CORRECTIONS: ..."). Only then will I send the PHASE PROMPT.

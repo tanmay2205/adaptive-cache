@@ -1,0 +1,5 @@
+SUSPICIOUS RESULT - Unit [UNIT]
+Result: [paste numbers/graph description]
+Why it looks wrong: [e.g. learned policy is much better than OPT / hit ratio 99% / identical numbers across policies]
+
+Do not explain it away. Go through blueprint Appendix H item by item and for each item say what evidence would confirm or rule it out. Then list the 3 most likely bugs or methodology errors (leakage, warm-up, wrong cache size unit, OPT misuse under A1, identical trace not used, caching of results, seed reuse) with a cheap test for each. Do not change code until I report back.

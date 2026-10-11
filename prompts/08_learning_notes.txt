@@ -1,0 +1,14 @@
+LEARNING NOTES - Unit [UNIT] ([UNIT NAME])
+Attached: docs/checkpoints/phase-[UNIT].md and the code files I list below: [paths].
+Use only what is in the checkpoint and those files; do not add facts that are not there.
+
+Write these 7 sections. Use plain simple English. Define terms. Each section must be accurate to what we actually built and measured.
+1. BEGINNER EXPLANATION (<=200 words, with the shop analogy; no jargon).
+2. TECHNICAL EXPLANATION (what was built, data structures, algorithms, complexity, concurrency model, interfaces, design decisions and the alternatives we rejected, with the decision-log ids).
+3. INTERVIEW EXPLANATION (a 90-second spoken answer for "tell me about this part of your project", then a 5-minute version with a whiteboard sketch described step by step; mention one bug found/fixed or one measured trade-off).
+4. RESEARCH EXPLANATION (which hypothesis this relates to, what the evidence shows and does NOT show, limitations, threats to validity, how it relates to prior work in REFERENCES.md).
+5. LIKELY VIVA QUESTIONS (10, increasing difficulty, each with a model answer in 3-5 lines and the follow-up an examiner might ask).
+6. LIKELY PLACEMENT QUESTIONS (10: DSA/coding, system design, concurrency, ML, behavioural; model answers; indicate which are directly based on this unit).
+7. QUESTIONS I MUST BE ABLE TO ANSWER WITHOUT ASSISTANCE (12 questions, answers hidden under "ANSWER KEY" at the end).
+
+Finish with a 5-line CHEAT SHEET of numbers and facts from our own results that I should memorise (only from KEY_RESULTS).

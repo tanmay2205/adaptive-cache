@@ -1,0 +1,35 @@
+CHECKPOINT - Unit [UNIT] ([UNIT NAME]), blueprint Phase [PHASE NUMBER]
+
+EVIDENCE (pasted by me; this is the ONLY basis for PASS):
+--- commands I ran and their full output ---
+[PASTE: go test ./... -race, pytest, benchmarks, validation vs libCacheSim, experiment commands, etc.]
+--- git state ---
+[PASTE: git status --short ; git log --oneline -10 ; git diff --stat HEAD~N]
+--- environment ---
+[PASTE or "unchanged since results/ENVIRONMENT.md"]
+
+You must NEVER mark anything PASS unless it is backed by evidence above or a [RAN-SANDBOX] output you show. Any criterion without evidence is UNVERIFIED and counts as FAIL.
+
+Produce the following, each in its own fenced block with its destination path as the header:
+
+1. docs/checkpoints/phase-[UNIT].md containing, in this order:
+   - Unit and blueprint phase; date; commit hash/tag
+   - Implementation summary (<=15 lines)
+   - Files created / modified (paths, one-line purpose each)
+   - Architecture changes (interfaces, schemas, data flow) or "none"
+   - Commands executed and the ACTUAL results (quote the key lines)
+   - Benchmark / experiment results with environment and file paths of raw CSVs, or "n/a"
+   - EXIT CRITERIA TABLE: criterion | PASS / FAIL / UNVERIFIED | evidence pointer
+   - Verdict: UNIT PASSED only if every criterion is PASS; else UNIT NOT PASSED + what is missing
+   - Unresolved problems; assumptions; decisions made (IDs); deviations from blueprint (amendment IDs)
+   - Research implications (what this does to H1-H5, what claims are now supported, which are not)
+   - 5 interview questions and 5 viva questions this unit makes me ready for
+   - Concepts I learned; what I should be able to explain without Claude
+   - Exact next unit; exact information to carry into the next session
+2. docs/STATE.md - a full replacement (<=60 lines) in the format already used.
+3. docs/decision-log.md - new entries to append (ID, date, unit, decision, options, reason, evidence).
+4. results/KEY_RESULTS.md - new rows only (metric, value, workload, cache size, command, commit, evidence file, claim status SUPPORTED / WEAK / UNSUPPORTED).
+5. docs/AMENDMENTS.md - any proposed amendment, marked PROPOSED (I decide).
+6. The git commit message and tag command (`phase-[UNIT]`).
+
+Then list "THINGS I MUST DO BEFORE THE NEXT SESSION" (save files, commit, tag). Do not start the next unit.

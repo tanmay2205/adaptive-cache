@@ -1,0 +1,3 @@
+DRIFT AUDIT
+Attached: packet for the current unit + docs/checkpoints/*.md (all).
+Compare what has been built (checkpoints, repo tree) to the blueprint's Phase list and Appx D. Report: (1) tasks listed in passed units that no checkpoint shows as done, (2) files in the repo not justified by the blueprint or a decision, (3) interfaces whose actual shape differs from blueprint 3.3 / 3.4, (4) amendments not reflected in AMENDMENTS.md, (5) claims in KEY_RESULTS with weak or missing evidence, (6) the current tier target and whether it is still reachable. No code changes.

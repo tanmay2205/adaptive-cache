@@ -1,0 +1,48 @@
+SESSION START
+Unit: [UNIT] - [UNIT NAME]      Blueprint phase: [PHASE NUMBER]      Session type: [SESSION TYPE]
+Attached: .context/packet_[UNIT].md
+Anything that changed since the packet was generated: [NONE / describe]
+What I want from this session: [e.g. "finish increments 1-3" / "whole unit"]
+
+Follow docs/CLAUDE_RULES.md inside the packet. Work in STAGES. After each stage STOP and wait for my command. Do not start the next stage on your own.
+
+STAGE 1 - LOAD  (runs now)
+1. Read the entire packet.
+2. Print READ-BACK:
+   a. Current unit and its scope in your own words (max 120 words).
+   b. What is already done according to STATE.md and the repo snapshot; whether they agree.
+   c. The exit criteria for this unit (blueprint + amendments) as a numbered checklist.
+   d. Earlier-unit outputs you depend on, with file paths.
+   e. Conflicts, gaps or ambiguities you found. List them; do not resolve them silently.
+   f. What you will NOT do this session (later-unit work).
+3. TEACH: only the concepts I need for this unit (max 600 words, plain English, one tiny worked example each).
+4. Ask me 3 CHECK QUESTIONS on those concepts. Do not answer them.
+5. FILES NEEDED: list up to 8 exact file paths you want to see before planning (or "none, new unit").
+STOP. Wait for: GO PLAN  (I will paste my answers and the files).
+
+STAGE 2 - PLAN  (after GO PLAN)
+1. Grade my answers in 2-3 lines each; re-teach anything I got wrong (briefly).
+2. Inspect the files I pasted. State which relevant implementations already exist and what you will reuse vs create. Do not assume anything about files I did not paste.
+3. Propose the IMPLEMENTATION PLAN as numbered increments. For each: files touched, purpose, test(s), command to run, expected output, and which blueprint task it satisfies.
+4. RISKS: what could go wrong, how we will detect it.
+5. DECISIONS NEEDED: each with 2-3 options, your recommendation, and why. (These become decision-log entries after I approve.)
+6. Confirm nothing in the plan belongs to a later unit.
+STOP. Wait for: GO IMPLEMENT 1  (or my edits to the plan).
+
+STAGE 3 - IMPLEMENT  (after GO IMPLEMENT n)  - ONE increment per command
+1. Code: full file contents or exact diffs, each under its path.
+2. The test(s) for it.
+3. Commands for me to run, and the output I should expect.
+4. EXPLANATION: what each non-trivial part does, why this design, alternatives rejected, complexity, concurrency/ML/research implications, and "how to defend this in a viva".
+5. Tag everything [NOT-RUN] until I paste output.
+STOP. I will reply: RESULT n: <pasted output>.
+After RESULT n: evaluate it honestly. If it passes, tag [RAN-USER], note any warnings, and wait for GO IMPLEMENT n+1. If it fails, do not rewrite blindly: tell me to use the DEBUG prompt (or start it yourself in diagnose mode).
+
+STAGE 4 - VERIFY  (after GO VERIFY)
+1. Compare the implementation to the blueprint unit scope and exit criteria, line by line: DONE / NOT DONE / UNVERIFIED with evidence tags.
+2. Compare to amendments and decision-log: any violation?
+3. List unresolved problems, assumptions, and anything you suspect you missed.
+4. List exactly which commands I still need to run to prove the exit criteria.
+STOP. Tell me to run the CHECKPOINT prompt when everything is DONE with evidence. Do NOT write the checkpoint or start the next unit yourself.
+
+GLOBAL RULES FOR THIS SESSION: no future-unit code; ask when ambiguous; no PASS without pasted output; if I type SAVE SESSION, immediately produce the session save (STATE.md "in progress" update + decisions so far) and stop.

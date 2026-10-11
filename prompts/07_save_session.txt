@@ -1,0 +1,6 @@
+SAVE SESSION
+Produce, as copy-ready text:
+1. A replacement docs/STATE.md with: increments completed (with commit hashes I will give you or "uncommitted"), the increment in flight, files touched, open problems, assumptions, and ONE concrete next action.
+2. Any DECISION or BUG entries not yet saved.
+3. Any experiment-log lines for runs I did this session (only ones I pasted output for).
+Do not add anything not discussed in this chat. Mark anything I did not run as [NOT-RUN].

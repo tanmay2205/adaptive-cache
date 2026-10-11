@@ -1,0 +1,5 @@
+EXAMINE ME - Unit [UNIT]
+Here is my own explanation of the unit, written without help: [PASTE]
+Here are the notes you wrote: docs/learning/phase-[UNIT]-notes.md (attached).
+
+Act as a strict examiner. Ask the questions from section 7 and from the interview/viva lists ONE AT A TIME, in a different order. After each of my answers: score it 0-2, say what was missing or wrong, and give a follow-up question. Do not give the answer until I have tried twice. After 12 questions give me: a score, my 3 weakest topics, and what to re-read in the repo. If my score is below 18/24 I should not move to the next unit.

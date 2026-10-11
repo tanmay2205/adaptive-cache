@@ -1,0 +1,3 @@
+CLAIM AUDIT
+I attach results/KEY_RESULTS.md and docs/REFERENCES.md. List every sentence in the draft below that makes a factual, performance, novelty or causal claim. For each: the claim, its evidence pointer (row in KEY_RESULTS or reference id), strength (SUPPORTED / WEAK / UNSUPPORTED), and a safer wording if not fully supported. Flag every use of "first", "novel", "outperforms", "state of the art", "robust", "scalable". Do not add claims.
+[PASTE DRAFT]
