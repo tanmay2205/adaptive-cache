@@ -1,9 +1,18 @@
 # ENVIRONMENT (fill in during Unit 0; update when it changes)
-CPU model / cores: 
-RAM: 
-OS: 
-Go version: 
-Python version: 
-Docker version / limits: 
-Other load on machine while benchmarking: 
-Date: 
+CPU model / cores: AMD Ryzen 7 7840HS w/ Radeon 780M Graphics; 8 physical cores, 16 logical processors
+RAM: 15.3 GiB installed, as reported by Windows (TotalPhysicalMemory divided by 1GB in PowerShell)
+OS: Microsoft Windows 11 Home Single Language, version 10.0.26300, build 26300 (the cmd banner showed 10.0.26300.9550)
+Go version: go1.27.2 windows/amd64; C compiler used for cgo and the race detector: MSYS2 UCRT64 gcc 16.2.0 (Rev5), selected with go env -w CC
+Python version: 3.13.7 (project venv in .venv); pip 25.2; pandas 3.0.6; matplotlib 3.11.2; numpy 2.5.4
+Docker version / limits: Docker 28.3.3 (build 980b856), Docker Desktop; engine VM reports 16 CPUs and MemTotal 7946301440 bytes (about 7.4 GiB)
+Other load on machine while benchmarking: NOT YET MEASURED. No benchmark has been run in Unit 0. Working snapshot on 2026-10-18 with VS Code, Chrome and Docker Desktop open (largest memory users: vmmemWSL 2315 MB, Code 736 MB, dwm 631 MB, chrome 319 MB and 306 MB). Rule: re-check and re-record this field before every benchmark run (amendment A6).
+Date: 2026-10-18
+
+## Notes (added in Unit 0)
+- Git 2.45.2.windows.1; core.autocrlf is true.
+- Shell used in the VS Code terminal: PowerShell.
+- Power plan: Balanced (powercfg). Plugged in or on battery: not recorded in Unit 0.
+- Docker Desktop observation: twice (Unit 0 increments 1 and 9) the first docker command failed with "cannot find the file specified" for the engine pipe and the next attempt worked. Cause not confirmed; hypothesis: the engine was not ready yet.
+- Docker limits describe the Linux VM that Docker Desktop uses, not the whole laptop.
+- Performance numbers (latency, throughput, CPU, memory) count only if the builder ran the commands and pasted the output, with at least 5 repetitions for system runs and this file current (amendment A6).
+- The race detector needs the 64-bit gcc above; the go env -w CC setting is stored outside the repo, so other machines need their own 64-bit gcc (decision-log D-017).
