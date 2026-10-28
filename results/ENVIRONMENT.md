@@ -15,4 +15,6 @@ Date: 2026-10-18
 - Docker Desktop observation: twice (Unit 0 increments 1 and 9) the first docker command failed with "cannot find the file specified" for the engine pipe and the next attempt worked. Cause not confirmed; hypothesis: the engine was not ready yet.
 - Docker limits describe the Linux VM that Docker Desktop uses, not the whole laptop.
 - Performance numbers (latency, throughput, CPU, memory) count only if the builder ran the commands and pasted the output, with at least 5 repetitions for system runs and this file current (amendment A6).
-- The race detector needs the 64-bit gcc above; the go env -w CC setting is stored outside the repo, so other machines need their own 64-bit gcc (decision-log D-017).
+- Race detector (decision-log D-017, D-023, D-024): needs the 64-bit MSYS2 gcc, chosen with go env -w CC (stored outside the repo). Go's cgo build fails with cgo.exe exit status 2 when C:\Program Files\Git\mingw64\bin comes before C:\msys64\ucrt64\bin on the PATH. Fix in use: VS Code user setting terminal.integrated.env.windows with PATH = C:\\msys64\\ucrt64\\bin;${env:PATH}. Race tests must be run from a VS Code terminal; plain cmd still fails. Mechanism not proven.
+- Other machines need their own 64-bit gcc and the same PATH order.
+- VS Code terminals run Set-ExecutionPolicy -Scope Process RemoteSigned and the .venv Activate.ps1 when they open (likely the Python extension; not confirmed), so python in those terminals is the venv Python.
