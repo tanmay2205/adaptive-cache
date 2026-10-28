@@ -6,8 +6,7 @@ Go version: go1.27.2 windows/amd64; C compiler used for cgo and the race detecto
 Python version: 3.13.7 (project venv in .venv); pip 25.2; pandas 3.0.6; matplotlib 3.11.2; numpy 2.5.4
 Docker version / limits: Docker 28.3.3 (build 980b856), Docker Desktop; engine VM reports 16 CPUs and MemTotal 7946301440 bytes (about 7.4 GiB)
 Other load on machine while benchmarking: NOT YET MEASURED. No benchmark has been run in Unit 0. Working snapshot on 2026-10-18 with VS Code, Chrome and Docker Desktop open (largest memory users: vmmemWSL 2315 MB, Code 736 MB, dwm 631 MB, chrome 319 MB and 306 MB). Rule: re-check and re-record this field before every benchmark run (amendment A6).
-Date: 2026-10-18
-
+Date: 2026-10-28 (last updated; fields first filled 2026-10-18)
 ## Notes (added in Unit 0)
 - Git 2.45.2.windows.1; core.autocrlf is true.
 - Shell used in the VS Code terminal: PowerShell.

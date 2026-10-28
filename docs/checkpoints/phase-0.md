@@ -1,4 +1,4 @@
-# docs/checkpoints/phase-0.md
+> POST-TAG UPDATE 2026-10-28 (supersedes the Tag line, criterion 9b and the Verdict below, which are the text as of the checkpoint commit): git tag --list shows phase-0; git rev-parse --short phase-0 = 0875cca; git log shows "(HEAD -> main, tag: phase-0)" on 0875cca [RAN-USER]. Criterion 9b: PASS. VERDICT: UNIT PASSED, 12 of 12 criteria PASS with evidence. Remaining non-blocking items are under Unresolved problems. The learning gate (protocol 11.1, steps 8 and 9) is still pending.
 
 # CHECKPOINT: Unit 0 (Environment and fundamentals), blueprint Phase 0
 Date: 2026-10-28
