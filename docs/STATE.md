@@ -4,7 +4,7 @@ Tier target: 2 (decide later; Tier 1 is the guaranteed minimum)
 Last completed unit: 1 - Literature review and experiment protocol (docs/checkpoints/phase-1.md). Verdict: PASSED WITH ONE OWNER WAIVER (criterion 7); tags verified 2026-12-08.. Before it: Unit 0 (tag phase-0 on 0875cca, exam 22/24)
 Current unit: 2 - Workloads and traces (blueprint Phase 2), autonomous mode (A9)
 Next unit: 2 - Workloads and traces (blueprint Phase 2)     Status: gate WAIVED by the owner 2026-12-08 (D-044); the waived items are DEBT, not a pass
-In progress: Unit 2 increments (see git log '2 inc'); inc 1 trace format, inc 2 params + W1 W2, inc 3 W3-W6, inc 4 W7-W9 + generate CLI, inc 5 stats script, inc 6 MurmurHash3 sampling, inc 7 real-trace loaders (R2 R3 format UNVERIFIED) done
+In progress: Unit 2 inc 8 (paused 2026-12-08, usage limit). Done: inc 1-7 + 8a (pre-registered checks). Full-size W1-W9 generated twice into data/workloads/run1 and run2; all 9 hashes seen so far match (log docs/evidence/unit2/inc8_generate_and_stats.txt); stats run was still in progress
 GitHub: remote origin https://github.com/tanmay2205/adaptive-cache (public), branch main. Rules (D-031): commit after every increment; push in batches when the assistant says a push is due; never force-push or rewrite history; if a push is rejected stop and paste the error; paper PDFs and long quotes are never committed; sign-in is done by the user in the browser
 Frozen documents: docs/protocol.md at tag protocol-v1 (any change is a DEVIATION, protocol Section 17). Interfaces frozen: none yet (blueprint 3.3 and 3.4 are the plan)
 Key decisions in force: Part 1D (D-001 to D-011) plus D-012 to D-051   Amendments in force: A1-A7, A9 autonomous mode (A8 PROPOSED, owner decides)
@@ -24,4 +24,4 @@ Assumptions: shell is PowerShell; dates from Get-Date; fallback heuristic S3-FIF
 Environment: results/ENVIRONMENT.md (Date 2026-10-28), unchanged in Unit 1; Go 1.27.2, Python 3.13.7 (.venv), Docker 28.3.3
 Machine-local setup (not in repo): VS Code user setting terminal.integrated.env.windows; go env CC=C:\msys64\ucrt64\bin\gcc.exe
 Carry into Unit 2: docs/checkpoints/phase-1.md, this file, `git tag --list` output, protocol Sections 5 and 6, packet from `python tools/make_context_packet.py --unit 2`
-NEXT ACTION (single, concrete): finish the "things I must do" list from the Unit 1 checkpoint, then retry criterion 7 and sit the exam, then run `python tools/make_context_packet.py --unit 2` and start Unit 2 in a new session
+NEXT ACTION (single, concrete): confirm the inc 8 log finished, then run `python -m sim.workloads.check_unit2 docs/evidence/unit2/inc8_generate_and_stats.txt results/workloads/stats data/workloads/run1`, save its output to docs/evidence/unit2/, commit, write docs/workloads.md and docs/learning/unit-2-study-bank.md, then VERIFY and stop for the owner. Open: choose R1 cluster / R2 volume / R3 file; R2 R3 formats UNVERIFIED (D-051); downloads NOT-RUN
