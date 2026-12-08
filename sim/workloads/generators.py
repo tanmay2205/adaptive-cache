@@ -143,3 +143,111 @@ def gen_w6(seed: int = P.SEED, n: int = P.N_REQUESTS, universe: int = P.UNIVERSE
         for pos, r in zip(hit.tolist(), ranks.tolist()):
             keys[pos] = f"v{b}_{r}"
     return uniform_lines(keys)
+
+
+# ---------------------------------------------------------------- W7 to W9
+
+def _w7_key(kid: int) -> str:
+    x, t = divmod(kid, 3)
+    return (f"p{x}", f"p{x}_rev", f"p{x}_rec")[t]
+
+
+def w7_sequence(seed: int = P.SEED, n: int = P.N_REQUESTS,
+                products: int = P.W7_PRODUCTS, alpha: float = P.W7_PRODUCT_ALPHA,
+                active: int = P.W7_ACTIVE_SESSIONS, p1: float = P.W7_P1_REVIEWS,
+                p2: float = P.W7_P2_RECS, p_end: float = P.W7_P_END,
+                noise: float = P.W7_NOISE) -> tuple[list[int], list[int]]:
+    """Return (session numbers, key ids) for W7. Key id = 3*product + type,
+    type 0 = product page, 1 = reviews, 2 = recommendations."""
+    rng = rng_for("W7", seed)
+    perm = rng.permutation(products)
+    prod_pool = perm[zipf_ranks(rng, products, alpha, n)].tolist()
+    slot = rng.integers(0, active, size=n).tolist()
+    is_noise = (rng.random(n) < noise).tolist()
+    noise_key = rng.integers(0, 3 * products, size=n).tolist()
+    u_step = rng.random(n).tolist()
+    u_end = rng.random(n).tolist()
+    sess_of = list(range(active))          # session number held by each slot
+    state = [0] * active                   # 0 product, 1 reviews, 2 recs
+    prod = [0] * active
+    next_sess, ptr = active, 0
+    sessions, kids = [], []
+    for i in range(n):
+        s = slot[i]
+        sessions.append(sess_of[s])
+        if is_noise[i]:
+            kids.append(noise_key[i])
+            continue
+        st = state[s]
+        if st == 0:
+            prod[s] = prod_pool[ptr]
+            ptr += 1
+            kids.append(3 * prod[s])
+            go_on = u_step[i] < p1
+        elif st == 1:
+            kids.append(3 * prod[s] + 1)
+            go_on = u_step[i] < p2
+        else:
+            kids.append(3 * prod[s] + 2)
+            go_on = False
+        if go_on:
+            state[s] = st + 1
+        else:
+            state[s] = 0
+            if u_end[i] < p_end:
+                sess_of[s] = next_sess
+                next_sess += 1
+    return sessions, kids
+
+
+def gen_w7(seed: int = P.SEED, n: int = P.N_REQUESTS, **kw) -> Iterator[str]:
+    sessions, kids = w7_sequence(seed=seed, n=n, **kw)
+    return uniform_lines([_w7_key(k) for k in kids], [f"u{s}" for s in sessions])
+
+
+def object_sizes_costs(rng: np.random.Generator, n_objects: int) -> tuple[list[int], list[float]]:
+    """Per-object size (log-normal, clipped) and miss cost (class draw), in id order.
+    Size and cost are drawn independently of each other and of popularity."""
+    raw = rng.lognormal(mean=np.log(P.W8_SIZE_MEDIAN), sigma=P.W8_SIZE_SIGMA, size=n_objects)
+    sizes = np.clip(np.rint(raw), P.W8_SIZE_MIN, P.W8_SIZE_MAX).astype(np.int64)
+    values = [c for c, _ in P.W8_COST_CLASSES]
+    shares = [s for _, s in P.W8_COST_CLASSES]
+    costs = rng.choice(values, size=n_objects, p=shares)
+    return sizes.tolist(), costs.tolist()
+
+
+def _sized_lines(keys, kids, sizes, costs, sessions=None) -> Iterator[str]:
+    for i, (k, kid) in enumerate(zip(keys, kids)):
+        s = "-" if sessions is None else sessions[i]
+        yield f"{i},{s},{k},GET,{sizes[kid]},{costs[kid]:.3f}\n"
+
+
+def gen_w8(seed: int = P.SEED, n: int = P.N_REQUESTS, universe: int = P.UNIVERSE,
+           alpha: float = P.W8_ALPHA) -> Iterator[str]:
+    """W8 Zipf(alpha) with per-object log-normal size and class-based miss cost."""
+    rng = rng_for("W8", seed)
+    perm = rng.permutation(universe)
+    kids = perm[zipf_ranks(rng, universe, alpha, n)].tolist()
+    sizes, costs = object_sizes_costs(rng_for("W8", seed, 1), universe)
+    return _sized_lines((f"k{k}" for k in kids), kids, sizes, costs)
+
+
+def gen_w9(seed: int = P.SEED, n: int = P.N_REQUESTS,
+           products: int = P.W7_PRODUCTS, **kw) -> Iterator[str]:
+    """W9 = the W7 request sequence (same seed) with W8-style sizes and costs."""
+    sessions, kids = w7_sequence(seed=seed, n=n, products=products, **kw)
+    sizes, costs = object_sizes_costs(rng_for("W9", seed, 1), 3 * products)
+    return _sized_lines([_w7_key(k) for k in kids], kids, sizes, costs,
+                        [f"u{s}" for s in sessions])
+
+
+def catalogue(seed: int = P.SEED) -> dict:
+    """Name -> zero-argument callable producing the full-size workload."""
+    cat = {f"W1_zipf_a{a}": (lambda a=a: gen_w1(a, seed)) for a in P.W1_ALPHAS}
+    cat.update({
+        "W2_uniform": lambda: gen_w2(seed), "W3_loop": lambda: gen_w3(seed),
+        "W4_scan": lambda: gen_w4(seed), "W5_shift": lambda: gen_w5(seed),
+        "W6_burst": lambda: gen_w6(seed), "W7_session": lambda: gen_w7(seed),
+        "W8_sizecost": lambda: gen_w8(seed), "W9_session_sizecost": lambda: gen_w9(seed),
+    })
+    return cat

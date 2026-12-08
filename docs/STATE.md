@@ -4,7 +4,7 @@ Tier target: 2 (decide later; Tier 1 is the guaranteed minimum)
 Last completed unit: 1 - Literature review and experiment protocol (docs/checkpoints/phase-1.md). Verdict: PASSED WITH ONE OWNER WAIVER (criterion 7); tags verified 2026-12-08.. Before it: Unit 0 (tag phase-0 on 0875cca, exam 22/24)
 Current unit: 2 - Workloads and traces (blueprint Phase 2), autonomous mode (A9)
 Next unit: 2 - Workloads and traces (blueprint Phase 2)     Status: gate WAIVED by the owner 2026-12-08 (D-044); the waived items are DEBT, not a pass
-In progress: Unit 2 increments (see git log '2 inc'); inc 1 trace format, inc 2 params + W1 W2, inc 3 W3-W6 done
+In progress: Unit 2 increments (see git log '2 inc'); inc 1 trace format, inc 2 params + W1 W2, inc 3 W3-W6, inc 4 W7-W9 + generate CLI done
 GitHub: remote origin https://github.com/tanmay2205/adaptive-cache (public), branch main. Rules (D-031): commit after every increment; push in batches when the assistant says a push is due; never force-push or rewrite history; if a push is rejected stop and paste the error; paper PDFs and long quotes are never committed; sign-in is done by the user in the browser
 Frozen documents: docs/protocol.md at tag protocol-v1 (any change is a DEVIATION, protocol Section 17). Interfaces frozen: none yet (blueprint 3.3 and 3.4 are the plan)
 Key decisions in force: Part 1D (D-001 to D-011) plus D-012 to D-048   Amendments in force: A1-A7, A9 autonomous mode (A8 PROPOSED, owner decides)
