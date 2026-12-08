@@ -1,0 +1,40 @@
+Tue Dec  8 18:08:53 IST 2026
+W1_zipf_a0.6  2000000  b4e023f96e224e1bd4af6eb552e36e0af32a8eee0c894ac18e2c6b14a5febf38  data/workloads/run1\W1_zipf_a0.6_seed0.csv
+W1_zipf_a0.8  2000000  4e3390a0fe3a511202421ce2de79f7a1aadd0da2ac271e7ba2d943b6494bfa1c  data/workloads/run1\W1_zipf_a0.8_seed0.csv
+W1_zipf_a1.0  2000000  91e1d663b4bc15f79910bb8a8c90d878d232d0010506c6495b750b077922088c  data/workloads/run1\W1_zipf_a1.0_seed0.csv
+W1_zipf_a1.2  2000000  73896486b58f6e9544d5c4f3f79b4c5e89e1700e6fe786089d1b16198c3e6164  data/workloads/run1\W1_zipf_a1.2_seed0.csv
+W2_uniform  2000000  f4504f4932d56be399174026611502dc6968906fe8fb1c3e50b9cee6b4d5143b  data/workloads/run1\W2_uniform_seed0.csv
+W3_loop  2000000  359a8eb8c925b3054757496869f48be80eb41f1e9774b4cc6eb2c5602f13eed1  data/workloads/run1\W3_loop_seed0.csv
+W4_scan  2000000  ec00034a6d995ff16a516a84cce438af5baf7c1daef4261a64b67c1a32277036  data/workloads/run1\W4_scan_seed0.csv
+W5_shift  2000000  a9c2dacf194f31f6cbb7a92b0f2bd7b398e83170c8e85d7ad30ce2b051349d45  data/workloads/run1\W5_shift_seed0.csv
+W6_burst  2000000  ff9b18764fb4b4a8aae8e0baab6702ceec556487c2b47abf67101a30d8284247  data/workloads/run1\W6_burst_seed0.csv
+W7_session  2000000  022c63535f16679df8f0df3fb0112f69008bf9e8d94f81b99cad63dd69bd3859  data/workloads/run1\W7_session_seed0.csv
+W8_sizecost  2000000  20c6b7cb96b6420c9d44b5b9f422a4fbf188fb51517b52e4dc65310d01c7b9e6  data/workloads/run1\W8_sizecost_seed0.csv
+W9_session_sizecost  2000000  e0e079f22b14dbd4ee68ef0c546021cb25ecf4a113449121af531d54e0f5de08  data/workloads/run1\W9_session_sizecost_seed0.csv
+Tue Dec  8 18:09:16 IST 2026
+W1_zipf_a0.6  2000000  b4e023f96e224e1bd4af6eb552e36e0af32a8eee0c894ac18e2c6b14a5febf38  data/workloads/run2\W1_zipf_a0.6_seed0.csv
+W1_zipf_a0.8  2000000  4e3390a0fe3a511202421ce2de79f7a1aadd0da2ac271e7ba2d943b6494bfa1c  data/workloads/run2\W1_zipf_a0.8_seed0.csv
+W1_zipf_a1.0  2000000  91e1d663b4bc15f79910bb8a8c90d878d232d0010506c6495b750b077922088c  data/workloads/run2\W1_zipf_a1.0_seed0.csv
+W1_zipf_a1.2  2000000  73896486b58f6e9544d5c4f3f79b4c5e89e1700e6fe786089d1b16198c3e6164  data/workloads/run2\W1_zipf_a1.2_seed0.csv
+W2_uniform  2000000  f4504f4932d56be399174026611502dc6968906fe8fb1c3e50b9cee6b4d5143b  data/workloads/run2\W2_uniform_seed0.csv
+W3_loop  2000000  359a8eb8c925b3054757496869f48be80eb41f1e9774b4cc6eb2c5602f13eed1  data/workloads/run2\W3_loop_seed0.csv
+W4_scan  2000000  ec00034a6d995ff16a516a84cce438af5baf7c1daef4261a64b67c1a32277036  data/workloads/run2\W4_scan_seed0.csv
+W5_shift  2000000  a9c2dacf194f31f6cbb7a92b0f2bd7b398e83170c8e85d7ad30ce2b051349d45  data/workloads/run2\W5_shift_seed0.csv
+W6_burst  2000000  ff9b18764fb4b4a8aae8e0baab6702ceec556487c2b47abf67101a30d8284247  data/workloads/run2\W6_burst_seed0.csv
+W7_session  2000000  022c63535f16679df8f0df3fb0112f69008bf9e8d94f81b99cad63dd69bd3859  data/workloads/run2\W7_session_seed0.csv
+W8_sizecost  2000000  20c6b7cb96b6420c9d44b5b9f422a4fbf188fb51517b52e4dc65310d01c7b9e6  data/workloads/run2\W8_sizecost_seed0.csv
+W9_session_sizecost  2000000  e0e079f22b14dbd4ee68ef0c546021cb25ecf4a113449121af531d54e0f5de08  data/workloads/run2\W9_session_sizecost_seed0.csv
+Tue Dec  8 18:09:38 IST 2026
+W1_zipf_a0.6_seed0: requests=2000000 unique=734815 ohw=0.415 alpha=0.598
+W1_zipf_a0.8_seed0: requests=2000000 unique=584010 ohw=0.511 alpha=0.801
+W1_zipf_a1.0_seed0: requests=2000000 unique=342403 ohw=0.621 alpha=1.000
+W1_zipf_a1.2_seed0: requests=2000000 unique=128779 ohw=0.681 alpha=1.200
+W2_uniform_seed0: requests=2000000 unique=864607 ohw=0.313 alpha=0.061
+W3_loop_seed0: requests=2000000 unique=224720 ohw=0.890 alpha=-0.000
+W4_scan_seed0: requests=2000000 unique=420000 ohw=0.952 alpha=0.035
+W5_shift_seed0: requests=2000000 unique=491695 ohw=0.572 alpha=0.930
+W6_burst_seed0: requests=2000000 unique=562760 ohw=0.525 alpha=0.801
+W7_session_seed0: requests=2000000 unique=276543 ohw=0.170 alpha=0.781
+W8_sizecost_seed0: requests=2000000 unique=584200 ohw=0.511 alpha=0.801
+W9_session_sizecost_seed0: requests=2000000 unique=276543 ohw=0.170 alpha=0.781
+Tue Dec  8 18:12:09 IST 2026

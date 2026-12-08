@@ -7,7 +7,7 @@ Next unit: 2 - Workloads and traces (blueprint Phase 2)     Status: gate WAIVED 
 In progress: Unit 2 inc 8 (paused 2026-12-08, usage limit). Done: inc 1-7 + 8a (pre-registered checks). Full-size W1-W9 generated twice into data/workloads/run1 and run2; all 9 hashes seen so far match (log docs/evidence/unit2/inc8_generate_and_stats.txt); stats run was still in progress
 GitHub: remote origin https://github.com/tanmay2205/adaptive-cache (public), branch main. Rules (D-031): commit after every increment; push in batches when the assistant says a push is due; never force-push or rewrite history; if a push is rejected stop and paste the error; paper PDFs and long quotes are never committed; sign-in is done by the user in the browser
 Frozen documents: docs/protocol.md at tag protocol-v1 (any change is a DEVIATION, protocol Section 17). Interfaces frozen: none yet (blueprint 3.3 and 3.4 are the plan)
-Key decisions in force: Part 1D (D-001 to D-011) plus D-012 to D-051   Amendments in force: A1-A7, A9 autonomous mode (A8 PROPOSED, owner decides)
+Key decisions in force: Part 1D (D-001 to D-011) plus D-012 to D-052   Amendments in force: A1-A7, A9 autonomous mode (A8 PROPOSED, owner decides)
 Confirmed results (pointers): none. Unit 1 ran no experiments; every number from papers is Author-reported
 Protocol facts Unit 2 must follow: real traces R1 Twitter, R2 MSR Cambridge, R3 Tencent (reserve R4 to R6); subsampling = MurmurHash3 key hash, seed 0, power-of-two rate, cap 5,000,000 requests; floors 100,000 unique objects and 100-object cells; workloads W1 to W9 parameters fixed in Unit 2 before any policy runs; trace data never committed; licences re-read on download day
 Open problems:

@@ -1,0 +1,37 @@
+{
+  "trace": "W3_loop_seed0.csv",
+  "requests": 2000000,
+  "unique_keys": 224720,
+  "one_hit_wonder_fraction": 0.8899964400142399,
+  "zipf_alpha_fit_ranks_1_1000": -1.8512832870046875e-16,
+  "ops": {
+    "GET": 2000000
+  },
+  "object_size_bytes": {
+    "min": 1,
+    "p50": 1.0,
+    "p90": 1.0,
+    "p99": 1.0,
+    "max": 1,
+    "mean": 1.0
+  },
+  "request_size_bytes": {
+    "min": 1,
+    "p50": 1.0,
+    "p90": 1.0,
+    "p99": 1.0,
+    "max": 1,
+    "mean": 1.0
+  },
+  "footprint_bytes": 224720,
+  "miss_cost_ms_objects": {
+    "1.000": 224720
+  },
+  "sessions": 0,
+  "mean_requests_per_session": 0.0,
+  "smallest_cache_objects_at_0.1pct": 224,
+  "reuse_distance_histogram": {
+    "cold": 224720,
+    "16384-32767": 1775280
+  }
+}
