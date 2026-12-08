@@ -1,26 +1,27 @@
 # PROJECT STATE (<=60 lines; replace, don't append)
-Updated: 2026-10-29   Commit: see `git log -1` (checkpoint commit 0875cca)   Tag: phase-0 (on 0875cca, verified)
+Updated: 2026-12-08   Commit: see `git log -1` (Unit 1 checkpoint commit)   Tags: phase-0 (0875cca); phase-1 and protocol-v1 on the Unit 1 checkpoint commit (check with git tag --list)
 Tier target: 2 (decide later; Tier 1 is the guaranteed minimum)
-Last PASSED unit: 0 - Environment and fundamentals (tag phase-0 verified on 0875cca; docs/checkpoints/phase-0.md). Learning gate PASSED: exam 22/24 (pass mark 18); notes in docs/learning/phase-0-notes.md
-Current unit: 1 - Literature review and experiment protocol (blueprint Phase 1)     Status: STARTING (no work done yet)
-Next unit: 2 (see blueprint for its name)     Status: NOT STARTED
-In progress: nothing. Unit 1 is documentation only: no implementation code. It must fix docs/protocol.md (amendment A5) at tag protocol-v1
-Interfaces frozen: none yet (blueprint 3.3 / 3.4 are the plan)
-Key decisions in force: Part 1D of blueprint (D-001 to D-011), plus D-012 to D-027   Amendments in force: A1-A7
-Confirmed results (pointers): none (Unit 0 produces no research numbers; results/smoke/hello_plot.png is made-up data)
+Last completed unit: 1 - Literature review and experiment protocol (docs/checkpoints/phase-1.md). Verdict: PASSED WITH ONE OWNER WAIVER (criterion 7) once git tag --list shows phase-1 and protocol-v1. Before it: Unit 0 (tag phase-0 on 0875cca, exam 22/24)
+Current unit: none open
+Next unit: 2 - Workloads and traces (blueprint Phase 2)     Status: BLOCKED until (1) the criterion-7 retry, (2) the redone check questions Q1 to Q3, (3) Unit 1 learning notes plus exam (pass mark 18/24)
+In progress: nothing
+GitHub: remote origin https://github.com/tanmay2205/adaptive-cache (public), branch main. Rules (D-031): commit after every increment; push in batches when the assistant says a push is due; never force-push or rewrite history; if a push is rejected stop and paste the error; paper PDFs and long quotes are never committed; sign-in is done by the user in the browser
+Frozen documents: docs/protocol.md at tag protocol-v1 (any change is a DEVIATION, protocol Section 17). Interfaces frozen: none yet (blueprint 3.3 and 3.4 are the plan)
+Key decisions in force: Part 1D (D-001 to D-011) plus D-012 to D-043   Amendments in force: A1-A7 (A8 PROPOSED, owner decides)
+Confirmed results (pointers): none. Unit 1 ran no experiments; every number from papers is Author-reported
+Protocol facts Unit 2 must follow: real traces R1 Twitter, R2 MSR Cambridge, R3 Tencent (reserve R4 to R6); subsampling = MurmurHash3 key hash, seed 0, power-of-two rate, cap 5,000,000 requests; floors 100,000 unique objects and 100-object cells; workloads W1 to W9 parameters fixed in Unit 2 before any policy runs; trace data never committed; licences re-read on download day
 Open problems:
- - race detector works only in VS Code terminals (D-023, D-024); mechanism unproven; why 5c and 5d passed is unexplained
+ - criterion 7 (2-minute explanation) waived, not demonstrated (D-043); retry owed
+ - supplied papers Catcher+, RoCoCache, EdgeFlow, CXL-KV, UMap, STCR2025 not cited in the related-work draft; distributed-caching theme thin
+ - 38 ASSUMPTION lines in protocol.md; thresholds 5%, 5%, 2%, 1% have no source (D-042)
+ - race detector works only in VS Code terminals (D-023, D-024); mechanism unproven
  - Docker's first command after idle failed twice, then worked (cause unconfirmed)
- - learning gap: slices, maps, structs not taught; goroutines only previewed (D-027); the exam did not close it; close it before Unit 5A (set a date)
+ - learning gap: slices, maps, structs not taught; goroutines only previewed (D-027); close it before Unit 5A (set a date)
  - CRLF warnings (core.autocrlf=true); revisit in Unit 5B
- - Unit 0 steps reported by the user without pasted output: Increment 6 steps a to e; optional pong-to-pang check
- - tools/make_context_packet.py picks the "last checkpoint" alphabetically (phase-9 sorts after phase-14); read from the script, not tested; review before Unit 10
- - requirements.txt pins only the 2 direct packages (pandas, matplotlib); helper versions are not pinned
- - whether cache/cmd/hello stays is decided when the real node server is built (Unit 6)
-Assumptions: shell is PowerShell; GitHub repo named adaptive-cache (D-012); dates from the machine clock
-Environment: results/ENVIRONMENT.md (Date 2026-10-28); Go 1.27.2, Python 3.13.7 (.venv), Docker 28.3.3
+ - tools/make_context_packet.py picks the "last checkpoint" alphabetically (phase-9 sorts after phase-14); review before Unit 10
+ - requirements.txt pins only pandas and matplotlib; cache/cmd/hello stays or goes in Unit 6
+Assumptions: shell is PowerShell; dates from Get-Date; fallback heuristic S3-FIFO (D-041); data split 50/20/30 (D-040)
+Environment: results/ENVIRONMENT.md (Date 2026-10-28), unchanged in Unit 1; Go 1.27.2, Python 3.13.7 (.venv), Docker 28.3.3
 Machine-local setup (not in repo): VS Code user setting terminal.integrated.env.windows; go env CC=C:\msys64\ucrt64\bin\gcc.exe
-Layout notes: cache/cmd/hello/ is a throwaway smoke test (D-013); requirements.txt at root (D-016); results/smoke/ (D-014)
-Packet note: the packet shows only the first 120 lines of the latest checkpoint; keep key facts near the top
-Carry into Unit 1: docs/checkpoints/phase-0.md, this file, `git tag --list` output, packet from `python tools/make_context_packet.py --unit 1`
-NEXT ACTION (single, concrete): Run `python tools/make_context_packet.py --unit 1`, start a new session with that packet, and begin Unit 1 (literature review and docs/protocol.md)
+Carry into Unit 2: docs/checkpoints/phase-1.md, this file, `git tag --list` output, protocol Sections 5 and 6, packet from `python tools/make_context_packet.py --unit 2`
+NEXT ACTION (single, concrete): finish the "things I must do" list from the Unit 1 checkpoint, then retry criterion 7 and sit the exam, then run `python tools/make_context_packet.py --unit 2` and start Unit 2 in a new session
