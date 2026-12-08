@@ -152,3 +152,113 @@ Cache sizes are fractions of the sampled trace's own footprint (Section 8), so t
 ### 6.7 Checking the sampling
 
 [SHARDS] validated this kind of sampling for LRU on equal-size block traces, and for ARC on one trace. Variable sizes, byte capacity and learned policies are our extension and are not validated by it. So for each sampled real trace whose full length is small enough to simulate in full, we run FIFO, LRU and S3-FIFO on both the full trace and the sampled trace at the six sizes of Section 8, and report the absolute difference in miss ratio for every cell. ASSUMPTION: if the median absolute difference over these cells exceeds 2 percentage points, which is the average error that [SHARDS] reports for LRU at a 0.1% rate (author-reported), the results on that trace are labelled indicative only. This is a report, not a gate: no result is removed because of it.
+
+## 7. Metrics
+
+Definitions follow Appendix C of the blueprint. A "cell" is one workload or trace, one cache size and one capacity mode.
+
+### 7.1 Miss ratios
+
+- Object miss ratio = misses / requests. Byte miss ratio = bytes missed / bytes requested. Both are computed after warm-up (Section 9) and both are reported in every cell. A hit ratio is one minus the matching miss ratio.
+- A difference between two ratios is stated in percentage points. A reduction is relative and stated in percent. Every number in a table or sentence says which one it is.
+- ASSUMPTION: for object-count capacity the object miss ratio is the headline. For byte capacity both ratios are headline, and a claim is made and judged separately for each. The favourable one is never chosen after the results are seen.
+
+### 7.2 Reduction over FIFO
+
+- Form A (Appendix C): (MR_FIFO - MR_p) / MR_FIFO. It has no lower limit: a policy with twice FIFO's miss ratio scores -1 and one with three times scores -2.
+- Form B (bounded; the formula is this protocol's own definition, in the spirit of the bounded scales used in [S3-FIFO] and [SIEVE]): if MR_p <= MR_FIFO then (MR_FIFO - MR_p) / MR_FIFO, otherwise -(MR_p - MR_FIFO) / MR_p. The range is -1 to 1.
+- ASSUMPTION: threshold decisions (Section 13) and worst-case degradation use Form A. Form B is reported next to it for plots and for averages across traces, so that one very bad trace cannot hide the rest.
+- A cell where MR_FIFO is 0 has no reduction. It is listed, not dropped silently.
+- "Change against the best heuristic" uses the same two forms with MR_best in place of MR_FIFO. How the best heuristic is chosen is fixed in Section 13.
+
+### 7.3 Summaries over a set of traces
+
+For a policy, over the per-trace values of Section 10, report the mean, the median, the worst case and the 10th percentile of the reduction. The worst case is the Appendix C worst-case degradation, the maximum over traces of (MR_p - MR_FIFO) / MR_FIFO. The 10th percentile is the low tail of the reduction, computed with linear interpolation (the default of numpy.percentile). [S4-FIFO] summarises robustness in a similar way (author-used).
+
+### 7.4 Gap to an offline reference
+
+Gap = (MR_p - MR_ref) / MR_ref, where MR_ref is OPT or Belady-size as allowed by Section 4. Belady-size is not an upper bound, so a negative gap is possible and is reported as it is.
+
+### 7.5 System metrics
+
+Prefetch accuracy, coverage, wasted bytes, timeliness, recovery time, backend load, AMAT, p50/p95/p99 latency, throughput and overhead (CPU, resident memory, microseconds per decision, throughput loss against the no-model policy) are defined in Appendix C and used unchanged. Latency comes from an HdrHistogram under open-loop load.
+- ASSUMPTION: hit_time and miss_time for AMAT are medians measured on the system in the run condition they describe and recorded in results/ENVIRONMENT.md. Simulator AMAT uses those values and is labelled "model estimate".
+
+## 8. Cache sizes
+
+- Six sizes: 0.1%, 1%, 5%, 10%, 20% and 40% of the footprint of the prepared trace. For object-count capacity the footprint is the number of unique objects. For byte capacity the footprint is the total bytes of the unique objects.
+- ASSUMPTION: an object's size for the footprint is its size at its first request, and an object-count capacity is the fraction times the footprint, rounded up to a whole number. With the floor of Section 6.4 (100,000 unique objects) the smallest size is then at least 100 objects.
+- Synthetic workloads use the same six fractions of their own footprint.
+- Every policy in a comparison uses the same capacity. A size is never chosen per policy.
+- Cells below the floor of Section 6.4 are excluded and listed.
+- ASSUMPTION: system tests (E3, E4 and the tolerance test of Section 11) use three of the six sizes, 1%, 10% and 40%, because system runs need at least 5 repetitions each and the full set is too slow.
+
+## 9. Warm-up
+
+- The warm-up is the first 10% of the requests of the prepared trace: requests with index below floor(0.1 x N), where N is the number of requests. The same boundary applies in the simulator and in the system.
+- During warm-up policies run and learn as normal. Only counting starts at the boundary: hit and byte counters, latency histograms and overhead counters are reset there.
+- All policies in a comparison are scored over the same window, from the boundary to the end. OPT and Belady-size run over the whole trace and are scored over that same window.
+- Until its first model exists, a learned policy runs the fallback heuristic fixed in Phase 8. Requests served by the fallback after the boundary count against the learned policy.
+- A second figure is reported beside the main one for every learned policy: the result from the request where its first model started deciding, to the end ("post-model window"). It never replaces the main figure.
+- ASSUMPTION: if the first model starts deciding after the boundary, the cell is labelled "model late". It is kept, not removed, and the post-model figure is the one to read next to it.
+
+## 10. Runs, seeds and statistics
+
+- A deterministic policy gets one run per cell: FIFO, LRU, LFU (with the tie rule of Section 4), CLOCK, SIEVE, S3-FIFO, W-TinyLFU with fixed hash seeds, OPT and Belady-size.
+- Any policy that samples, draws random numbers or learns gets 5 seeds per cell. This includes the learned policies, the cache-level arm, and any optional row that is random. The per-cell value is the mean of the 5 runs, and the minimum and maximum are reported.
+- ASSUMPTION: the policy seeds are 1, 2, 3, 4 and 5. They are written in the results, never replaced and never dropped. The seed of a synthetic workload is recorded separately (Section 5.1).
+- Unit of analysis: one trace (a synthetic workload instance or a real prepared trace). The six cache sizes of one trace are summarised into one value per trace by the rule of Section 13, because sizes within a trace are not independent.
+- ASSUMPTION: confidence intervals are 95% percentile bootstrap intervals with 10,000 resamples, resampling traces with replacement, with a fixed bootstrap seed that is recorded.
+- Significance uses the Wilcoxon signed-rank test over paired per-trace values, with Holm correction. The family of tests and the set of traces are fixed in Section 13.
+- ASSUMPTION: the test is run only if there are at least 6 units, because with 5 pairs the smallest possible exact two-sided p-value is 2/32 = 0.0625, which can never be below 0.05. Section 13 must also choose the family size so that the smallest possible p-value is below the strictest Holm threshold. If that cannot be met, the claim is descriptive and says so.
+- System results use at least 5 repetitions, reported as the median with the minimum and maximum, on the same hardware, with results/ENVIRONMENT.md current (P4).
+- No repetition is dropped. A crashed repetition is reported as a failure (P2).
+
+## 11. Agreement between simulator and system (amendment A5b)
+
+### 11.1 Golden test
+
+Under the conditions of amendment A4 (one shard, no TTL, object-count capacity, no sampling, no randomness) the simulator and the server must produce exactly the same sequence of hit or miss outcomes and evicted keys on the golden trace. There is no tolerance.
+
+### 11.2 Statistical agreement
+
+- Tolerance: 0.5 percentage points, absolute (not relative), of object hit ratio, computed after warm-up (Section 9). In a byte-capacity run the byte hit ratio is held to the same limit.
+- Coverage: at least 3 prepared traces and the 3 system sizes of Section 8, with 5 repetitions of the server per cell.
+- ASSUMPTION: at least one of the three traces is a real trace.
+- Policies: every deterministic baseline that exists in both the simulator and the server, with no exceptions. A learned policy joins once it exists in both, using one frozen model file loaded by both.
+- ASSUMPTION: the criterion is that the mean of the 5 server repetitions is within 0.5 points of the simulator value, and the largest single-repetition difference is reported next to it. A single repetition outside 0.5 points is not a failure by itself.
+- Conditions: same prepared trace, same capacity mode and size, same warm-up boundary, replay in trace order, no TTL. The server configuration for this test (shard count and any other setting) is fixed in Phase 6, recorded in the test, and the 0.5-point limit applies to that configuration.
+- If a cell is outside the limit, work stops and the difference is treated as a bug until explained. The limit is not widened after seeing results. Widening it is a DEVIATION with its reason. A re-test after a fix is allowed, and both runs are logged.
+
+## 12. Offline references and the relaxed-Belady label (amendment A5c)
+
+### 12.1 Time unit
+
+Time is the index of a request in the prepared trace. For an object o at time t, next(o, t) is the index of the next request for o after t, and infinite if there is none. This holds for byte capacity as well.
+- ASSUMPTION: distances are counted in requests and not in bytes, so that one definition works for both capacity modes.
+
+### 12.2 OPT (Belady)
+
+Used only with object-count capacity on uniform-size views of the trace (amendment A1a). On a miss with a full cache it evicts the cached object with the largest next(o, t). Objects with no future request go first.
+
+### 12.3 Belady-size
+
+An offline reference, not an upper bound (amendment A1b, [Berger2018]). On eviction it removes the object with the largest value of (next(o, t) - t) x size. Objects with no future request go first, largest size first, and then the least recently used. An object larger than the cache is not admitted and counts as a miss.
+- ASSUMPTION: every other missed object is admitted, and as many objects are evicted as are needed to make room.
+No result, table or sentence may call Belady-size "optimal", "the bound" or "the upper limit".
+
+### 12.4 Relaxed-Belady label L2
+
+The idea comes from the relaxed Belady rule of [LRB]: an object whose next request is far enough away is an acceptable victim, even if it is not the farthest one. The definition below is this protocol's own and is not a copy of the paper's. Other labels of Phase 8 are fixed there, before any model is trained.
+
+1. On the training traces only, as defined by the Phase 8 split, run Belady-size at the target cache size.
+2. After the warm-up boundary of Section 9, record for each eviction the distance d = next(victim, t) - t. Evictions whose victim has no future request are not recorded.
+3. The boundary B is the smallest recorded d. If nothing was recorded, no L2 label exists for that cell and the cell is reported as such.
+4. For an object o sampled at time t, the label is 1 ("needed soon") if next(o, t) - t <= B, and 0 otherwise. An object with label 0 is an acceptable victim.
+5. The fraction of label 1 is recorded for each training trace, so that a boundary that has become extreme can be seen.
+- ASSUMPTION: B is the smallest recorded distance. This makes every Belady-size victim satisfy label 0. A smallest value is sensitive to one outlier, which is why step 5 exists. A different rule (for example a low percentile) is a DEVIATION.
+
+Rules for the label:
+- B is computed from training data only and never from the traces or cache sizes on which a claim is made (P3, E9).
+- L2 is called "relaxed-Belady label", never "optimal label".
+- Any change to a label after model training has started is a DEVIATION.
