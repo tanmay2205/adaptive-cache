@@ -1,7 +1,7 @@
 # PROJECT STATE (<=60 lines; replace, don't append)
 Updated: 2026-12-08   Commit: see `git log -1` (Unit 1 checkpoint commit)   Tags: phase-0 (0875cca); phase-1 and protocol-v1 on the Unit 1 checkpoint commit once git tag --list shows phase-1 and protocol-v1 with tags verified 2026-12-08
 Tier target: 2 (decide later; Tier 1 is the guaranteed minimum)
-Last completed unit: 1 - Literature review and experiment protocol (docs/checkpoints/phase-1.md). Verdict: PASSED WITH ONE OWNER WAIVER (criterion 7) once git tag --list shows phase-1 and protocol-v1. Before it: Unit 0 (tag phase-0 on 0875cca, exam 22/24)
+Last completed unit: 1 - Literature review and experiment protocol (docs/checkpoints/phase-1.md). Verdict: PASSED WITH ONE OWNER WAIVER (criterion 7) tags verified 2026-12-08. Before it: Unit 0 (tag phase-0 on 0875cca, exam 22/24)
 Current unit: none open
 Next unit: 2 - Workloads and traces (blueprint Phase 2)     Status: BLOCKED until (1) the criterion-7 retry, (2) the redone check questions Q1 to Q3, (3) Unit 1 learning notes plus exam (pass mark 18/24)
 In progress: nothing
