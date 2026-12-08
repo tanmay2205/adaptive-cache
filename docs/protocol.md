@@ -1,6 +1,6 @@
 # Experiment protocol
 
-Status: DRAFT. This file becomes binding when the git tag protocol-v1 is created at the end of Unit 1. Until then it is written in steps: Sections 1 to 6 first, then Sections 7 to 18. After the tag, every change is a DEVIATION (Section 17).
+Status: COMPLETE DRAFT, to be reviewed in the VERIFY step of Unit 1. This file becomes binding when the git tag protocol-v1 is created at the end of Unit 1. After the tag, every change is a DEVIATION (Section 17).
 
 Labels used in this file:
 - ASSUMPTION: a choice that the literature and the blueprint do not settle. It is frozen with the rest of the protocol, and changing it later is a DEVIATION.
@@ -262,3 +262,146 @@ Rules for the label:
 - B is computed from training data only and never from the traces or cache sizes on which a claim is made (P3, E9).
 - L2 is called "relaxed-Belady label", never "optimal label".
 - Any change to a label after model training has started is a DEVIATION.
+
+## 13. What counts as support, and what counts as failure
+
+This section turns the hypotheses of Section 3 into rules that can be checked. The thresholds are set before any experiment and are not tuned afterwards (P1, P3).
+
+### 13.1 Data separation
+
+No request that is scored in a test cell may be used to train, validate or choose settings for any learned component. Synthetic workloads: training and validation use separate instances of the same generator with different workload seeds. Real traces: training and validation use a different file, cluster or volume of the same source, prepared with Section 6. The choice is made in Unit 2 together with the test files, before any policy runs.
+- ASSUMPTION: if a real source cannot provide separate training data, that source is used in E9 only and leaves the pool of 13.4. If the pool then has fewer than 6 units, 13.4 is descriptive only.
+
+### 13.2 Best heuristic
+
+For each cell and each reported miss ratio, the best heuristic is the member of the set H (B3) with the lowest miss ratio in that cell, taken from the baseline runs. Ties go to the earlier name in alphabetical order. All of H is run before any learned policy is scored. The best heuristic may differ from cell to cell, and this is deliberately a strong competitor. The best single fixed heuristic over a whole pool is reported as well, for information only.
+
+### 13.3 Per-trace value
+
+For a policy p on a trace, the per-trace value is the mean over the six cache sizes of Form A of Section 7.2 against the best heuristic, (MR_best - MR_p) / MR_best, using the mean over the 5 seeds of the learned policy. Cells excluded by Section 6.4 are left out of the mean, and the number of sizes used is stated.
+
+### 13.4 "Learning helps overall" (H1)
+
+Pool: W1 (four instances), W3, W4, W5, W6, R1, R2 and R3, which is 11 units.
+- ASSUMPTION: W2 is a control and is kept out of the pool. W7, W8 and W9 are reported but are not in the pool, because they exist for H2 and H3.
+
+The primary learned policies are one logistic regression and one gradient boosted tree configuration, each chosen on validation data by the Phase 8 rule before any test cell is scored (P3). All other K and label variants are sensitivity runs and are not tested here.
+
+Learning helps overall, for a primary policy and a measure, if all three hold:
+1. The mean of the per-trace values over the pool is at least 2%.
+2. The exact one-sided Wilcoxon signed-rank test (alternative: learned is better) over the per-trace values has p < 0.05 after Holm correction. Units with a value of exactly zero are dropped, and if fewer than 6 non-zero units remain the test is not run and the claim is descriptive.
+3. The 10th percentile of the per-trace values (linear interpolation) is at least -1%, which is a miss-ratio increase of no more than 1% against the best heuristic. With 11 units this is exactly the second-lowest value.
+
+- ASSUMPTION: the Holm family is every primary test that is run, over the two primary policies and the measures object miss ratio under object-count capacity, object miss ratio under byte capacity, and byte miss ratio under byte capacity, so at most 6 tests. With 11 units the smallest possible one-sided p is 1/2048, about 0.0005, which is below the strictest Holm threshold of 0.05/6.
+
+Limits that go with this rule: the units are not all independent (the four W1 instances belong to one family), so per-family results are reported next to the pooled one. Per-trace results are always reported, and a mean over the pool never replaces them. The rule is stricter than the blueprint's Phase 14 wording ("paired by trace and cache size"), because sizes within a trace are not independent.
+
+### 13.5 "Helps on a trace" and the control (H1)
+
+A primary learned policy helps on a trace if:
+- for every one of the 5 seeds, the per-trace value is at least 2%; and
+- for the mean over seeds, Form A against the best heuristic is at least -1% at every cache size of that trace.
+
+H1 part (a) of Section 3 refers to this rule: it is disproved if no trace outside W2 meets it. A trace that meets it is reported as a trace where learning helps, with no statistical claim, because it is one trace.
+If a primary policy helps on W2, the result is not a win. Work stops and the cause (bug or data leakage) is found before any claim is made (H1 part b).
+
+### 13.6 Limits for H4 (overhead)
+
+For each primary learned policy, over the system traces of Section 15 and the concurrency levels of E3, each judged on the median of 5 repetitions:
+- microseconds per eviction decision at most 100, which is the example scoring-time budget of blueprint Phase 9; and
+- throughput loss against the same system with the fallback heuristic and no model at most 5%.
+- ASSUMPTION: the 5% throughput limit is chosen before any measurement and has no source.
+
+H4 is not supported if either limit is exceeded, or if the learned system's AMAT is worse than the best heuristic's on every system trace, which is the case where the gain does not pay for the overhead.
+
+### 13.7 Margin for H5 (guard)
+
+For each injected fault of E4 and each system trace, with the guard enabled and the primary guard settings chosen on validation data:
+- the miss ratio over the post-warm-up run is at most 5% above the fallback baseline's, in Form A against that baseline at least -5%; and
+- the worst-case degradation with the guard is smaller than without it (the exit criterion of blueprint Phase 9).
+- ASSUMPTION: the 5% margin is chosen before any measurement and has no source.
+
+H5 is not supported if any fault and trace pair fails either condition. Each is judged on the median of 5 repetitions, and the range is reported.
+
+### 13.8 Thresholds for H2 (prefetching)
+
+On W7, against the same system with prefetching off, with the primary prefetch settings chosen on a separate W7 instance:
+- backend fetches (misses) are at least 2% lower, as the median of 5 repetitions and with a reduction in every repetition; and
+- p99 latency has a lower median, and the range over repetitions does not overlap the range without prefetching; and
+- the waste ratio is lower on W7 than on W1 and on W2.
+- ASSUMPTION: the 2% reduction reuses the threshold of 13.4 and has no separate source.
+
+H2 is not supported if any of the three fails. Prefetch results on real traces are exploratory (Section 5.3) and are not used to judge H2.
+
+### 13.9 Thresholds for H3 (unified score)
+
+Mode B against Mode A, simulator, 5 seeds, primary settings chosen on separate instances. Met on a workload if wasted bytes are lower in every seed, and at least one of hit ratio, byte hit ratio and AMAT is at least 2% better in relative terms while none is more than 1% worse in relative terms.
+- ASSUMPTION: these thresholds reuse the 2% and 1% of 13.4 and have no separate source.
+
+H3 is supported only if the rule is met on both W8 and W9. If it is met on one of them, the result is "mixed" and names which. On uniform-size, uniform-cost workloads Mode B is expected to equal Mode A; the check is reported.
+
+### 13.10 Outcomes and failures
+
+Every hypothesis ends in one of these outcomes: supported, not supported, mixed (H3 only), descriptive only (a test could not be run, 13.4), or not tested (component not built, P7). "Not supported" is a result and is reported (P2). It is not a failure of the project.
+
+A failure is a problem with the experiment, and it stops work until explained: a golden-test mismatch; a simulator and system disagreement beyond the limit of Section 11; a primary policy helping on W2; a run that did not meet the conditions of Section 10 or 16; a crash. A failed run is reported as a failure and is never dropped.
+
+## 14. Reporting rule
+
+- Results are reported either way. Every cell of every run block in Section 15 appears in the results, whether the learned policy won, tied or lost.
+- No trace, size or seed is left out except through Section 6.4 (listed), and a crash (reported).
+- Baselines of Section 4 appear in every table with the same cells as the learned policies.
+- Every table and plot says whether its numbers are simulator or system, which capacity mode, which ratio (object or byte), and whether the reduction is form A or B.
+- Per-trace values are shown. A pooled number never replaces them.
+- A claim uses the words "we propose and evaluate". "First", "novel", "outperforms the state of the art" and "optimal" are not used (P5, P6).
+- An analysis that was not planned here may be reported only if labelled exploratory. It never replaces a planned result.
+- A hypothesis whose component was not built is reported as "not tested" (P7).
+- Numbers from papers are marked Author-reported and are not mixed into our own tables without that label.
+
+## 15. Experiment blocks
+
+All ten blocks of Appendix D are listed. The tier follows amendment A2. The system traces are called S below.
+- ASSUMPTION: S is W1 (alpha 1.0), W4 and R1, which gives three prepared traces and includes one real trace (Section 11). System runs use the three sizes of Section 8 and at least 5 repetitions.
+
+- **E1 Headroom.** Context for H1, no hypothesis tested. Tier 1. W1 to W9 and the accepted real traces, every baseline row run, six sizes, both capacity modes. Metrics: miss ratios and the gap to OPT or Belady-size (7.4).
+- **E2 Learned eviction.** Tests H1. Tier 1. Pool of 13.4 and the W2 control. Variables: model (logistic regression, gradient boosted trees), label (L2 of Section 12.4 and the other Phase 8 labels), K in {8, 16, 32, 64}. Metrics: both miss ratios, forms A and B, the summaries of 7.3, the worst case.
+- **E3 Cost.** Tests H4. Tier 1. System traces S. Variables: model, K in {8, 16, 32, 64}, and concurrency.
+  - ASSUMPTION: the concurrency levels are 1, 4 and 16 client connections.
+  - Metrics: microseconds per decision, CPU, resident memory, throughput loss.
+- **E4 Guard.** Tests H5. Tier 1. System traces S. Faults, from blueprint Phase 9: a corrupted model file, artificially slow inference, a workload the model was never trained on, and kill and restart. Sample rate R in {1%, 5%, 10%} (the sizes in the blueprint's guard overhead item).
+  - ASSUMPTION: guard margin in {1%, 2%, 5%}, window 50,000 requests (the blueprint's example), and N = 3 consecutive windows before switching.
+  - Metrics: hit ratio over time, worst case with and without the guard.
+- **E5 Prefetch.** Tests H2. Needs Phase 10 (Tier 2). W7, plus W9, W1 and W2 for waste. Variables: minimum confidence, maximum prefetches per request, fixed against adaptive control (adaptive recomputes every 100 prefetches, as in the blueprint).
+  - ASSUMPTION: minimum confidence in {0.2, 0.5, 0.8}, cap per request in {1, 2, 4}, and the fraction of the cache that unused prefetched items may occupy fixed at 10%.
+  - Metrics: accuracy, coverage, waste, p99.
+- **E6 Unified score.** Tests H3. Needs Phase 11, optional (A3). W8 and W9, plus a uniform-size, uniform-cost workload (W1) for the equality check. Modes A, B and B' of blueprint Phase 11. The V-term ablation has four variants: probability only, probability x cost, probability / size, full V.
+  - ASSUMPTION: margin in {0.5, 1, 2}.
+  - Metrics: hit ratio, byte hit ratio, AMAT, waste.
+- **E7 Distributed scaling.** Tests no hypothesis. Needs Phase 12. Nodes 1, 2, 3 and 5. Skew is the four alpha values of W1. Metrics: throughput, latency, hit ratio.
+- **E8 Failure.** Tests no hypothesis. Needs Phase 13. One node killed mid-run, with no replication, replication, and replication plus singleflight. Metrics: detection time, hit-ratio dip, backend spike, recovery time (Appendix C).
+- **E9 Generalization.** Supports H1 and H5, tests neither alone. Tier 1. Train on some families and test on a family that was held out, with no random split inside a family, since a random split of one family can leak and hide degradation (the caution in [S4-FIFO]).
+  - ASSUMPTION: the families are Zipf (W1), loop (W3), scan (W4), shift (W5), burst (W6), key-value (R1) and block (R2 and R3), held out one at a time.
+  - Metrics: degradation against the in-family E2 result and against the best heuristic, with and without the guard.
+- **E10 Cross-node hints.** Tests no hypothesis. Optional, needs Phase 13. Hints on and off. Metrics: correct-guess rate, hit ratio, extra messages.
+
+## 16. Golden test and evidence rules
+
+- The golden test (amendment A4) runs the same short trace through the simulator and the server, with one shard, no TTL, object-count capacity, no sampling and no randomness, and compares the sequence of hit or miss outcomes and the evicted keys. Agreement must be exact (Section 11.1). LFU ties are broken by evicting the least recently used among the items with minimum frequency.
+- A performance number counts only if the builder ran the command and pasted the output ([RAN-USER]), system runs have at least 5 repetitions, and results/ENVIRONMENT.md is current (A6). A number that was not run is marked [NOT-RUN] and is never put in a results table.
+- Every experiment records the commit, the command, the seeds, the date and the environment, and saves the raw output files.
+- Same hardware and same settings across compared runs. Warm-up is excluded (Section 9).
+
+## 17. Deviation procedure
+
+- A DEVIATION is any change to this file, or any departure from it, after the tag protocol-v1.
+- Each one is logged in docs/decision-log.md with the next free ID before it takes effect: what changed, why, the date from Get-Date, whether any result affected by it had already been seen, and which results it touches.
+- A change made after results were seen is labelled "post hoc", and the affected results are re-run or labelled.
+- The tag protocol-v1 is never moved or deleted. The log, and not the tag, records what changed. The final results state which deviations apply to them.
+- A bug fix that does not change a threshold, a set, a size or a definition is not a deviation, but it is logged as a decision.
+
+## 18. Freeze
+
+- The tag protocol-v1 is created at the CHECKPOINT of Unit 1, after VERIFY, and not before.
+- Before tagging: no placeholder text, every ASSUMPTION is kept in the text where it is used, and the three A5 items are present (a: Section 6, b: Section 11, c: Section 12).
+- Before tagging: each of the hypotheses H1 to H5 has a test block and a way to be disproved, and each of E1 to E10 is listed in Section 15 with its hypothesis and tier.
+- The tag is pushed together with the tag phase-1.
