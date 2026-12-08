@@ -69,6 +69,7 @@ Rules:
 - B1. Each baseline has one fixed default configuration, taken from its paper, with no per-trace tuning.
 - B2. Each baseline is implemented from the paper's pseudocode, not from memory, and validated against libCacheSim where it is available (Phase 4).
 - B3. The set of heuristics "H" is every row above except OPT and Belady-size, plus any optional row that was run. The "best heuristic" of a trace and cache size is chosen from H by the rule of Section 13. The learned policies and the cache-level arm are not members of H.
+- B4. ASSUMPTION: the fallback heuristic is S3-FIFO with the configuration of B1. It is used by a learned policy before its first model exists, by the guard when it switches back, and as the "no-model policy" of H4 and H5.
 
 ## 5. Workloads
 
@@ -196,11 +197,11 @@ Prefetch accuracy, coverage, wasted bytes, timeliness, recovery time, backend lo
 ## 9. Warm-up
 
 - The warm-up is the first 10% of the requests of the prepared trace: requests with index below floor(0.1 x N), where N is the number of requests. The same boundary applies in the simulator and in the system.
-- During warm-up policies run and learn as normal. Only counting starts at the boundary: hit and byte counters, latency histograms and overhead counters are reset there.
-- All policies in a comparison are scored over the same window, from the boundary to the end. OPT and Belady-size run over the whole trace and are scored over that same window.
-- Until its first model exists, a learned policy runs the fallback heuristic fixed in Phase 8. Requests served by the fallback after the boundary count against the learned policy.
+- During warm-up policies run and learn as normal. Counting starts at the start of the scored window (defined below): hit and byte counters, latency histograms and overhead counters are reset there.
+- Runs with no learned component (E1) are scored from the boundary to the end of the trace. A comparison that involves a learned component is scored on the test segment of Section 13.1 instead. In either case all policies in the comparison, including OPT and Belady-size, are scored over that same window, and every policy runs over the whole trace from its first request so that its cache state is that of a normal run. This is the scored window.
+- Until its first model exists, a learned policy runs the fallback heuristic of rule B4 (Section 4). Requests served by the fallback after the boundary count against the learned policy.
 - A second figure is reported beside the main one for every learned policy: the result from the request where its first model started deciding, to the end ("post-model window"). It never replaces the main figure.
-- ASSUMPTION: if the first model starts deciding after the boundary, the cell is labelled "model late". It is kept, not removed, and the post-model figure is the one to read next to it.
+- ASSUMPTION: if the first model starts deciding after the start of the scored window, the cell is labelled "model late". It is kept, not removed, and the post-model figure is the one to read next to it.
 
 ## 10. Runs, seeds and statistics
 
@@ -249,19 +250,20 @@ No result, table or sentence may call Belady-size "optimal", "the bound" or "the
 
 ### 12.4 Relaxed-Belady label L2
 
-The idea comes from the relaxed Belady rule of [LRB]: an object whose next request is far enough away is an acceptable victim, even if it is not the farthest one. The definition below is this protocol's own and is not a copy of the paper's. Other labels of Phase 8 are fixed there, before any model is trained.
+The idea comes from the relaxed Belady rule of [LRB]: an object whose next request is far enough away is an acceptable victim, even if it is not the farthest one. Differences from [LRB]: we use Belady-size, and we measure the boundary on the training segment, where [LRB] estimates it during warm-up and assumes a stationary workload. The definition below is this protocol's own and is not a copy of the paper's. The other labels (L1 and L3 of blueprint Phase 7) are fixed in Phase 7, before any model is trained.
 
-1. On the training traces only, as defined by the Phase 8 split, run Belady-size at the target cache size.
+1. On the training segment only (Section 13.1), run Belady-size at the target cache size.
 2. After the warm-up boundary of Section 9, record for each eviction the distance d = next(victim, t) - t. Evictions whose victim has no future request are not recorded.
 3. The boundary B is the smallest recorded d. If nothing was recorded, no L2 label exists for that cell and the cell is reported as such.
 4. For an object o sampled at time t, the label is 1 ("needed soon") if next(o, t) - t <= B, and 0 otherwise. An object with label 0 is an acceptable victim.
-5. The fraction of label 1 is recorded for each training trace, so that a boundary that has become extreme can be seen.
+5. The fraction of label 1 and the ratio of B to the cache capacity in objects are recorded for each training trace, so that an extreme boundary can be seen. [LRB] reports boundaries of about 2 to 3 times the cache size on one trace (Author-reported; its unit was not re-checked). This is a sanity reference and not a target.
 - ASSUMPTION: B is the smallest recorded distance. This makes every Belady-size victim satisfy label 0. A smallest value is sensitive to one outlier, which is why step 5 exists. A different rule (for example a low percentile) is a DEVIATION.
 
 Rules for the label:
 - B is computed from training data only and never from the traces or cache sizes on which a claim is made (P3, E9).
 - L2 is called "relaxed-Belady label", never "optimal label".
 - Any change to a label after model training has started is a DEVIATION.
+- Polarity: blueprint Phase 7 states L2 as "the next use is beyond the boundary". Here label 1 means the opposite (needed soon), so the label here is one minus the blueprint label. The model scores reuse probability and the lowest score is evicted.
 
 ## 13. What counts as support, and what counts as failure
 
@@ -269,8 +271,11 @@ This section turns the hypotheses of Section 3 into rules that can be checked. T
 
 ### 13.1 Data separation
 
-No request that is scored in a test cell may be used to train, validate or choose settings for any learned component. Synthetic workloads: training and validation use separate instances of the same generator with different workload seeds. Real traces: training and validation use a different file, cluster or volume of the same source, prepared with Section 6. The choice is made in Unit 2 together with the test files, before any policy runs.
-- ASSUMPTION: if a real source cannot provide separate training data, that source is used in E9 only and leaves the pool of 13.4. If the pool then has fewer than 6 units, 13.4 is descriptive only.
+Every trace used for a learned component is split by time and never at random, following blueprint Phase 7: a training segment (the first part), a validation segment (the next part) and a test segment (the last part). No request of the validation or test segment may be used to train a model, to compute a label or a boundary (Section 12.4), or to choose a setting. A leakage test of the Phase 7 kind (no training row later than any test row) must exist and pass before any learned result is reported.
+- ASSUMPTION: the split is 50% training, 20% validation and 30% test of the requests of the prepared trace. The 10% warm-up of Section 9 lies inside the training segment.
+- A comparison that involves a learned component is scored on the test segment only (Section 9). This covers E2 and, where a learned component is present, E3 to E6. All policies in the comparison, including the heuristics, are scored on that same segment, and the best heuristic of 13.2 is taken from runs scored on it.
+- E9 trains on the training segments of the other families and is scored on the test segment of the held-out family, so that it is comparable with E2.
+- ASSUMPTION: system runs (E3 to E5) replay the whole trace so that the server state is realistic, and their counters and latency histograms are reset at the start of the test segment.
 
 ### 13.2 Best heuristic
 
@@ -285,7 +290,7 @@ For a policy p on a trace, the per-trace value is the mean over the six cache si
 Pool: W1 (four instances), W3, W4, W5, W6, R1, R2 and R3, which is 11 units.
 - ASSUMPTION: W2 is a control and is kept out of the pool. W7, W8 and W9 are reported but are not in the pool, because they exist for H2 and H3.
 
-The primary learned policies are one logistic regression and one gradient boosted tree configuration, each chosen on validation data by the Phase 8 rule before any test cell is scored (P3). All other K and label variants are sensitivity runs and are not tested here.
+The primary learned policies are one logistic regression and one gradient boosted tree configuration, each chosen on the validation segment (13.1) before any test cell is scored (P3). All other K and label variants are sensitivity runs and are not tested here.
 
 Learning helps overall, for a primary policy and a measure, if all three hold:
 1. The mean of the per-trace values over the pool is at least 2%.
@@ -325,7 +330,7 @@ H5 is not supported if any fault and trace pair fails either condition. Each is 
 
 ### 13.8 Thresholds for H2 (prefetching)
 
-On W7, against the same system with prefetching off, with the primary prefetch settings chosen on a separate W7 instance:
+On W7, against the same system with prefetching off, with the primary prefetch settings chosen on the validation segment of W7:
 - backend fetches (misses) are at least 2% lower, as the median of 5 repetitions and with a reduction in every repetition; and
 - p99 latency has a lower median, and the range over repetitions does not overlap the range without prefetching; and
 - the waste ratio is lower on W7 than on W1 and on W2.
@@ -335,7 +340,7 @@ H2 is not supported if any of the three fails. Prefetch results on real traces a
 
 ### 13.9 Thresholds for H3 (unified score)
 
-Mode B against Mode A, simulator, 5 seeds, primary settings chosen on separate instances. Met on a workload if wasted bytes are lower in every seed, and at least one of hit ratio, byte hit ratio and AMAT is at least 2% better in relative terms while none is more than 1% worse in relative terms.
+Mode B against Mode A, simulator, 5 seeds, primary settings chosen on the validation segments. Met on a workload if wasted bytes are lower in every seed, and at least one of hit ratio, byte hit ratio and AMAT is at least 2% better in relative terms while none is more than 1% worse in relative terms.
 - ASSUMPTION: these thresholds reuse the 2% and 1% of 13.4 and have no separate source.
 
 H3 is supported only if the rule is met on both W8 and W9. If it is met on one of them, the result is "mixed" and names which. On uniform-size, uniform-cost workloads Mode B is expected to equal Mode A; the check is reported.
@@ -364,7 +369,7 @@ All ten blocks of Appendix D are listed. The tier follows amendment A2. The syst
 - ASSUMPTION: S is W1 (alpha 1.0), W4 and R1, which gives three prepared traces and includes one real trace (Section 11). System runs use the three sizes of Section 8 and at least 5 repetitions.
 
 - **E1 Headroom.** Context for H1, no hypothesis tested. Tier 1. W1 to W9 and the accepted real traces, every baseline row run, six sizes, both capacity modes. Metrics: miss ratios and the gap to OPT or Belady-size (7.4).
-- **E2 Learned eviction.** Tests H1. Tier 1. Pool of 13.4 and the W2 control. Variables: model (logistic regression, gradient boosted trees), label (L2 of Section 12.4 and the other Phase 8 labels), K in {8, 16, 32, 64}. Metrics: both miss ratios, forms A and B, the summaries of 7.3, the worst case.
+- **E2 Learned eviction.** Tests H1. Tier 1. Pool of 13.4 and the W2 control. Variables: model (logistic regression, gradient boosted trees), label (L2 of Section 12.4 and the other labels of Phase 7), K in {8, 16, 32, 64}. Metrics: both miss ratios, forms A and B, the summaries of 7.3, the worst case.
 - **E3 Cost.** Tests H4. Tier 1. System traces S. Variables: model, K in {8, 16, 32, 64}, and concurrency.
   - ASSUMPTION: the concurrency levels are 1, 4 and 16 client connections.
   - Metrics: microseconds per decision, CPU, resident memory, throughput loss.
