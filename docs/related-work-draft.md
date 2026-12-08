@@ -21,3 +21,17 @@ Classic recency and frequency policies have been extended by self-tuning designs
 ## 5. Distributed caching
 
 [Karger1997] introduced consistent hashing, which places keys on nodes so that few keys move when nodes join or leave. [CacheLib] and [Twitter-OSDI20] describe production caches at scale. Coverage of this theme in the sources held so far is thin, and it is flagged for follow-up before the final report.
+
+## 6. Positioning
+
+What we propose and evaluate. An open-source distributed in-memory cache written in Go, with a simulator, in which eviction can be learned (K sampled candidates scored by a model), prefetching is predictive and cost-aware, a guard returns to a baseline when the model does worse, and the added overhead is measured. The evaluation is pre-registered in docs/protocol.md. Its question is when learning helps and at what cost, not whether it helps.
+
+Closest work and how this project relates to it:
+- [S3-FIFO] is a baseline in our evaluation. We do not claim to beat it in general.
+- [LRB] and [HALP] are learned eviction at production scale. Ours is the same kind of policy. We do not claim a new model or a new label. The label in Section 12.4 of the protocol adapts the relaxed-Belady idea of [LRB].
+- [S4-FIFO] is the closest published design to our cache-level comparison arm. We re-implement it in spirit as a comparison, not as a contribution.
+- [DEAP-Cache] and [JointLearn2025] already learn prefetching and eviction together in hardware-style settings. A joint value score for a software key-value cache is an option we evaluate (hypothesis H3), and it may not help.
+
+What we may contribute, stated narrowly: one open and reproducible implementation that combines these parts in a distributed cache; a guard tested by fault injection (H5); measured overhead (H4); and a pre-registered test of when learning beats the best heuristic (H1). Each is a claim to be tested, and each may end as not supported.
+
+What we do not claim: that any of these ideas is new in itself, or that our system is better than any published system. The search behind this page covered only the sources in docs/REFERENCES.md, so we do not claim that no other work does these things.
