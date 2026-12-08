@@ -1,0 +1,5 @@
+0,keyA,10,100,7,get,0
+0,keyB,12,0,7,set,3600
+1,keyA,10,100,8,gets,0
+2,key C,5,0,8,delete,0
+2,keyB,12,50,9,incr,0
