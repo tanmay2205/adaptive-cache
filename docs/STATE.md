@@ -3,15 +3,15 @@ Updated: 2026-12-08   Commit: see `git log -1` (Unit 1 checkpoint commit)   Tags
 Tier target: 2 (decide later; Tier 1 is the guaranteed minimum)
 Last completed unit: 1 - Literature review and experiment protocol (docs/checkpoints/phase-1.md). Verdict: PASSED WITH ONE OWNER WAIVER (criterion 7); tags verified 2026-12-08.. Before it: Unit 0 (tag phase-0 on 0875cca, exam 22/24)
 Current unit: none open
-Next unit: 2 - Workloads and traces (blueprint Phase 2)     Status: BLOCKED until (1) the criterion-7 retry, (2) the redone check questions Q1 to Q3, (3) Unit 1 learning notes plus exam (pass mark 18/24)
+Next unit: 2 - Workloads and traces (blueprint Phase 2)     Status: gate WAIVED by the owner 2026-12-08 (D-044); the waived items are DEBT, not a pass
 In progress: nothing
 GitHub: remote origin https://github.com/tanmay2205/adaptive-cache (public), branch main. Rules (D-031): commit after every increment; push in batches when the assistant says a push is due; never force-push or rewrite history; if a push is rejected stop and paste the error; paper PDFs and long quotes are never committed; sign-in is done by the user in the browser
 Frozen documents: docs/protocol.md at tag protocol-v1 (any change is a DEVIATION, protocol Section 17). Interfaces frozen: none yet (blueprint 3.3 and 3.4 are the plan)
-Key decisions in force: Part 1D (D-001 to D-011) plus D-012 to D-043   Amendments in force: A1-A7 (A8 PROPOSED, owner decides)
+Key decisions in force: Part 1D (D-001 to D-011) plus D-012 to D-044   Amendments in force: A1-A7 (A8 PROPOSED, owner decides)
 Confirmed results (pointers): none. Unit 1 ran no experiments; every number from papers is Author-reported
 Protocol facts Unit 2 must follow: real traces R1 Twitter, R2 MSR Cambridge, R3 Tencent (reserve R4 to R6); subsampling = MurmurHash3 key hash, seed 0, power-of-two rate, cap 5,000,000 requests; floors 100,000 unique objects and 100-object cells; workloads W1 to W9 parameters fixed in Unit 2 before any policy runs; trace data never committed; licences re-read on download day
 Open problems:
- - criterion 7 (2-minute explanation) waived, not demonstrated (D-043); retry owed
+ - DEBT (D-043, D-044): criterion-7 retry; redone check questions Q1 to Q3; Unit 1 learning notes; Unit 1 exam (pass mark 18/24). None is done
  - supplied papers Catcher+, RoCoCache, EdgeFlow, CXL-KV, UMap, STCR2025 not cited in the related-work draft; distributed-caching theme thin
  - 38 ASSUMPTION lines in protocol.md; thresholds 5%, 5%, 2%, 1% have no source (D-042)
  - race detector works only in VS Code terminals (D-023, D-024); mechanism unproven
