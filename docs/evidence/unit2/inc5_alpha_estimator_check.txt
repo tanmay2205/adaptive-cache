@@ -1,0 +1,4 @@
+alpha=0.6: ranks1-100 0.601 | ranks1-1000 0.598 | count>=50 (1063 ranks) 0.598 | unique=734815
+alpha=0.8: ranks1-100 0.796 | ranks1-1000 0.801 | count>=50 (2668 ranks) 0.797 | unique=584010
+alpha=1.0: ranks1-100 0.999 | ranks1-1000 1.000 | count>=50 (2829 ranks) 0.998 | unique=342403
+alpha=1.2: ranks1-100 1.200 | ranks1-1000 1.200 | count>=50 (1758 ranks) 1.197 | unique=128779
