@@ -1,0 +1,9 @@
+Diagnosis 2026-12-09 [RAN-CC]: our W-TinyLFU queues + libCacheSim-shaped sketch (min-increment CBF, entries=main, p=0.001, 32x main sample, no doorkeeper). Not a baseline.
+cell cap variant | ours | libCacheSim
+W1_zipf_a0.6 0.1 73482 0.727 0.730509,0.7473
+W3_loop 0.01 2248 1.0 1.000000,0.9221
+W3_loop 0.1 22472 0.2134 0.202029,0.2285
+W5_shift 0.01 4917 0.5407 0.456491,0.5197
+W5_shift 0.1 49170 0.5116 0.387497,0.5317
+W6_burst 0.01 5628 0.6805 0.663273,0.6882
+W6_burst 0.1 56276 0.5204 0.498185,0.5417

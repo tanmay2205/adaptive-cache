@@ -1,0 +1,13 @@
+Diagnosis 2 2026-12-09 [RAN-CC]: our W-TinyLFU + (a) libCacheSim-shaped CBF sketch, (b) libCacheSim SLRU insert into the first segment with room (probation 20% cap, then protected; SLRU.c SLRU_insert), (c) extra +1 to candidate after each contest (WTinyLFU.c line 449). Not a baseline.
+cell size cap variant
+W1_zipf_a0.6 0.1 73482 0.7392
+W3_loop 0.01 2248 0.9422
+W3_loop 0.1 22472 0.2598
+W5_shift 0.01 4917 0.5205
+W5_shift 0.1 49170 0.5393
+W6_burst 0.01 5628 0.6847
+W6_burst 0.1 56276 0.5408
+W1_zipf_a1.0 0.01 3425 0.4141
+W4_scan 0.1 42000 0.21
+
+libCacheSim and ours: see results/unit4/xcheck_modern.csv

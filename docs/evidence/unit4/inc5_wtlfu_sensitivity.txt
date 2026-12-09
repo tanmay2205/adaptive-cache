@@ -1,0 +1,27 @@
+cells where W-TinyLFU is best: 13 of 72
+   W1_zipf_a0.6 0.05
+   W1_zipf_a0.6 0.1
+   W1_zipf_a0.6 0.2
+   W1_zipf_a0.6 0.4
+   W1_zipf_a0.8 0.2
+   W1_zipf_a1.0 0.2
+   W1_zipf_a1.0 0.4
+   W2_uniform 0.001
+   W2_uniform 0.05
+   W2_uniform 0.2
+   W3_loop 0.05
+   W3_loop 0.1
+   W4_scan 0.001
+ROOM with W-TinyLFU / without W-TinyLFU (sensitivity, D-065 unchanged):
+  W1_zipf_a0.6            22.8%  23.1%
+  W1_zipf_a0.8            21.0%  21.0%
+  W1_zipf_a1.0            18.7%  18.7%
+  W1_zipf_a1.2            18.3%  18.3%
+  W2_uniform              24.5%  24.5%
+  W3_loop                  2.8%  16.9%
+  W4_scan                  8.1%   8.1%
+  W5_shift                18.2%  18.2%
+  W6_burst                21.2%  21.2%
+  W7_session              26.4%  26.4%
+  W8_sizecost             21.0%  21.0%
+  W9_session_sizecost     26.4%  26.4%

@@ -1,0 +1,1 @@
+PROCEED: learned eviction has room on W1_zipf_a0.6, W1_zipf_a0.8, W1_zipf_a1.0, W1_zipf_a1.2, W3_loop, W4_scan, W5_shift, W6_burst
