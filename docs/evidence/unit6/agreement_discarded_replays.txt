@@ -1,0 +1,29 @@
+[RAN-CC] Replays discarded from the agreement run (loadgen exit 2: errors > 0). Each had exactly 1 failed request; all ended 22:57-23:00 on 2026-12-09, the same minutes in which 4 node starts failed with 'listen tcp 127.0.0.1:<port>: An attempt was made to access a socket in a way forbidden by its access permissions' (one of these aborted the harness). Cause not confirmed; hypothesis: a Windows network event (dynamic port exclusions, see netsh output below) broke one in-flight connection per running replay. Discarded rows (kept for the record, not used):
+W1_zipf_a1.0_seed0__0.01__S3-FIFO__4.csv.tmp: AGREE,W1_zipf_a1.0_seed0,S3-FIFO,0.01,,0.589646,0.589646,0.153,0.357,0.595,185.3,99.9,4.2,,,mode=replay;requests=1799999;hits=1061362;errors=1;deletes=0;rate=0;workers=64;warmup=0.1;rep=4;capacity=3425;shards=16
+W1_zipf_a1.0_seed0__0.1__FIFO__1.csv.tmp: AGREE,W1_zipf_a1.0_seed0,FIFO,0.1,,0.652987,0.652987,0.141,0.346,0.564,185.6,3.9,20.4,,,mode=replay;requests=1799999;hits=1175376;errors=1;deletes=0;rate=0;workers=64;warmup=0.1;rep=1;capacity=34241;shards=16
+W1_zipf_a1.0_seed0__0.1__FIFO__2.csv.tmp: AGREE,W1_zipf_a1.0_seed0,FIFO,0.1,,0.652986,0.652986,0.141,0.347,0.573,185.6,3.9,20.9,,,mode=replay;requests=1799999;hits=1175375;errors=1;deletes=0;rate=0;workers=64;warmup=0.1;rep=2;capacity=34241;shards=16
+W1_zipf_a1.0_seed0__0.1__FIFO__3.csv.tmp: AGREE,W1_zipf_a1.0_seed0,FIFO,0.1,,0.652986,0.652986,0.141,0.347,0.568,185.6,3.9,17.3,,,mode=replay;requests=1799999;hits=1175375;errors=1;deletes=0;rate=0;workers=64;warmup=0.1;rep=3;capacity=34241;shards=16
+W1_zipf_a1.0_seed0__0.1__FIFO__4.csv.tmp: AGREE,W1_zipf_a1.0_seed0,FIFO,0.1,,0.652987,0.652987,0.141,0.348,0.574,185.6,3.9,17.3,,,mode=replay;requests=1799999;hits=1175376;errors=1;deletes=0;rate=0;workers=64;warmup=0.1;rep=4;capacity=34241;shards=16
+W1_zipf_a1.0_seed0__0.1__FIFO__5.csv.tmp: AGREE,W1_zipf_a1.0_seed0,FIFO,0.1,,0.652989,0.652989,0.144,0.358,0.592,185.4,4.0,17.4,,,mode=replay;requests=1799999;hits=1175380;errors=1;deletes=0;rate=0;workers=64;warmup=0.1;rep=5;capacity=34241;shards=16
+W1_zipf_a1.0_seed0__0.1__LRU__1.csv.tmp: AGREE,W1_zipf_a1.0_seed0,LRU,0.1,,0.686294,0.686294,0.141,0.355,0.586,185.6,100.0,19.3,,,mode=replay;requests=1799999;hits=1235329;errors=1;deletes=0;rate=0;workers=64;warmup=0.1;rep=1;capacity=34241;shards=16
+
+netsh interface ipv4 show excludedportrange protocol=tcp (2026-12-10, after the run):
+
+Protocol tcp Port Exclusion Ranges
+
+Start Port    End Port      
+----------    --------      
+      2869        2869      
+      9093        9093      
+      9095        9095      
+     50000       50059     *
+     52289       52388      
+     52474       52573      
+     52585       52684      
+     52785       52884      
+     52885       52984      
+     52985       53084      
+     61719       61818      
+
+* - Administered port exclusions.
+
