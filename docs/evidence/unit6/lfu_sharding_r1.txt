@@ -1,0 +1,23 @@
+[RAN-CC] 2026-12-09. Command: PYTHONPATH=. python docs/evidence/unit6/sharded_sim.py data/prepared/R1_cluster45_sampled.csv <frac> <policies>
+LFU frac 0.01 cap 10249: unsharded 0.4361  16 shards 0.4848
+LRU frac 0.01 cap 10249: unsharded 0.5482  16 shards 0.5482
+LFU frac 0.1 cap 102484: unsharded 0.5837  16 shards 0.5996
+LFU frac 0.4 cap 409936: unsharded 0.6665  16 shards 0.6709
+
+Server (agreement run, 5 reps each, early compare of finished R1 parts):
+workload,cache_size_frac,policy,capacity,sim_hit_ratio,server_mean,server_min,server_max,reps,diff_mean_pp,max_abs_diff_pp,within_0.5pp
+R1_cluster45_sampled,0.01,FIFO,10249,0.535247,0.535213,0.535213,0.535213,5,-0.003,0.003,True
+R1_cluster45_sampled,0.01,LFU,10249,0.436070,0.484781,0.484781,0.484781,5,+4.871,4.871,False
+R1_cluster45_sampled,0.01,LRU,10249,0.548226,0.548246,0.548246,0.548246,5,+0.002,0.002,True
+R1_cluster45_sampled,0.01,S3-FIFO,10249,0.568828,0.568814,0.568814,0.568814,5,-0.001,0.001,True
+R1_cluster45_sampled,0.01,SIEVE,10249,0.553880,0.553939,0.553939,0.553939,5,+0.006,0.006,True
+R1_cluster45_sampled,0.1,FIFO,102484,0.599545,0.599519,0.599519,0.599519,4,-0.003,0.003,True
+R1_cluster45_sampled,0.1,LFU,102484,0.583693,0.599640,0.599640,0.599640,5,+1.595,1.595,False
+R1_cluster45_sampled,0.1,LRU,102484,0.610098,0.610107,0.610107,0.610107,5,+0.001,0.001,True
+R1_cluster45_sampled,0.1,S3-FIFO,102484,0.630061,0.630072,0.630072,0.630072,5,+0.001,0.001,True
+R1_cluster45_sampled,0.1,SIEVE,102484,0.616516,0.616482,0.616482,0.616482,5,-0.003,0.003,True
+R1_cluster45_sampled,0.4,FIFO,409936,0.661390,0.661389,0.661389,0.661389,5,-0.000,0.000,True
+R1_cluster45_sampled,0.4,LFU,409936,0.666487,0.670899,0.670899,0.670899,5,+0.441,0.441,True
+R1_cluster45_sampled,0.4,LRU,409936,0.671135,0.671123,0.671123,0.671123,5,-0.001,0.001,True
+R1_cluster45_sampled,0.4,S3-FIFO,409936,0.673565,0.673556,0.673556,0.673556,5,-0.001,0.001,True
+R1_cluster45_sampled,0.4,SIEVE,409936,0.672668,0.672604,0.672604,0.672604,5,-0.006,0.006,True
