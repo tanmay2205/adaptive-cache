@@ -1,0 +1,5 @@
+--- PASS: TestClassIsStableAndSpread (0.00s)
+--- PASS: TestDelayAndJitter (0.00s)
+--- PASS: TestHandlerServesValueAndCounts (0.01s)
+--- PASS: TestValueDeterministic (0.00s)
+ok  	github.com/tanmay2205/adaptive-cache/cache/internal/backend	1.070s
