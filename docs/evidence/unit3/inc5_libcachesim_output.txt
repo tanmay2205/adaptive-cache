@@ -1,0 +1,204 @@
+
+W1_zipf_a0.6.csv FIFO cache size     7349, 2000000 req, miss ratio 0.9578
+W1_zipf_a0.6.csv FIFO cache size    73482, 2000000 req, miss ratio 0.8119
+W1_zipf_a0.6.csv FIFO cache size   293926, 2000000 req, miss ratio 0.5697
+W1_zipf_a0.6.csv LRU cache size     7349, 2000000 req, miss ratio 0.9528
+W1_zipf_a0.6.csv LRU cache size    73482, 2000000 req, miss ratio 0.7929
+W1_zipf_a0.6.csv LRU cache size   293926, 2000000 req, miss ratio 0.5415
+W1_zipf_a0.6.csv LFU cache size     7349, 2000000 req, miss ratio 0.9043
+W1_zipf_a0.6.csv LFU cache size    73482, 2000000 req, miss ratio 0.7421
+W1_zipf_a0.6.csv LFU cache size   293926, 2000000 req, miss ratio 0.5236
+W1_zipf_a0.6.csv Clock cache size     7349, 2000000 req, miss ratio 0.9499
+W1_zipf_a0.6.csv Clock cache size    73482, 2000000 req, miss ratio 0.7845
+W1_zipf_a0.6.csv Clock cache size   293926, 2000000 req, miss ratio 0.5347
+
+W1_zipf_a0.6.oracleGeneral Belady cache size     7349, 2000000 req, miss ratio 0.7856
+W1_zipf_a0.6.oracleGeneral Belady cache size    73482, 2000000 req, miss ratio 0.5393
+W1_zipf_a0.6.oracleGeneral Belady cache size   293926, 2000000 req, miss ratio 0.3689
+
+W1_zipf_a0.8.csv FIFO cache size     5841, 2000000 req, miss ratio 0.8285
+W1_zipf_a0.8.csv FIFO cache size    58401, 2000000 req, miss ratio 0.6273
+W1_zipf_a0.8.csv FIFO cache size   233604, 2000000 req, miss ratio 0.4263
+W1_zipf_a0.8.csv LRU cache size     5841, 2000000 req, miss ratio 0.8068
+W1_zipf_a0.8.csv LRU cache size    58401, 2000000 req, miss ratio 0.5929
+W1_zipf_a0.8.csv LRU cache size   233604, 2000000 req, miss ratio 0.3933
+W1_zipf_a0.8.csv LFU cache size     5841, 2000000 req, miss ratio 0.7194
+W1_zipf_a0.8.csv LFU cache size    58401, 2000000 req, miss ratio 0.5346
+W1_zipf_a0.8.csv LFU cache size   233604, 2000000 req, miss ratio 0.3778
+W1_zipf_a0.8.csv Clock cache size     5841, 2000000 req, miss ratio 0.7985
+W1_zipf_a0.8.csv Clock cache size    58401, 2000000 req, miss ratio 0.5817
+W1_zipf_a0.8.csv Clock cache size   233604, 2000000 req, miss ratio 0.3867
+
+W1_zipf_a0.8.oracleGeneral Belady cache size     5841, 2000000 req, miss ratio 0.6194
+W1_zipf_a0.8.oracleGeneral Belady cache size    58401, 2000000 req, miss ratio 0.3974
+W1_zipf_a0.8.oracleGeneral Belady cache size   233604, 2000000 req, miss ratio 0.2920
+
+W1_zipf_a1.0.csv FIFO cache size     3425, 2000000 req, miss ratio 0.5365
+W1_zipf_a1.0.csv FIFO cache size    34241, 2000000 req, miss ratio 0.3488
+W1_zipf_a1.0.csv FIFO cache size   136962, 2000000 req, miss ratio 0.2332
+W1_zipf_a1.0.csv LRU cache size     3425, 2000000 req, miss ratio 0.5007
+W1_zipf_a1.0.csv LRU cache size    34241, 2000000 req, miss ratio 0.3168
+W1_zipf_a1.0.csv LRU cache size   136962, 2000000 req, miss ratio 0.2104
+W1_zipf_a1.0.csv LFU cache size     3425, 2000000 req, miss ratio 0.4195
+W1_zipf_a1.0.csv LFU cache size    34241, 2000000 req, miss ratio 0.2777
+W1_zipf_a1.0.csv LFU cache size   136962, 2000000 req, miss ratio 0.2022
+W1_zipf_a1.0.csv Clock cache size     3425, 2000000 req, miss ratio 0.4905
+W1_zipf_a1.0.csv Clock cache size    34241, 2000000 req, miss ratio 0.3088
+W1_zipf_a1.0.csv Clock cache size   136962, 2000000 req, miss ratio 0.2065
+
+W1_zipf_a1.0.oracleGeneral Belady cache size     3425, 2000000 req, miss ratio 0.3568
+W1_zipf_a1.0.oracleGeneral Belady cache size    34241, 2000000 req, miss ratio 0.2128
+W1_zipf_a1.0.oracleGeneral Belady cache size   136962, 2000000 req, miss ratio 0.1712
+
+W1_zipf_a1.2.csv FIFO cache size     1288, 2000000 req, miss ratio 0.2567
+W1_zipf_a1.2.csv FIFO cache size    12878, 2000000 req, miss ratio 0.1347
+W1_zipf_a1.2.csv FIFO cache size    51512, 2000000 req, miss ratio 0.0860
+W1_zipf_a1.2.csv LRU cache size     1288, 2000000 req, miss ratio 0.2252
+W1_zipf_a1.2.csv LRU cache size    12878, 2000000 req, miss ratio 0.1166
+W1_zipf_a1.2.csv LRU cache size    51512, 2000000 req, miss ratio 0.0757
+W1_zipf_a1.2.csv LFU cache size     1288, 2000000 req, miss ratio 0.1783
+W1_zipf_a1.2.csv LFU cache size    12878, 2000000 req, miss ratio 0.0992
+W1_zipf_a1.2.csv LFU cache size    51512, 2000000 req, miss ratio 0.0727
+W1_zipf_a1.2.csv Clock cache size     1288, 2000000 req, miss ratio 0.2182
+W1_zipf_a1.2.csv Clock cache size    12878, 2000000 req, miss ratio 0.1128
+W1_zipf_a1.2.csv Clock cache size    51512, 2000000 req, miss ratio 0.0742
+
+W1_zipf_a1.2.oracleGeneral Belady cache size     1288, 2000000 req, miss ratio 0.1484
+W1_zipf_a1.2.oracleGeneral Belady cache size    12878, 2000000 req, miss ratio 0.0774
+W1_zipf_a1.2.oracleGeneral Belady cache size    51512, 2000000 req, miss ratio 0.0644
+
+W2_uniform.csv FIFO cache size     8647, 2000000 req, miss ratio 0.9914
+W2_uniform.csv FIFO cache size    86461, 2000000 req, miss ratio 0.9153
+W2_uniform.csv FIFO cache size   345843, 2000000 req, miss ratio 0.6879
+W2_uniform.csv LRU cache size     8647, 2000000 req, miss ratio 0.9914
+W2_uniform.csv LRU cache size    86461, 2000000 req, miss ratio 0.9154
+W2_uniform.csv LRU cache size   345843, 2000000 req, miss ratio 0.6882
+W2_uniform.csv LFU cache size     8647, 2000000 req, miss ratio 0.9915
+W2_uniform.csv LFU cache size    86461, 2000000 req, miss ratio 0.9152
+W2_uniform.csv LFU cache size   345843, 2000000 req, miss ratio 0.6882
+W2_uniform.csv Clock cache size     8647, 2000000 req, miss ratio 0.9914
+W2_uniform.csv Clock cache size    86461, 2000000 req, miss ratio 0.9154
+W2_uniform.csv Clock cache size   345843, 2000000 req, miss ratio 0.6885
+
+W2_uniform.oracleGeneral Belady cache size     8647, 2000000 req, miss ratio 0.8759
+W2_uniform.oracleGeneral Belady cache size    86461, 2000000 req, miss ratio 0.6571
+W2_uniform.oracleGeneral Belady cache size   345843, 2000000 req, miss ratio 0.4592
+
+W3_loop.csv FIFO cache size     2248, 2000000 req, miss ratio 1.0000
+W3_loop.csv FIFO cache size    22472, 2000000 req, miss ratio 1.0000
+W3_loop.csv FIFO cache size    89888, 2000000 req, miss ratio 0.1472
+W3_loop.csv LRU cache size     2248, 2000000 req, miss ratio 1.0000
+W3_loop.csv LRU cache size    22472, 2000000 req, miss ratio 1.0000
+W3_loop.csv LRU cache size    89888, 2000000 req, miss ratio 0.1124
+W3_loop.csv LFU cache size     2248, 2000000 req, miss ratio 1.0000
+W3_loop.csv LFU cache size    22472, 2000000 req, miss ratio 1.0000
+W3_loop.csv LFU cache size    89888, 2000000 req, miss ratio 0.1124
+W3_loop.csv Clock cache size     2248, 2000000 req, miss ratio 1.0000
+W3_loop.csv Clock cache size    22472, 2000000 req, miss ratio 1.0000
+W3_loop.csv Clock cache size    89888, 2000000 req, miss ratio 0.1124
+
+W3_loop.oracleGeneral Belady cache size     2248, 2000000 req, miss ratio 0.9191
+W3_loop.oracleGeneral Belady cache size    22472, 2000000 req, miss ratio 0.1922
+W3_loop.oracleGeneral Belady cache size    89888, 2000000 req, miss ratio 0.1124
+
+W4_scan.csv FIFO cache size     4200, 2000000 req, miss ratio 0.8368
+W4_scan.csv FIFO cache size    42000, 2000000 req, miss ratio 0.2999
+W4_scan.csv FIFO cache size   168000, 2000000 req, miss ratio 0.2300
+W4_scan.csv LRU cache size     4200, 2000000 req, miss ratio 0.8369
+W4_scan.csv LRU cache size    42000, 2000000 req, miss ratio 0.2132
+W4_scan.csv LRU cache size   168000, 2000000 req, miss ratio 0.2100
+W4_scan.csv LFU cache size     4200, 2000000 req, miss ratio 0.8322
+W4_scan.csv LFU cache size    42000, 2000000 req, miss ratio 0.2100
+W4_scan.csv LFU cache size   168000, 2000000 req, miss ratio 0.2100
+W4_scan.csv Clock cache size     4200, 2000000 req, miss ratio 0.8369
+W4_scan.csv Clock cache size    42000, 2000000 req, miss ratio 0.2127
+W4_scan.csv Clock cache size   168000, 2000000 req, miss ratio 0.2100
+
+W4_scan.oracleGeneral Belady cache size     4200, 2000000 req, miss ratio 0.5449
+W4_scan.oracleGeneral Belady cache size    42000, 2000000 req, miss ratio 0.2100
+W4_scan.oracleGeneral Belady cache size   168000, 2000000 req, miss ratio 0.2100
+
+W5_shift.csv FIFO cache size     4917, 2000000 req, miss ratio 0.5085
+W5_shift.csv FIFO cache size    49170, 2000000 req, miss ratio 0.3390
+W5_shift.csv FIFO cache size   196678, 2000000 req, miss ratio 0.2832
+W5_shift.csv LRU cache size     4917, 2000000 req, miss ratio 0.4744
+W5_shift.csv LRU cache size    49170, 2000000 req, miss ratio 0.3251
+W5_shift.csv LRU cache size   196678, 2000000 req, miss ratio 0.2820
+W5_shift.csv LFU cache size     4917, 2000000 req, miss ratio 0.6654
+W5_shift.csv LFU cache size    49170, 2000000 req, miss ratio 0.4840
+W5_shift.csv LFU cache size   196678, 2000000 req, miss ratio 0.2820
+W5_shift.csv Clock cache size     4917, 2000000 req, miss ratio 0.4652
+W5_shift.csv Clock cache size    49170, 2000000 req, miss ratio 0.3265
+W5_shift.csv Clock cache size   196678, 2000000 req, miss ratio 0.2821
+
+W5_shift.oracleGeneral Belady cache size     4917, 2000000 req, miss ratio 0.3504
+W5_shift.oracleGeneral Belady cache size    49170, 2000000 req, miss ratio 0.2650
+W5_shift.oracleGeneral Belady cache size   196678, 2000000 req, miss ratio 0.2458
+
+W6_burst.csv FIFO cache size     5628, 2000000 req, miss ratio 0.7612
+W6_burst.csv FIFO cache size    56276, 2000000 req, miss ratio 0.5753
+W6_burst.csv FIFO cache size   225104, 2000000 req, miss ratio 0.3984
+W6_burst.csv LRU cache size     5628, 2000000 req, miss ratio 0.7374
+W6_burst.csv LRU cache size    56276, 2000000 req, miss ratio 0.5448
+W6_burst.csv LRU cache size   225104, 2000000 req, miss ratio 0.3689
+W6_burst.csv LFU cache size     5628, 2000000 req, miss ratio 0.7131
+W6_burst.csv LFU cache size    56276, 2000000 req, miss ratio 0.4998
+W6_burst.csv LFU cache size   225104, 2000000 req, miss ratio 0.3568
+W6_burst.csv Clock cache size     5628, 2000000 req, miss ratio 0.7292
+W6_burst.csv Clock cache size    56276, 2000000 req, miss ratio 0.5354
+W6_burst.csv Clock cache size   225104, 2000000 req, miss ratio 0.3637
+
+W6_burst.oracleGeneral Belady cache size     5628, 2000000 req, miss ratio 0.5697
+W6_burst.oracleGeneral Belady cache size    56276, 2000000 req, miss ratio 0.3704
+W6_burst.oracleGeneral Belady cache size   225104, 2000000 req, miss ratio 0.2814
+
+W7_session.csv FIFO cache size     2766, 2000000 req, miss ratio 0.8420
+W7_session.csv FIFO cache size    27655, 2000000 req, miss ratio 0.6148
+W7_session.csv FIFO cache size   110618, 2000000 req, miss ratio 0.3530
+W7_session.csv LRU cache size     2766, 2000000 req, miss ratio 0.8197
+W7_session.csv LRU cache size    27655, 2000000 req, miss ratio 0.5786
+W7_session.csv LRU cache size   110618, 2000000 req, miss ratio 0.3182
+W7_session.csv LFU cache size     2766, 2000000 req, miss ratio 0.7280
+W7_session.csv LFU cache size    27655, 2000000 req, miss ratio 0.5119
+W7_session.csv LFU cache size   110618, 2000000 req, miss ratio 0.2950
+W7_session.csv Clock cache size     2766, 2000000 req, miss ratio 0.8109
+W7_session.csv Clock cache size    27655, 2000000 req, miss ratio 0.5672
+W7_session.csv Clock cache size   110618, 2000000 req, miss ratio 0.3116
+
+W7_session.oracleGeneral Belady cache size     2766, 2000000 req, miss ratio 0.6202
+W7_session.oracleGeneral Belady cache size    27655, 2000000 req, miss ratio 0.3569
+W7_session.oracleGeneral Belady cache size   110618, 2000000 req, miss ratio 0.1827
+
+W8_sizecost.csv FIFO cache size     5842, 2000000 req, miss ratio 0.8290
+W8_sizecost.csv FIFO cache size    58420, 2000000 req, miss ratio 0.6279
+W8_sizecost.csv FIFO cache size   233680, 2000000 req, miss ratio 0.4271
+W8_sizecost.csv LRU cache size     5842, 2000000 req, miss ratio 0.8073
+W8_sizecost.csv LRU cache size    58420, 2000000 req, miss ratio 0.5936
+W8_sizecost.csv LRU cache size   233680, 2000000 req, miss ratio 0.3939
+W8_sizecost.csv LFU cache size     5842, 2000000 req, miss ratio 0.7202
+W8_sizecost.csv LFU cache size    58420, 2000000 req, miss ratio 0.5357
+W8_sizecost.csv LFU cache size   233680, 2000000 req, miss ratio 0.3784
+W8_sizecost.csv Clock cache size     5842, 2000000 req, miss ratio 0.7990
+W8_sizecost.csv Clock cache size    58420, 2000000 req, miss ratio 0.5826
+W8_sizecost.csv Clock cache size   233680, 2000000 req, miss ratio 0.3874
+
+W8_sizecost.oracleGeneral Belady cache size     5842, 2000000 req, miss ratio 0.6200
+W8_sizecost.oracleGeneral Belady cache size    58420, 2000000 req, miss ratio 0.3981
+W8_sizecost.oracleGeneral Belady cache size   233680, 2000000 req, miss ratio 0.2921
+
+W9_session_sizecost.csv FIFO cache size     2766, 2000000 req, miss ratio 0.8420
+W9_session_sizecost.csv FIFO cache size    27655, 2000000 req, miss ratio 0.6148
+W9_session_sizecost.csv FIFO cache size   110618, 2000000 req, miss ratio 0.3530
+W9_session_sizecost.csv LRU cache size     2766, 2000000 req, miss ratio 0.8197
+W9_session_sizecost.csv LRU cache size    27655, 2000000 req, miss ratio 0.5786
+W9_session_sizecost.csv LRU cache size   110618, 2000000 req, miss ratio 0.3182
+W9_session_sizecost.csv LFU cache size     2766, 2000000 req, miss ratio 0.7280
+W9_session_sizecost.csv LFU cache size    27655, 2000000 req, miss ratio 0.5119
+W9_session_sizecost.csv LFU cache size   110618, 2000000 req, miss ratio 0.2950
+W9_session_sizecost.csv Clock cache size     2766, 2000000 req, miss ratio 0.8109
+W9_session_sizecost.csv Clock cache size    27655, 2000000 req, miss ratio 0.5672
+W9_session_sizecost.csv Clock cache size   110618, 2000000 req, miss ratio 0.3116
+
+W9_session_sizecost.oracleGeneral Belady cache size     2766, 2000000 req, miss ratio 0.6202
+W9_session_sizecost.oracleGeneral Belady cache size    27655, 2000000 req, miss ratio 0.3569
+W9_session_sizecost.oracleGeneral Belady cache size   110618, 2000000 req, miss ratio 0.1827
