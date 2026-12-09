@@ -1,0 +1,7 @@
+--- PASS: TestParseTrace (0.00s)
+--- PASS: TestReplayCountsLikeTheSimulator (0.04s)
+--- PASS: TestWarmupBoundary (0.02s)
+--- PASS: TestClosedAndOpenComplete (0.22s)
+    loadgen_test.go:111: p95: closed 1.12 ms, open 221.44 ms; max: closed 300.3, open 300.3
+--- PASS: TestOpenLoopSeesTheStallClosedLoopHides (2.83s)
+ok  	github.com/tanmay2205/adaptive-cache/cache/internal/loadgen	4.154s
