@@ -161,7 +161,7 @@ def run(traces: list[str], out: str, reps: int, policies, sizes, parallel: int =
     print(f"merged {len(rows)} rows into {out}")
 
 
-def compare_cells(raw: str, trace_dir: str, out: str) -> int:
+def compare_cells(raw: str, trace_dirs: list[str], out: str) -> int:
     from sim.policies.classic import LFU, LRU
     from sim.policies.fifo import FIFO
     from sim.policies.modern import S3FIFO, SIEVE
@@ -184,7 +184,11 @@ def compare_cells(raw: str, trace_dir: str, out: str) -> int:
                     "diff_mean_pp", "max_abs_diff_pp", "within_0.5pp"])
         for (wl, frac, pol), hrs in sorted(cells.items()):
             if wl not in loaded:
-                loaded[wl] = load_trace(os.path.join(trace_dir, wl + ".csv"))
+                paths = [os.path.join(d, wl + ".csv") for d in trace_dirs]
+                found = [p for p in paths if os.path.exists(p)]
+                if len(found) != 1:
+                    raise SystemExit(f"trace {wl}: found {len(found)} of {paths}")
+                loaded[wl] = load_trace(found[0])
             cap = caps[(wl, frac, pol)]
             res = sim_run(loaded[wl], makers[pol](cap), cap)
             sim_hr = res.hits / res.requests
@@ -212,7 +216,7 @@ def main(argv=None) -> int:
     r.add_argument("--parallel", type=int, default=1)
     c = sub.add_parser("compare")
     c.add_argument("--raw", required=True)
-    c.add_argument("--trace-dir", required=True)
+    c.add_argument("--trace-dir", nargs="+", required=True)
     c.add_argument("--out", required=True)
     a = ap.parse_args(argv)
     if a.cmd == "run":
