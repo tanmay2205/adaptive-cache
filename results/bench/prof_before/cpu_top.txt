@@ -1,0 +1,27 @@
+File: store.test.exe
+Build ID: C:\Users\hp\AppData\Local\Temp\go-build2674337628\b001\store.test.exe2026-12-09 17:00:43.7773969 +0530 IST
+Type: cpu
+Time: 2026-12-09 17:00:44 IST
+Duration: 4.36s, Total samples = 59190ms (1357.62%)
+Showing nodes accounting for 38900ms, 65.72% of 59190ms total
+Dropped 235 nodes (cum <= 295.95ms)
+Showing top 18 nodes out of 119
+      flat  flat%   sum%        cum   cum%
+    5310ms  8.97%  8.97%     5310ms  8.97%  runtime.semasleep
+    4340ms  7.33% 16.30%     4340ms  7.33%  runtime.procyieldAsm
+    4220ms  7.13% 23.43%     4220ms  7.13%  internal/runtime/maps.ctrlGroup.matchH2 (inline)
+    3720ms  6.28% 29.72%     8550ms 14.45%  runtime.mapaccess2_faststr
+    2700ms  4.56% 34.28%     2700ms  4.56%  runtime.osyield.func1
+    2340ms  3.95% 38.23%     4690ms  7.92%  runtime.mapassign_faststr
+    1910ms  3.23% 41.46%     2920ms  4.93%  runtime.tryDeferToSpanScan
+    1880ms  3.18% 44.64%     2580ms  4.36%  container/list.(*List).MoveToBack (inline)
+    1850ms  3.13% 47.76%    25040ms 42.30%  github.com/tanmay2205/adaptive-cache/cache/internal/store.(*Store).Get
+    1760ms  2.97% 50.73%     1760ms  2.97%  internal/runtime/maps.memHashAES
+    1460ms  2.47% 53.20%     7810ms 13.19%  internal/sync.(*Mutex).Unlock (inline)
+    1400ms  2.37% 55.57%    10360ms 17.50%  sync.(*RWMutex).Lock
+    1090ms  1.84% 57.41%     1090ms  1.84%  github.com/tanmay2205/adaptive-cache/cache/internal/store.fnv1a (inline)
+    1060ms  1.79% 59.20%     1060ms  1.79%  github.com/tanmay2205/adaptive-cache/cache/internal/store.(*item).expired (inline)
+    1000ms  1.69% 60.89%    50880ms 85.96%  github.com/tanmay2205/adaptive-cache/cache/internal/store.benchStore.func2
+     980ms  1.66% 62.54%     8750ms 14.78%  internal/sync.(*Mutex).lockSlow
+     970ms  1.64% 64.18%     4390ms  7.42%  github.com/tanmay2205/adaptive-cache/cache/internal/store.(*shard).remove (inline)
+     910ms  1.54% 65.72%     1060ms  1.79%  github.com/tanmay2205/adaptive-cache/cache/internal/policy.(*queue).front (inline)

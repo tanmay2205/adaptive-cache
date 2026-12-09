@@ -5,8 +5,8 @@ OS: Microsoft Windows 11 Home Single Language, version 10.0.26300, build 26300 (
 Go version: go1.27.2 windows/amd64; C compiler used for cgo and the race detector: MSYS2 UCRT64 gcc 16.2.0 (Rev5), selected with go env -w CC
 Python version: 3.13.7 (project venv in .venv); pip 25.2; pandas 3.0.6; matplotlib 3.11.2; numpy 2.5.4
 Docker version / limits: Docker 28.3.3 (build 980b856), Docker Desktop; engine VM reports 16 CPUs and MemTotal 7946301440 bytes (about 7.4 GiB)
-Other load on machine while benchmarking: NOT YET MEASURED. No benchmark has been run in Unit 0. Working snapshot on 2026-10-18 with VS Code, Chrome and Docker Desktop open (largest memory users: vmmemWSL 2315 MB, Code 736 MB, dwm 631 MB, chrome 319 MB and 306 MB). Rule: re-check and re-record this field before every benchmark run (amendment A6).
-Date: 2026-10-28 (last updated; fields first filled 2026-10-18)
+Other load on machine while benchmarking: refreshed 2026-12-09 16:58 just before the Unit 5B store micro-benchmarks: on AC power (battery 100%), power plan Balanced, CPU load 1%, 2.4 GB RAM free; largest processes by memory: Memory Compression 1664 MB, claude 613 MB, vmmemWSL 359 MB, brave 348 MB, chrome 279 MB, Code 271 MB. Benchmarks run by Claude on this machine in a Claude Code session (A9 c). Rule: re-check and re-record this field before every benchmark run (amendment A6).
+Date: 2026-12-09 (last updated; fields first filled 2026-10-18)
 ## Notes (added in Unit 0)
 - Git 2.45.2.windows.1; core.autocrlf is true.
 - Shell used in the VS Code terminal: PowerShell.

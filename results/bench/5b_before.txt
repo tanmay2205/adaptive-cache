@@ -1,0 +1,66 @@
+goos: windows
+goarch: amd64
+pkg: github.com/tanmay2205/adaptive-cache/cache/internal/store
+cpu: AMD Ryzen 7 7840HS w/ Radeon 780M Graphics     
+BenchmarkStore/LRU/shards=1/goroutines=1-16         	 3798279	       281.5 ns/op	   3553063 ops/s
+BenchmarkStore/LRU/shards=1/goroutines=1-16         	 4194483	       311.3 ns/op	   3213311 ops/s
+BenchmarkStore/LRU/shards=1/goroutines=1-16         	 3770452	       292.9 ns/op	   3413853 ops/s
+BenchmarkStore/LRU/shards=1/goroutines=1-16         	 4088593	       294.8 ns/op	   3393127 ops/s
+BenchmarkStore/LRU/shards=1/goroutines=1-16         	 4227552	       306.8 ns/op	   3260532 ops/s
+BenchmarkStore/LRU/shards=1/goroutines=8-16         	 2666364	       404.6 ns/op	   2469843 ops/s
+BenchmarkStore/LRU/shards=1/goroutines=8-16         	 2646220	       429.2 ns/op	   2329413 ops/s
+BenchmarkStore/LRU/shards=1/goroutines=8-16         	 2826081	       397.3 ns/op	   2516269 ops/s
+BenchmarkStore/LRU/shards=1/goroutines=8-16         	 2147685	       555.8 ns/op	   1798860 ops/s
+BenchmarkStore/LRU/shards=1/goroutines=8-16         	 1932016	       542.3 ns/op	   1843563 ops/s
+BenchmarkStore/LRU/shards=1/goroutines=64-16        	 1950543	       600.4 ns/op	   1664836 ops/s
+BenchmarkStore/LRU/shards=1/goroutines=64-16        	 1972714	       621.1 ns/op	   1610325 ops/s
+BenchmarkStore/LRU/shards=1/goroutines=64-16        	 1967500	       552.6 ns/op	   1809736 ops/s
+BenchmarkStore/LRU/shards=1/goroutines=64-16        	 2138800	       565.6 ns/op	   1768449 ops/s
+BenchmarkStore/LRU/shards=1/goroutines=64-16        	 2155701	       547.0 ns/op	   1828787 ops/s
+BenchmarkStore/LRU/shards=64/goroutines=1-16        	 4336492	       286.1 ns/op	   3499632 ops/s
+BenchmarkStore/LRU/shards=64/goroutines=1-16        	 3794898	       295.6 ns/op	   3383646 ops/s
+BenchmarkStore/LRU/shards=64/goroutines=1-16        	 4139187	       303.0 ns/op	   3300380 ops/s
+BenchmarkStore/LRU/shards=64/goroutines=1-16        	 3558220	       301.3 ns/op	   3318025 ops/s
+BenchmarkStore/LRU/shards=64/goroutines=1-16        	 3967576	       293.7 ns/op	   3403885 ops/s
+BenchmarkStore/LRU/shards=64/goroutines=8-16        	19525358	        66.27 ns/op	  15086375 ops/s
+BenchmarkStore/LRU/shards=64/goroutines=8-16        	20870784	        56.49 ns/op	  17699252 ops/s
+BenchmarkStore/LRU/shards=64/goroutines=8-16        	18548143	        55.24 ns/op	  18099595 ops/s
+BenchmarkStore/LRU/shards=64/goroutines=8-16        	19792116	        55.33 ns/op	  18073278 ops/s
+BenchmarkStore/LRU/shards=64/goroutines=8-16        	21878826	        57.12 ns/op	  17513171 ops/s
+BenchmarkStore/LRU/shards=64/goroutines=64-16       	24189304	        48.73 ns/op	  20523368 ops/s
+BenchmarkStore/LRU/shards=64/goroutines=64-16       	24536464	        47.52 ns/op	  21042228 ops/s
+BenchmarkStore/LRU/shards=64/goroutines=64-16       	25076587	        50.37 ns/op	  19855266 ops/s
+BenchmarkStore/LRU/shards=64/goroutines=64-16       	24172543	        52.13 ns/op	  19180864 ops/s
+BenchmarkStore/LRU/shards=64/goroutines=64-16       	21872106	        52.97 ns/op	  18877345 ops/s
+BenchmarkStore/SIEVE/shards=1/goroutines=1-16       	 6051921	       217.1 ns/op	   4604500 ops/s
+BenchmarkStore/SIEVE/shards=1/goroutines=1-16       	 5908320	       228.6 ns/op	   4373609 ops/s
+BenchmarkStore/SIEVE/shards=1/goroutines=1-16       	 4988239	       214.6 ns/op	   4662290 ops/s
+BenchmarkStore/SIEVE/shards=1/goroutines=1-16       	 5906607	       205.9 ns/op	   4853571 ops/s
+BenchmarkStore/SIEVE/shards=1/goroutines=1-16       	 5314291	       206.1 ns/op	   4850186 ops/s
+BenchmarkStore/SIEVE/shards=1/goroutines=8-16       	 3855745	       295.0 ns/op	   3389271 ops/s
+BenchmarkStore/SIEVE/shards=1/goroutines=8-16       	 3894931	       314.4 ns/op	   3182322 ops/s
+BenchmarkStore/SIEVE/shards=1/goroutines=8-16       	 3552480	       296.2 ns/op	   3378207 ops/s
+BenchmarkStore/SIEVE/shards=1/goroutines=8-16       	 3544350	       287.3 ns/op	   3481511 ops/s
+BenchmarkStore/SIEVE/shards=1/goroutines=8-16       	 3611562	       293.8 ns/op	   3404944 ops/s
+BenchmarkStore/SIEVE/shards=1/goroutines=64-16      	 3465534	       338.0 ns/op	   2957848 ops/s
+BenchmarkStore/SIEVE/shards=1/goroutines=64-16      	 3413640	       358.0 ns/op	   2792537 ops/s
+BenchmarkStore/SIEVE/shards=1/goroutines=64-16      	 3209630	       383.7 ns/op	   2605911 ops/s
+BenchmarkStore/SIEVE/shards=1/goroutines=64-16      	 3247316	       351.6 ns/op	   2845767 ops/s
+BenchmarkStore/SIEVE/shards=1/goroutines=64-16      	 3216506	       365.2 ns/op	   2736056 ops/s
+BenchmarkStore/SIEVE/shards=64/goroutines=1-16      	 5918379	       208.2 ns/op	   4800113 ops/s
+BenchmarkStore/SIEVE/shards=64/goroutines=1-16      	 5537458	       206.3 ns/op	   4849686 ops/s
+BenchmarkStore/SIEVE/shards=64/goroutines=1-16      	 5158658	       195.5 ns/op	   5117930 ops/s
+BenchmarkStore/SIEVE/shards=64/goroutines=1-16      	 5654668	       200.9 ns/op	   4974385 ops/s
+BenchmarkStore/SIEVE/shards=64/goroutines=1-16      	 5375098	       216.7 ns/op	   4615553 ops/s
+BenchmarkStore/SIEVE/shards=64/goroutines=8-16      	22264936	        57.06 ns/op	  17529894 ops/s
+BenchmarkStore/SIEVE/shards=64/goroutines=8-16      	22052418	        58.38 ns/op	  17121553 ops/s
+BenchmarkStore/SIEVE/shards=64/goroutines=8-16      	22418089	        59.18 ns/op	  16900216 ops/s
+BenchmarkStore/SIEVE/shards=64/goroutines=8-16      	21624738	        56.09 ns/op	  17827119 ops/s
+BenchmarkStore/SIEVE/shards=64/goroutines=8-16      	20942115	        54.98 ns/op	  18194880 ops/s
+BenchmarkStore/SIEVE/shards=64/goroutines=64-16     	29768031	        41.25 ns/op	  24248846 ops/s
+BenchmarkStore/SIEVE/shards=64/goroutines=64-16     	28472857	        40.82 ns/op	  24515551 ops/s
+BenchmarkStore/SIEVE/shards=64/goroutines=64-16     	29615954	        41.04 ns/op	  24381258 ops/s
+BenchmarkStore/SIEVE/shards=64/goroutines=64-16     	28854129	        40.84 ns/op	  24477093 ops/s
+BenchmarkStore/SIEVE/shards=64/goroutines=64-16     	29007507	        41.79 ns/op	  23934475 ops/s
+PASS
+ok  	github.com/tanmay2205/adaptive-cache/cache/internal/store	96.931s

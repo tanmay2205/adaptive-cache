@@ -2,7 +2,7 @@
 Updated: 2026-12-09   Tags: phase-0, phase-1, protocol-v1, phase-2, phase-3, phase-4, phase-5a (Unit 5A checkpoint commit)
 Tier target: 2 (decide later; Tier 1 is the guaranteed minimum)
 Last completed unit: 5A - Go engine part A (docs/checkpoints/phase-5a.md). Verdict: PASSED. Before it: Unit 4 (PASSED WITH ONE OWNER WAIVER), Unit 3, Unit 2 (open items), Unit 1, Unit 0
-Current unit: 5B - Go engine part B (approved 2026-12-10, D-076)
+Current unit: 5B - Go engine part B (approved 2026-12-09, D-076)
 Next unit: 6 (needs owner approval after Unit 5B review)
 In progress: Unit 5B inc 1-3 done (Go LFU, SIEVE D-076; S3-FIFO D-077; golden test 60/60 exact D-078); next benchmarks. Unit 2 open items: real traces not downloaded, R2 R3 formats UNVERIFIED, cluster/volume choice open. Byte capacity + Belady-size deferred to Phase 14 (D-069)
 GitHub: remote origin https://github.com/tanmay2205/adaptive-cache (public), branch main. Rules (D-031): commit after every increment; push in batches when the assistant says a push is due; never force-push or rewrite history; if a push is rejected stop and paste the error; paper PDFs and long quotes are never committed; sign-in is done by the user in the browser

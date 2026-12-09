@@ -1,0 +1,7 @@
+goos: windows
+goarch: amd64
+pkg: github.com/tanmay2205/adaptive-cache/cache/internal/store
+cpu: AMD Ryzen 7 7840HS w/ Radeon 780M Graphics     
+BenchmarkStore/LRU/shards=64/goroutines=64-16         	45858559	        48.71 ns/op	  20462786 ops/s
+PASS
+ok  	github.com/tanmay2205/adaptive-cache/cache/internal/store	4.693s
