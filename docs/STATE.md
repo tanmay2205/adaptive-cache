@@ -1,13 +1,13 @@
 # PROJECT STATE (<=60 lines; replace, don't append)
-Updated: 2026-12-08   Commit: see `git log -1` (Unit 1 checkpoint commit)   Tags: phase-0 (0875cca); phase-1 and protocol-v1 on the Unit 1 checkpoint commit (verified 2026-12-08: both on 758e7ad)
+Updated: 2026-12-09   Tags: phase-0, phase-1, protocol-v1, phase-2 (Unit 2 checkpoint commit)
 Tier target: 2 (decide later; Tier 1 is the guaranteed minimum)
-Last completed unit: 1 - Literature review and experiment protocol (docs/checkpoints/phase-1.md). Verdict: PASSED WITH ONE OWNER WAIVER (criterion 7); tags verified 2026-12-08.. Before it: Unit 0 (tag phase-0 on 0875cca, exam 22/24)
-Current unit: 2 - Workloads and traces (blueprint Phase 2), autonomous mode (A9)
-Next unit: 2 - Workloads and traces (blueprint Phase 2)     Status: gate WAIVED by the owner 2026-12-08 (D-044); the waived items are DEBT, not a pass
-In progress: Unit 2 implementation done (inc 1-8, commits '2 inc'); STOPPED for owner review before CHECKPOINT. Not done: real traces not downloaded, R2 R3 formats UNVERIFIED, cluster/volume/file choice open
+Last completed unit: 2 - Workloads and traces (docs/checkpoints/phase-2.md). Verdict: PASSED WITH OPEN ITEMS (real traces, D-053). Before it: Unit 1 (PASSED WITH ONE OWNER WAIVER), Unit 0
+Current unit: 3 - Trace-driven simulator, classic policies and Belady OPT (blueprint Phase 3), autonomous mode (A9)
+Next unit: 4 - Modern baselines and the headroom gate (blueprint Phase 4)   Status: not started; needs owner approval at Unit 3 end
+In progress: Unit 3 started 2026-12-09 (D-053). Unit 2 open items: real traces not downloaded, R2 R3 formats UNVERIFIED, cluster/volume choice open
 GitHub: remote origin https://github.com/tanmay2205/adaptive-cache (public), branch main. Rules (D-031): commit after every increment; push in batches when the assistant says a push is due; never force-push or rewrite history; if a push is rejected stop and paste the error; paper PDFs and long quotes are never committed; sign-in is done by the user in the browser
 Frozen documents: docs/protocol.md at tag protocol-v1 (any change is a DEVIATION, protocol Section 17). Interfaces frozen: none yet (blueprint 3.3 and 3.4 are the plan)
-Key decisions in force: Part 1D (D-001 to D-011) plus D-012 to D-052   Amendments in force: A1-A7, A9 autonomous mode (A8 PROPOSED, owner decides)
+Key decisions in force: Part 1D (D-001 to D-011) plus D-012 to D-053   Amendments in force: A1-A7, A9 autonomous mode (A8 PROPOSED, owner decides)
 Confirmed results (pointers): Unit 2 workload properties, 63/63 checks [RAN-CC] (docs/evidence/unit2/inc8_checks.txt); no policy results yet
 Protocol facts Unit 2 must follow: real traces R1 Twitter, R2 MSR Cambridge, R3 Tencent (reserve R4 to R6); subsampling = MurmurHash3 key hash, seed 0, power-of-two rate, cap 5,000,000 requests; floors 100,000 unique objects and 100-object cells; workloads W1 to W9 parameters fixed in Unit 2 before any policy runs; trace data never committed; licences re-read on download day
 Open problems:
@@ -24,4 +24,4 @@ Assumptions: shell is PowerShell; dates from Get-Date; fallback heuristic S3-FIF
 Environment: results/ENVIRONMENT.md (Date 2026-10-28), unchanged in Unit 1; Go 1.27.2, Python 3.13.7 (.venv), Docker 28.3.3
 Machine-local setup (not in repo): VS Code user setting terminal.integrated.env.windows; go env CC=C:\msys64\ucrt64\bin\gcc.exe
 Carry into Unit 2: docs/checkpoints/phase-1.md, this file, `git tag --list` output, protocol Sections 5 and 6, packet from `python tools/make_context_packet.py --unit 2`
-NEXT ACTION (single, concrete): owner reviews Unit 2 (docs/workloads.md, docs/evidence/unit2/inc8_checks.txt), decides the R1 cluster and downloads R1-R3 per scripts/download/README.md, then issues CHECKPOINT
+NEXT ACTION (single, concrete): Unit 3 increment 1 - simulator runner (object-count capacity, warm-up) with FIFO and hand-checked tests
