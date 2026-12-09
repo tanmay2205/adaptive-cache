@@ -31,3 +31,9 @@ The protocol's success rule (13.4-13.5) says learning helps on a trace only if t
 
 **Q10. Is a large ROOM a promise that learning will help?**
 No. ROOM is an upper bound. OPT knows the future; a learned policy only predicts it, and closes part of the gap at best. A large ROOM only means the experiment is worth running.
+
+**Q11. The W2 control has the largest ROOM. Does that break the project?**
+No, but it limits what ROOM can say. On uniform random keys no policy that predicts from the past can beat the others, yet OPT still does far better because it knows the future. So ROOM measures "future knowledge gap", not "learnable pattern". The real test is protocol 13.5: a learned policy that helps on W2 signals a bug or leakage. ROOM only rules out traces where even OPT barely helps.
+
+**Q12. Why keep W-TinyLFU when it failed the cross-check?**
+The failure was explained, not ignored: libCacheSim's version differs from the paper in three named ways, and copying those three into a test variant reproduced most of libCacheSim's numbers. The owner chose the paper-faithful version and waived the check (D-068). The rule itself was not changed after the run, and the failure is reported.
