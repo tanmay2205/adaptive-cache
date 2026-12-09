@@ -7,8 +7,6 @@ import (
 	"sync"
 	"testing"
 	"time"
-
-	"github.com/tanmay2205/adaptive-cache/cache/internal/policy"
 )
 
 // fakeClock is a clock tests move by hand. It has a lock because the sweeper
@@ -180,34 +178,4 @@ func TestBadSweepOptions(t *testing.T) {
 			t.Errorf("%+v: err %v", o, err)
 		}
 	}
-}
-
-// The read-lock Get path (SIEVE) applies lazy expiry like the locked one, and
-// a hit through it still reaches the policy.
-func TestSharedGetPath(t *testing.T) {
-	clk := &fakeClock{t: time.Unix(1_000_000, 0)}
-	s, err := New(Options{Shards: 1, Capacity: 3, Now: clk.Now,
-		NewPolicy: func(c int64) policy.Policy { return policy.NewSIEVE() }})
-	if err != nil {
-		t.Fatal(err)
-	}
-	if s.shards[0].hitter == nil {
-		t.Fatal("SIEVE store does not use the read-lock path")
-	}
-	_ = s.Set("A", []byte("1"), time.Second)
-	_ = s.Set("B", []byte("1"), 0)
-	_ = s.Set("C", []byte("1"), 0)
-	if _, ok := s.Get("B"); !ok { // B visited
-		t.Fatal("miss on B")
-	}
-	clk.Advance(2 * time.Second)
-	if _, ok := s.Get("A"); ok || s.Len() != 2 {
-		t.Fatalf("expired A: len %d", s.Len())
-	}
-	_ = s.Set("D", []byte("1"), 0)
-	_ = s.Set("E", []byte("1"), 0) // full: B visited survives, C evicted
-	if !s.Contains("B") || s.Contains("C") {
-		t.Fatal("hit through the read-lock path was lost")
-	}
-	checkInvariants(t, s)
 }

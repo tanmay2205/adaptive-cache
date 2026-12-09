@@ -70,7 +70,6 @@ type shard struct {
 	used     int64
 	capacity int64
 	pol      policy.Policy
-	hitter   policy.ConcurrentHitter // pol, if hits can run under the read lock (D-079)
 }
 
 // New builds a store. Capacity is split as evenly as possible: each shard
@@ -99,7 +98,6 @@ func New(o Options) (*Store, error) {
 		}
 		s.shards[i] = &shard{items: map[string]*item{}, idx: map[string]int{},
 			capacity: c, pol: o.NewPolicy(c)}
-		s.shards[i].hitter, _ = s.shards[i].pol.(policy.ConcurrentHitter)
 	}
 	if o.SweepInterval > 0 {
 		s.stop, s.done = make(chan struct{}), make(chan struct{})
@@ -128,16 +126,12 @@ func (s *Store) shardFor(key string) *shard {
 	return s.shards[fnv1a(key)%uint64(len(s.shards))]
 }
 
-// Get returns the value and true on a hit. The returned slice is shared with
-// the store and must not be modified. If the shard's policy implements
-// ConcurrentHitter, a hit needs only the read lock; otherwise Get takes the
-// write lock, because the hit changes the policy (LRU moves the key).
+// Get returns the value and true on a hit. It takes the shard's write lock
+// because a hit updates the policy (LRU moves the key). The returned slice
+// is shared with the store and must not be modified.
 func (s *Store) Get(key string) ([]byte, bool) {
 	sh := s.shardFor(key)
 	now := s.now()
-	if sh.hitter != nil {
-		return sh.getShared(key, now)
-	}
 	sh.mu.Lock()
 	defer sh.mu.Unlock()
 	it, ok := sh.items[key]
@@ -265,30 +259,4 @@ func (sh *shard) remove(key string) {
 	sh.idx[last] = i
 	sh.keys = sh.keys[:len(sh.keys)-1]
 	delete(sh.idx, key)
-}
-
-// getShared is Get for policies with a concurrent hit path: lookup and hit
-// under the read lock. An expired item needs the write lock to be removed;
-// it is looked up again there, since another goroutine may have changed it.
-func (sh *shard) getShared(key string, now time.Time) ([]byte, bool) {
-	sh.mu.RLock()
-	it, ok := sh.items[key]
-	if !ok {
-		sh.mu.RUnlock()
-		return nil, false
-	}
-	if !it.expired(now) {
-		sh.hitter.ConcurrentHit(key, now)
-		v := it.value
-		sh.mu.RUnlock()
-		return v, true
-	}
-	sh.mu.RUnlock()
-	sh.mu.Lock()
-	defer sh.mu.Unlock()
-	if it, ok := sh.items[key]; ok && it.expired(now) {
-		sh.remove(key)
-		sh.pol.OnDelete(key)
-	}
-	return nil, false
 }

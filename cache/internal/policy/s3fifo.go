@@ -2,7 +2,6 @@ package policy
 
 import (
 	"container/list"
-	"sync/atomic"
 	"time"
 )
 
@@ -26,7 +25,7 @@ import (
 type S3FIFO struct {
 	sCap, mCap, gCap int64
 	s, m, g          sizedFIFO
-	freq             map[string]*atomic.Int32 // hit counter, capped at 3 (D-079)
+	freq             map[string]int
 }
 
 // NewS3FIFO builds an S3-FIFO for a cache of the given capacity. The shares
@@ -36,26 +35,14 @@ func NewS3FIFO(capacity int64) *S3FIFO {
 	return &S3FIFO{sCap: sCap, mCap: capacity - sCap,
 		gCap: int64(float64(capacity) * 0.90),
 		s:    newSizedFIFO(), m: newSizedFIFO(), g: newSizedFIFO(),
-		freq: map[string]*atomic.Int32{}}
+		freq: map[string]int{}}
 }
 
 func (p *S3FIFO) Name() string { return "S3-FIFO" }
 
-func (p *S3FIFO) OnHit(key string, now time.Time) { p.ConcurrentHit(key, now) }
-
-// ConcurrentHit raises the key's counter by 1, up to 3. The simulator's
-// counter has no cap, but every decision only asks c >= 1, c >= 2 or
-// min(c, 3), so the cap changes nothing and stops hot keys from writing.
-func (p *S3FIFO) ConcurrentHit(key string, _ time.Time) {
-	c, ok := p.freq[key]
-	if !ok {
-		return
-	}
-	for {
-		f := c.Load()
-		if f >= 3 || c.CompareAndSwap(f, f+1) {
-			return
-		}
+func (p *S3FIFO) OnHit(key string, _ time.Time) {
+	if _, ok := p.freq[key]; ok {
+		p.freq[key]++
 	}
 }
 
@@ -68,7 +55,7 @@ func (p *S3FIFO) OnInsert(key string, size int64, _ time.Duration, _ time.Time) 
 	} else {
 		p.s.push(key, size)
 	}
-	p.freq[key] = new(atomic.Int32)
+	p.freq[key] = 0
 	for p.g.used > p.gCap {
 		p.g.popFront()
 	}
@@ -91,10 +78,10 @@ func (p *S3FIFO) Victim() (string, bool) {
 func (p *S3FIFO) victimSmall() (string, bool) {
 	for p.s.len() > 0 {
 		key, size := p.s.front()
-		if p.freq[key].Load() >= 2 {
+		if p.freq[key] >= 2 {
 			p.s.remove(key)
 			p.m.push(key, size)
-			p.freq[key].Store(0)
+			p.freq[key] = 0
 			continue
 		}
 		if size <= p.gCap {
@@ -108,12 +95,12 @@ func (p *S3FIFO) victimSmall() (string, bool) {
 func (p *S3FIFO) victimMain() string {
 	for {
 		key, _ := p.m.front()
-		f := p.freq[key].Load()
+		f := p.freq[key]
 		if f == 0 {
 			return key
 		}
 		p.m.moveToBack(key)
-		p.freq[key].Store(min(f, 3) - 1)
+		p.freq[key] = min(f, 3) - 1
 	}
 }
 
