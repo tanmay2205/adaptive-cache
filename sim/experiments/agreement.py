@@ -83,6 +83,24 @@ def stop(p: subprocess.Popen) -> None:
         p.wait(10)
 
 
+def start_node(exe, bport: int, pol: str, cap: int, log) -> tuple[int, subprocess.Popen]:
+    """Start a node on a free port. Windows sometimes refuses a port that was
+    just reported free ("forbidden by its access permissions", D-092), so try
+    a fresh port up to 5 times."""
+    for attempt in range(5):
+        nport = free_port()
+        try:
+            return nport, start([exe["node"], "-addr", f"127.0.0.1:{nport}",
+                                 "-backend", f"http://127.0.0.1:{bport}",
+                                 "-policy", pol, "-capacity", str(cap), "-mode", "items",
+                                 "-shards", str(SHARDS), "-sweep", "0"],
+                                f"http://127.0.0.1:{nport}/metrics", log)
+        except RuntimeError:
+            if attempt == 4:
+                raise
+            time.sleep(1)
+
+
 def capacity(trace_path: str, frac: float) -> int:
     from sim.runner import capacity_for, load_trace
     return capacity_for(load_trace(trace_path), frac)
@@ -93,21 +111,7 @@ def _one(exe, bport, tp, name, frac, cap, pol, rep, part, log_path) -> float:
     Each replay logs to its own file next to its part: parallel appends to one
     shared log lost lines on Windows (first full run)."""
     with open(part + ".log", "a", encoding="utf-8") as log:
-        # Windows sometimes refuses a port that was just reported free
-        # ("forbidden by its access permissions"); try a fresh port, 5 times.
-        for attempt in range(5):
-            nport = free_port()
-            try:
-                node = start([exe["node"], "-addr", f"127.0.0.1:{nport}",
-                              "-backend", f"http://127.0.0.1:{bport}",
-                              "-policy", pol, "-capacity", str(cap),
-                              "-mode", "items", "-shards", str(SHARDS), "-sweep", "0"],
-                             f"http://127.0.0.1:{nport}/metrics", log)
-                break
-            except RuntimeError:
-                if attempt == 4:
-                    raise
-                time.sleep(1)
+        nport, node = start_node(exe, bport, pol, cap, log)
         t0 = time.time()
         try:
             subprocess.run([exe["loadgen"], "-node", f"http://127.0.0.1:{nport}",

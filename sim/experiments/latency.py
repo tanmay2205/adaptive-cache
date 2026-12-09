@@ -22,7 +22,7 @@ import sys
 import tempfile
 import time
 
-from sim.experiments.agreement import SHARDS, build, capacity, free_port, start, stop
+from sim.experiments.agreement import SHARDS, build, free_port, start, start_node, stop
 
 POLICIES = ("LRU", "LFU", "SIEVE", "S3-FIFO")   # blueprint Phase 6 list
 FRAC = 0.10
@@ -39,6 +39,13 @@ def run(traces: list[str], out: str, reps: int, policies, rate: float, limit: in
     exe = build(bin_dir)
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
     log_path = out + ".log"
+    # Resume: runs already in `out` are skipped (a run that failed wrote no row).
+    done = set()
+    if os.path.exists(out):
+        for r in csv.DictReader(open(out, encoding="utf-8")):
+            rep = int(r["notes"].split("rep=")[1].split(";")[0])
+            done.add((rep, r["workload"], r["policy"]))
+    print(f"{len(done)} runs already done, skipped", flush=True)
     with open(log_path, "a", encoding="utf-8") as log:
         bport = free_port()
         backend = start([exe["backend"], "-addr", f"127.0.0.1:{bport}", "-delays", DELAYS,
@@ -49,12 +56,9 @@ def run(traces: list[str], out: str, reps: int, policies, rate: float, limit: in
                     name = os.path.basename(tp).removesuffix(".csv")
                     cap = capacity_prefix(tp, FRAC, limit)
                     for pol in policies:
-                        nport = free_port()
-                        node = start([exe["node"], "-addr", f"127.0.0.1:{nport}",
-                                      "-backend", f"http://127.0.0.1:{bport}",
-                                      "-policy", pol, "-capacity", str(cap), "-mode", "items",
-                                      "-shards", str(SHARDS), "-sweep", "0"],
-                                     f"http://127.0.0.1:{nport}/metrics", log)
+                        if (rep, name, pol) in done:
+                            continue
+                        nport, node = start_node(exe, bport, pol, cap, log)
                         t0 = time.time()
                         try:
                             subprocess.run([exe["loadgen"], "-node", f"http://127.0.0.1:{nport}",
