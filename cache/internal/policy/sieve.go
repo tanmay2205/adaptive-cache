@@ -2,6 +2,7 @@ package policy
 
 import (
 	"container/list"
+	"sync/atomic"
 	"time"
 )
 
@@ -21,16 +22,22 @@ type SIEVE struct {
 
 type sieveEntry struct {
 	key     string
-	visited bool
+	visited atomic.Bool // atomic: set by ConcurrentHit under a read lock
 }
 
 func NewSIEVE() *SIEVE { return &SIEVE{q: list.New(), pos: map[string]*list.Element{}} }
 
 func (p *SIEVE) Name() string { return "SIEVE" }
 
-func (p *SIEVE) OnHit(key string, _ time.Time) {
+func (p *SIEVE) OnHit(key string, now time.Time) { p.ConcurrentHit(key, now) }
+
+// ConcurrentHit sets the visited bit (line 2). It writes only when the bit
+// is clear, so hot keys do not keep writing the same memory.
+func (p *SIEVE) ConcurrentHit(key string, _ time.Time) {
 	if e, ok := p.pos[key]; ok {
-		e.Value.(*sieveEntry).visited = true // line 2
+		if v := &e.Value.(*sieveEntry).visited; !v.Load() {
+			v.Store(true)
+		}
 	}
 }
 
@@ -49,9 +56,9 @@ func (p *SIEVE) Victim() (string, bool) {
 	if o == nil {
 		return "", false
 	}
-	for o.Value.(*sieveEntry).visited { // line 8
-		o.Value.(*sieveEntry).visited = false // line 9
-		if o = o.Next(); o == nil {           // lines 10-12
+	for o.Value.(*sieveEntry).visited.Load() { // line 8
+		o.Value.(*sieveEntry).visited.Store(false) // line 9
+		if o = o.Next(); o == nil {                // lines 10-12
 			o = p.q.Front()
 		}
 	}

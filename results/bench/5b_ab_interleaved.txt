@@ -1,0 +1,180 @@
+### round 1 variant before
+goos: windows
+goarch: amd64
+pkg: github.com/tanmay2205/adaptive-cache/cache/internal/store
+cpu: AMD Ryzen 7 7840HS w/ Radeon 780M Graphics     
+BenchmarkStore/LRU/shards=1/goroutines=1-16         	 4488205	       274.0 ns/op	   3649017 ops/s
+BenchmarkStore/LRU/shards=1/goroutines=8-16         	 2827408	       412.3 ns/op	   2424504 ops/s
+BenchmarkStore/LRU/shards=1/goroutines=64-16        	 2304948	       528.2 ns/op	   1891868 ops/s
+BenchmarkStore/LRU/shards=64/goroutines=1-16        	 4781714	       264.6 ns/op	   3778948 ops/s
+BenchmarkStore/LRU/shards=64/goroutines=8-16        	17557309	        60.83 ns/op	  16431486 ops/s
+BenchmarkStore/LRU/shards=64/goroutines=64-16       	24753660	        47.35 ns/op	  21127311 ops/s
+BenchmarkStore/SIEVE/shards=1/goroutines=1-16       	 5651012	       205.2 ns/op	   4874427 ops/s
+BenchmarkStore/SIEVE/shards=1/goroutines=8-16       	 3069894	       348.0 ns/op	   2870715 ops/s
+BenchmarkStore/SIEVE/shards=1/goroutines=64-16      	 2833702	       424.2 ns/op	   2358875 ops/s
+BenchmarkStore/SIEVE/shards=64/goroutines=1-16      	 5867750	       208.6 ns/op	   4794883 ops/s
+BenchmarkStore/SIEVE/shards=64/goroutines=8-16      	20486030	        59.19 ns/op	  16891111 ops/s
+BenchmarkStore/SIEVE/shards=64/goroutines=64-16     	27010358	        40.42 ns/op	  24728542 ops/s
+PASS
+### round 1 variant after
+goos: windows
+goarch: amd64
+pkg: github.com/tanmay2205/adaptive-cache/cache/internal/store
+cpu: AMD Ryzen 7 7840HS w/ Radeon 780M Graphics     
+BenchmarkStore/LRU/shards=1/goroutines=1-16         	 3662529	       317.2 ns/op	   3153071 ops/s
+BenchmarkStore/LRU/shards=1/goroutines=8-16         	 3132176	       514.4 ns/op	   1944609 ops/s
+BenchmarkStore/LRU/shards=1/goroutines=64-16        	 1937919	       620.6 ns/op	   1611894 ops/s
+BenchmarkStore/LRU/shards=64/goroutines=1-16        	 3333446	       363.2 ns/op	   2752871 ops/s
+BenchmarkStore/LRU/shards=64/goroutines=8-16        	19780458	        58.10 ns/op	  17215984 ops/s
+BenchmarkStore/LRU/shards=64/goroutines=64-16       	20490858	        50.65 ns/op	  19742255 ops/s
+BenchmarkStore/SIEVE/shards=1/goroutines=1-16       	 4994337	       232.4 ns/op	   4307532 ops/s
+BenchmarkStore/SIEVE/shards=1/goroutines=8-16       	 1796702	       695.7 ns/op	   1437145 ops/s
+BenchmarkStore/SIEVE/shards=1/goroutines=64-16      	 1577595	       695.6 ns/op	   1437227 ops/s
+BenchmarkStore/SIEVE/shards=64/goroutines=1-16      	 5363809	       222.3 ns/op	   4497522 ops/s
+BenchmarkStore/SIEVE/shards=64/goroutines=8-16      	16600219	        77.50 ns/op	  12909734 ops/s
+BenchmarkStore/SIEVE/shards=64/goroutines=64-16     	22917910	        53.54 ns/op	  18688515 ops/s
+PASS
+### round 2 variant before
+goos: windows
+goarch: amd64
+pkg: github.com/tanmay2205/adaptive-cache/cache/internal/store
+cpu: AMD Ryzen 7 7840HS w/ Radeon 780M Graphics     
+BenchmarkStore/LRU/shards=1/goroutines=1-16         	 2783277	       418.3 ns/op	   2391581 ops/s
+BenchmarkStore/LRU/shards=1/goroutines=8-16         	 1744833	       609.1 ns/op	   1642285 ops/s
+BenchmarkStore/LRU/shards=1/goroutines=64-16        	 1699759	       719.1 ns/op	   1389771 ops/s
+BenchmarkStore/LRU/shards=64/goroutines=1-16        	 3152125	       411.9 ns/op	   2428309 ops/s
+BenchmarkStore/LRU/shards=64/goroutines=8-16        	14741470	        79.34 ns/op	  12609725 ops/s
+BenchmarkStore/LRU/shards=64/goroutines=64-16       	19543303	        58.75 ns/op	  17028093 ops/s
+BenchmarkStore/SIEVE/shards=1/goroutines=1-16       	 3849570	       286.0 ns/op	   3493606 ops/s
+BenchmarkStore/SIEVE/shards=1/goroutines=8-16       	 2316490	       517.4 ns/op	   1934340 ops/s
+BenchmarkStore/SIEVE/shards=1/goroutines=64-16      	 2112403	       519.3 ns/op	   1924992 ops/s
+BenchmarkStore/SIEVE/shards=64/goroutines=1-16      	 3812821	       297.8 ns/op	   3351324 ops/s
+BenchmarkStore/SIEVE/shards=64/goroutines=8-16      	13632722	        82.42 ns/op	  12132298 ops/s
+BenchmarkStore/SIEVE/shards=64/goroutines=64-16     	22519732	        54.06 ns/op	  18505108 ops/s
+PASS
+### round 2 variant after
+goos: windows
+goarch: amd64
+pkg: github.com/tanmay2205/adaptive-cache/cache/internal/store
+cpu: AMD Ryzen 7 7840HS w/ Radeon 780M Graphics     
+BenchmarkStore/LRU/shards=1/goroutines=1-16         	 3415309	       346.1 ns/op	   2890075 ops/s
+BenchmarkStore/LRU/shards=1/goroutines=8-16         	 2112111	       500.2 ns/op	   1999212 ops/s
+BenchmarkStore/LRU/shards=1/goroutines=64-16        	 1916223	       633.1 ns/op	   1579572 ops/s
+BenchmarkStore/LRU/shards=64/goroutines=1-16        	 3821188	       334.7 ns/op	   2989581 ops/s
+BenchmarkStore/LRU/shards=64/goroutines=8-16        	15602692	        70.98 ns/op	  14087586 ops/s
+BenchmarkStore/LRU/shards=64/goroutines=64-16       	21832153	        52.25 ns/op	  19133823 ops/s
+BenchmarkStore/SIEVE/shards=1/goroutines=1-16       	 4556240	       228.2 ns/op	   4383063 ops/s
+BenchmarkStore/SIEVE/shards=1/goroutines=8-16       	 1677528	       780.5 ns/op	   1281100 ops/s
+BenchmarkStore/SIEVE/shards=1/goroutines=64-16      	 1582198	       721.8 ns/op	   1385970 ops/s
+BenchmarkStore/SIEVE/shards=64/goroutines=1-16      	 4921604	       227.7 ns/op	   4392269 ops/s
+BenchmarkStore/SIEVE/shards=64/goroutines=8-16      	13610935	        93.98 ns/op	  10642734 ops/s
+BenchmarkStore/SIEVE/shards=64/goroutines=64-16     	20144875	        57.44 ns/op	  17404260 ops/s
+PASS
+### round 3 variant before
+goos: windows
+goarch: amd64
+pkg: github.com/tanmay2205/adaptive-cache/cache/internal/store
+cpu: AMD Ryzen 7 7840HS w/ Radeon 780M Graphics     
+BenchmarkStore/LRU/shards=1/goroutines=1-16         	 3995502	       297.3 ns/op	   3363043 ops/s
+BenchmarkStore/LRU/shards=1/goroutines=8-16         	 2639623	       505.6 ns/op	   1978331 ops/s
+BenchmarkStore/LRU/shards=1/goroutines=64-16        	 1985252	       593.5 ns/op	   1685514 ops/s
+BenchmarkStore/LRU/shards=64/goroutines=1-16        	 3769648	       351.6 ns/op	   2843510 ops/s
+BenchmarkStore/LRU/shards=64/goroutines=8-16        	14610822	        77.14 ns/op	  12968659 ops/s
+BenchmarkStore/LRU/shards=64/goroutines=64-16       	21429579	        56.28 ns/op	  17765614 ops/s
+BenchmarkStore/SIEVE/shards=1/goroutines=1-16       	 3781447	       315.9 ns/op	   3164515 ops/s
+BenchmarkStore/SIEVE/shards=1/goroutines=8-16       	 2805276	       432.0 ns/op	   2314301 ops/s
+BenchmarkStore/SIEVE/shards=1/goroutines=64-16      	 2459180	       466.7 ns/op	   2142677 ops/s
+BenchmarkStore/SIEVE/shards=64/goroutines=1-16      	 4677866	       256.2 ns/op	   3903521 ops/s
+BenchmarkStore/SIEVE/shards=64/goroutines=8-16      	16268229	        71.39 ns/op	  14009751 ops/s
+BenchmarkStore/SIEVE/shards=64/goroutines=64-16     	26789181	        48.12 ns/op	  20777662 ops/s
+PASS
+### round 3 variant after
+goos: windows
+goarch: amd64
+pkg: github.com/tanmay2205/adaptive-cache/cache/internal/store
+cpu: AMD Ryzen 7 7840HS w/ Radeon 780M Graphics     
+BenchmarkStore/LRU/shards=1/goroutines=1-16         	 3237427	       315.2 ns/op	   3175060 ops/s
+BenchmarkStore/LRU/shards=1/goroutines=8-16         	 2223172	       502.2 ns/op	   1991654 ops/s
+BenchmarkStore/LRU/shards=1/goroutines=64-16        	 1991038	       618.7 ns/op	   1616353 ops/s
+BenchmarkStore/LRU/shards=64/goroutines=1-16        	 3323056	       309.3 ns/op	   3232450 ops/s
+BenchmarkStore/LRU/shards=64/goroutines=8-16        	14705269	        79.65 ns/op	  12552360 ops/s
+BenchmarkStore/LRU/shards=64/goroutines=64-16       	21567411	        51.53 ns/op	  19401059 ops/s
+BenchmarkStore/SIEVE/shards=1/goroutines=1-16       	 4790787	       237.7 ns/op	   4204315 ops/s
+BenchmarkStore/SIEVE/shards=1/goroutines=8-16       	 1770746	       698.0 ns/op	   1432603 ops/s
+BenchmarkStore/SIEVE/shards=1/goroutines=64-16      	 1578470	       724.9 ns/op	   1379869 ops/s
+BenchmarkStore/SIEVE/shards=64/goroutines=1-16      	 4533028	       260.6 ns/op	   3836772 ops/s
+BenchmarkStore/SIEVE/shards=64/goroutines=8-16      	14329350	        87.44 ns/op	  11432197 ops/s
+BenchmarkStore/SIEVE/shards=64/goroutines=64-16     	19809433	        57.28 ns/op	  17449252 ops/s
+PASS
+### round 4 variant before
+goos: windows
+goarch: amd64
+pkg: github.com/tanmay2205/adaptive-cache/cache/internal/store
+cpu: AMD Ryzen 7 7840HS w/ Radeon 780M Graphics     
+BenchmarkStore/LRU/shards=1/goroutines=1-16         	 3462243	       298.5 ns/op	   3351935 ops/s
+BenchmarkStore/LRU/shards=1/goroutines=8-16         	 2154582	       476.0 ns/op	   2099833 ops/s
+BenchmarkStore/LRU/shards=1/goroutines=64-16        	 1990126	       609.5 ns/op	   1639981 ops/s
+BenchmarkStore/LRU/shards=64/goroutines=1-16        	 3422874	       303.6 ns/op	   3293142 ops/s
+BenchmarkStore/LRU/shards=64/goroutines=8-16        	16230291	        73.30 ns/op	  13644294 ops/s
+BenchmarkStore/LRU/shards=64/goroutines=64-16       	22509091	        55.25 ns/op	  18102302 ops/s
+BenchmarkStore/SIEVE/shards=1/goroutines=1-16       	 4924098	       224.4 ns/op	   4454452 ops/s
+BenchmarkStore/SIEVE/shards=1/goroutines=8-16       	 2327619	       464.2 ns/op	   2152901 ops/s
+BenchmarkStore/SIEVE/shards=1/goroutines=64-16      	 2260408	       518.5 ns/op	   1929559 ops/s
+BenchmarkStore/SIEVE/shards=64/goroutines=1-16      	 4783616	       251.0 ns/op	   3984318 ops/s
+BenchmarkStore/SIEVE/shards=64/goroutines=8-16      	16024249	        68.64 ns/op	  14567531 ops/s
+BenchmarkStore/SIEVE/shards=64/goroutines=64-16     	26576541	        45.79 ns/op	  21847450 ops/s
+PASS
+### round 4 variant after
+goos: windows
+goarch: amd64
+pkg: github.com/tanmay2205/adaptive-cache/cache/internal/store
+cpu: AMD Ryzen 7 7840HS w/ Radeon 780M Graphics     
+BenchmarkStore/LRU/shards=1/goroutines=1-16         	 3480984	       314.5 ns/op	   3180324 ops/s
+BenchmarkStore/LRU/shards=1/goroutines=8-16         	 2098593	       502.4 ns/op	   1989823 ops/s
+BenchmarkStore/LRU/shards=1/goroutines=64-16        	 1980913	       609.4 ns/op	   1640809 ops/s
+BenchmarkStore/LRU/shards=64/goroutines=1-16        	 3097408	       337.9 ns/op	   2959762 ops/s
+BenchmarkStore/LRU/shards=64/goroutines=8-16        	14098737	        73.22 ns/op	  13663435 ops/s
+BenchmarkStore/LRU/shards=64/goroutines=64-16       	19889216	        52.80 ns/op	  18923384 ops/s
+BenchmarkStore/SIEVE/shards=1/goroutines=1-16       	 5157177	       238.5 ns/op	   4191716 ops/s
+BenchmarkStore/SIEVE/shards=1/goroutines=8-16       	 1634010	       722.3 ns/op	   1384884 ops/s
+BenchmarkStore/SIEVE/shards=1/goroutines=64-16      	 1541210	       757.0 ns/op	   1321499 ops/s
+BenchmarkStore/SIEVE/shards=64/goroutines=1-16      	 3601630	       295.3 ns/op	   3383797 ops/s
+BenchmarkStore/SIEVE/shards=64/goroutines=8-16      	13797717	        90.28 ns/op	  11069627 ops/s
+BenchmarkStore/SIEVE/shards=64/goroutines=64-16     	20152749	        62.84 ns/op	  15902152 ops/s
+PASS
+### round 5 variant before
+goos: windows
+goarch: amd64
+pkg: github.com/tanmay2205/adaptive-cache/cache/internal/store
+cpu: AMD Ryzen 7 7840HS w/ Radeon 780M Graphics     
+BenchmarkStore/LRU/shards=1/goroutines=1-16         	 2449977	       424.7 ns/op	   2354728 ops/s
+BenchmarkStore/LRU/shards=1/goroutines=8-16         	 2474570	       478.4 ns/op	   2089406 ops/s
+BenchmarkStore/LRU/shards=1/goroutines=64-16        	 1903576	       629.4 ns/op	   1589824 ops/s
+BenchmarkStore/LRU/shards=64/goroutines=1-16        	 3178346	       332.7 ns/op	   3006330 ops/s
+BenchmarkStore/LRU/shards=64/goroutines=8-16        	14473734	        72.08 ns/op	  13867300 ops/s
+BenchmarkStore/LRU/shards=64/goroutines=64-16       	22017418	        52.93 ns/op	  18888296 ops/s
+BenchmarkStore/SIEVE/shards=1/goroutines=1-16       	 5179383	       245.7 ns/op	   4070923 ops/s
+BenchmarkStore/SIEVE/shards=1/goroutines=8-16       	 2646285	       403.5 ns/op	   2476845 ops/s
+BenchmarkStore/SIEVE/shards=1/goroutines=64-16      	 2491232	       454.8 ns/op	   2199729 ops/s
+BenchmarkStore/SIEVE/shards=64/goroutines=1-16      	 4293099	       274.6 ns/op	   3640446 ops/s
+BenchmarkStore/SIEVE/shards=64/goroutines=8-16      	17545372	        69.33 ns/op	  14424319 ops/s
+BenchmarkStore/SIEVE/shards=64/goroutines=64-16     	25340565	        46.14 ns/op	  21658418 ops/s
+PASS
+### round 5 variant after
+goos: windows
+goarch: amd64
+pkg: github.com/tanmay2205/adaptive-cache/cache/internal/store
+cpu: AMD Ryzen 7 7840HS w/ Radeon 780M Graphics     
+BenchmarkStore/LRU/shards=1/goroutines=1-16         	 3459310	       306.9 ns/op	   3258345 ops/s
+BenchmarkStore/LRU/shards=1/goroutines=8-16         	 2269464	       485.7 ns/op	   2058061 ops/s
+BenchmarkStore/LRU/shards=1/goroutines=64-16        	 2093035	       577.3 ns/op	   1731156 ops/s
+BenchmarkStore/LRU/shards=64/goroutines=1-16        	 4041482	       320.3 ns/op	   3120351 ops/s
+BenchmarkStore/LRU/shards=64/goroutines=8-16        	14857718	        71.39 ns/op	  14002179 ops/s
+BenchmarkStore/LRU/shards=64/goroutines=64-16       	22465977	        52.16 ns/op	  19170109 ops/s
+BenchmarkStore/SIEVE/shards=1/goroutines=1-16       	 5347563	       226.6 ns/op	   4412606 ops/s
+BenchmarkStore/SIEVE/shards=1/goroutines=8-16       	 1685300	       667.0 ns/op	   1499288 ops/s
+BenchmarkStore/SIEVE/shards=1/goroutines=64-16      	 1646492	       720.4 ns/op	   1387775 ops/s
+BenchmarkStore/SIEVE/shards=64/goroutines=1-16      	 4765268	       238.7 ns/op	   4187577 ops/s
+BenchmarkStore/SIEVE/shards=64/goroutines=8-16      	14605557	        89.03 ns/op	  11233542 ops/s
+BenchmarkStore/SIEVE/shards=64/goroutines=64-16     	18482551	        56.23 ns/op	  17782464 ops/s
+PASS

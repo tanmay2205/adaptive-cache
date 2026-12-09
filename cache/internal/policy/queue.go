@@ -49,6 +49,9 @@ type FIFO struct{ q queue }
 // NewFIFO returns an empty FIFO policy.
 func NewFIFO() *FIFO { return &FIFO{q: newQueue()} }
 
+// ConcurrentHit does nothing: a FIFO ignores hits.
+func (p *FIFO) ConcurrentHit(string, time.Time) {}
+
 func (p *FIFO) OnHit(key string, now time.Time) {}
 func (p *FIFO) OnInsert(key string, size int64, cost time.Duration, now time.Time) {
 	p.q.pushBack(key)

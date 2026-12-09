@@ -1,0 +1,15 @@
+      flat  flat%   sum%        cum   cum%
+     360ms 10.81% 10.81%      360ms 10.81%  runtime.semawakeup
+     270ms  8.11% 18.92%      270ms  8.11%  internal/runtime/maps.ctrlGroup.matchH2 (inline)
+     180ms  5.41% 24.32%      550ms 16.52%  runtime.mapaccess2_faststr
+     170ms  5.11% 29.43%      170ms  5.11%  runtime.procyieldAsm
+     130ms  3.90% 33.33%      130ms  3.90%  runtime.osyield.func1
+     120ms  3.60% 36.94%      120ms  3.60%  github.com/tanmay2205/adaptive-cache/cache/internal/store.(*item).expired (inline)
+     100ms  3.00% 39.94%      100ms  3.00%  github.com/tanmay2205/adaptive-cache/cache/internal/store.fnv1a (inline)
+      80ms  2.40% 42.34%       80ms  2.40%  sync/atomic.(*Bool).Load (inline)
+      70ms  2.10% 44.44%       70ms  2.10%  internal/runtime/maps.memHashAES
+      70ms  2.10% 46.55%      180ms  5.41%  runtime.fpTracebackPartialExpand
+      70ms  2.10% 48.65%       90ms  2.70%  runtime.tryDeferToSpanScan
+      60ms  1.80% 50.45%     2260ms 67.87%  github.com/tanmay2205/adaptive-cache/cache/internal/store.benchStore.func2
+      60ms  1.80% 52.25%      140ms  4.20%  runtime.mapassign_faststr
+      50ms  1.50% 53.75%       70ms  2.10%  runtime.(*semaRoot).dequeue

@@ -1,0 +1,11 @@
+Dropped 99 nodes (cum <= 100.25ms)
+      flat  flat%   sum%        cum   cum%
+18926.33ms 94.39% 94.39% 18926.40ms 94.39%  sync.(*Mutex).Unlock (inline)
+  659.84ms  3.29% 97.68% 19586.30ms 97.68%  sync.(*RWMutex).Unlock
+  460.55ms  2.30%   100%   460.72ms  2.30%  sync.(*RWMutex).RUnlock (inline)
+         0     0%   100%   460.79ms  2.30%  github.com/tanmay2205/adaptive-cache/cache/internal/store.(*Store).Get
+         0     0%   100% 19586.54ms 97.68%  github.com/tanmay2205/adaptive-cache/cache/internal/store.(*Store).Set
+         0     0%   100% 19586.17ms 97.68%  github.com/tanmay2205/adaptive-cache/cache/internal/store.(*Store).Set.deferwrap1
+         0     0%   100%   460.79ms  2.30%  github.com/tanmay2205/adaptive-cache/cache/internal/store.(*shard).getShared
+         0     0%   100% 20047.33ms   100%  github.com/tanmay2205/adaptive-cache/cache/internal/store.benchStore.func2
+         0     0%   100% 20046.72ms   100%  github.com/tanmay2205/adaptive-cache/cache/internal/store.benchStore.gowrap2

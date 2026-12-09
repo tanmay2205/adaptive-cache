@@ -7,14 +7,17 @@ import (
 	"sync"
 	"testing"
 	"time"
+
+	"github.com/tanmay2205/adaptive-cache/cache/internal/policy"
 )
 
 // hammer runs workers goroutines doing mixed operations on a small key space
 // (so they collide), with TTLs and a running sweeper. Run under -race, it
 // checks for data races; afterwards the shard bookkeeping must still agree.
-func hammer(t *testing.T, shards int, mode Mode) {
+func hammer(t *testing.T, pol string, shards int, mode Mode) {
 	s, err := New(Options{Shards: shards, Capacity: 256, Mode: mode,
-		NewPolicy: lru, SweepInterval: time.Millisecond, SweepSample: 8})
+		NewPolicy:     func(c int64) policy.Policy { p, _ := policy.New(pol, c); return p },
+		SweepInterval: time.Millisecond, SweepSample: 8})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -52,9 +55,19 @@ func hammer(t *testing.T, shards int, mode Mode) {
 	checkInvariants(t, s)
 }
 
-func TestConcurrentOneShard(t *testing.T)   { hammer(t, 1, CountItems) }
-func TestConcurrentManyShards(t *testing.T) { hammer(t, 16, CountItems) }
-func TestConcurrentBytes(t *testing.T)      { hammer(t, 16, CountBytes) }
+func TestConcurrentOneShard(t *testing.T)   { hammer(t, "LRU", 1, CountItems) }
+func TestConcurrentManyShards(t *testing.T) { hammer(t, "LRU", 16, CountItems) }
+func TestConcurrentBytes(t *testing.T)      { hammer(t, "LRU", 16, CountBytes) }
+
+// Every policy, including those whose hits run under the read lock (D-079).
+func TestConcurrentAllPolicies(t *testing.T) {
+	for _, name := range policy.Names() {
+		t.Run(name, func(t *testing.T) {
+			hammer(t, name, 1, CountItems)
+			hammer(t, name, 8, CountBytes)
+		})
+	}
+}
 
 // A reader never sees a half-written value: every Get returns one of the
 // complete values some writer stored.
