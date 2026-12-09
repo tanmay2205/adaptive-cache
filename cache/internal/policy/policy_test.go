@@ -9,7 +9,8 @@ import (
 // replay runs keys through a policy with an item-count capacity, the way the
 // Python runner does (warm-up 0), and returns the hit/miss string ("H"/"m")
 // and the evicted keys. It mirrors sim/tests/test_classic.py so both tracks
-// are checked against the same hand-worked answers.
+// are checked against the same hand-worked answers. A token "-X" is a
+// DELETE of X: it removes X if cached and is not counted, like the runner.
 func replay(t *testing.T, p Policy, keys string, capacity int) (string, []string) {
 	t.Helper()
 	cached := map[string]bool{}
@@ -17,6 +18,13 @@ func replay(t *testing.T, p Policy, keys string, capacity int) (string, []string
 	var evicted []string
 	now := time.Unix(0, 0)
 	for _, k := range strings.Fields(keys) {
+		if strings.HasPrefix(k, "-") { // "-X" = DELETE X, not counted
+			if k = k[1:]; cached[k] {
+				delete(cached, k)
+				p.OnDelete(k)
+			}
+			continue
+		}
 		if cached[k] {
 			p.OnHit(k, now)
 			hits.WriteString("H")
