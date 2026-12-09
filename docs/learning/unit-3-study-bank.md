@@ -26,8 +26,14 @@ A. It evicts the key whose next request is furthest in the future (never-again k
 Q8. How is OPT made fast?
 A. One backward pass stores, for each request, the index of that key's next request. A max-heap ordered by next use gives the victim in O(log n); outdated heap entries are skipped when they reach the top ("lazy deletion").
 
-Q9. How do we know the simulator is right? Give three checks.
-A. (1) Hand-computed tiny traces in tests. (2) OPT is never beaten by any policy, checked in every cell. (3) Each fast policy matches a slow plain-list reference exactly on random traces. The blueprint also asks for a libCacheSim cross-check, which needs the owner's approval to download and build that tool.
+Q9. How do we know the simulator is right? Give four checks.
+A. (1) Hand-computed tiny traces in tests. (2) OPT is never beaten by any policy, checked in every cell (0 violations in 288 full-size comparisons). (3) Each fast policy matches a slow plain-list reference exactly on random traces. (4) libCacheSim, an established independent simulator, gives the same miss ratios in 180 of 180 cells, to the 4 decimals it prints (docs/validation-unit3.md).
 
 Q10. On W3 (a loop 1.1 times the 10% cache), what should LRU do and why?
 A. Almost never hit. In a loop larger than the cache, the key LRU throws out is always the one needed soonest. This is LRU's known worst case and the reason W3 exists.
+
+Q11. On W1 Zipf alpha 1.0 at the 10% cache size, which classic policy is best and how far is it from OPT? What does that mean?
+A. LFU, miss ratio 0.2706 against OPT 0.2001, a gap of +35.2% (protocol 7.4). Even the best classic policy leaves a large gap to the offline optimum, so there is room for better policies. It does not show that learning will close it: the modern baselines of Unit 4 come first, and the gap must be measured against them.
+
+Q12. Why is the libCacheSim agreement "within 0.00006" and not exact?
+A. libCacheSim prints miss ratios to 4 decimals, so the best possible agreement is half a unit in the last digit (0.00005) plus a little floating-point slack. The tolerance was fixed before the comparison so it could not be widened to fit the results.
