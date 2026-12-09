@@ -1,0 +1,8 @@
+g_w1: same
+g_w3: same
+g_w4: same
+g_w1del: same
+473aeaf5f0e001b895dd7520ebca7c87dcf043a0a198bb730e4e25acdf5ad193 *cache/internal/store/testdata/golden/g_w1.txt.gz
+101c04308eb200e13c446b282cbdac83cca69c318a7e555321df22d530ddeebb *cache/internal/store/testdata/golden/g_w1del.txt.gz
+246469e574d8288ebe439dd0b7045090e28b7decca2d1cdd8e45985b8d6b98d0 *cache/internal/store/testdata/golden/g_w3.txt.gz
+52327670dbc0142b56f11857a781d9d197a07787494b0a8f41ffd40a797690a2 *cache/internal/store/testdata/golden/g_w4.txt.gz
