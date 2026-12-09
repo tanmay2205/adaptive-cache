@@ -1,0 +1,15 @@
+{
+  "source_file": "R1_cluster45.csv",
+  "full_requests": 227773739,
+  "hash": "MurmurHash3_x86_32 (mmh3.hash, unsigned)",
+  "seed": 0,
+  "sampled_by": "key",
+  "cap": 5000000,
+  "k": 6,
+  "rate": "2^-6",
+  "tool_git_commit": "2759cd0a7e147c8ff062b612ed1122fc60a7ceca",
+  "date": "2026-12-09",
+  "full_unique_objects": 65513633,
+  "sampled_requests": 3416264,
+  "sampled_unique_objects": 1024840
+}
