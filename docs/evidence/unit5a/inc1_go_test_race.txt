@@ -1,0 +1,2 @@
+ok  	github.com/tanmay2205/adaptive-cache/cache/cmd/hello	1.103s
+ok  	github.com/tanmay2205/adaptive-cache/cache/internal/policy	1.087s
