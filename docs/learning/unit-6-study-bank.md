@@ -1,0 +1,27 @@
+# Unit 6 study bank
+
+STUDY BANK (written by Claude, not the owner's answers). Check questions with model answers for revision. They are not a record of the owner's understanding and not an exam pass (A9 d). Background: decision log D-082 to D-089. DRAFT: written while the agreement run was in progress; questions on its results are added when the results exist.
+
+**Q1. What is coordinated omission, and how does the open-loop mode avoid it?**
+A closed-loop client sends a request, waits for the answer, then sends the next. If the server stalls for 300 ms, the client sends nothing during the stall, so only one request looks slow, although real users arriving in those 300 ms would all have waited. The client has "coordinated" with the server and omitted the bad samples. The open-loop mode starts requests on a fixed schedule whatever happens, and measures latency from the scheduled start time, so the queue behind a stall is counted. Test result [RAN-CC]: one 300 ms stall in 2,000 requests gave closed-loop p95 0.43 ms and open-loop p95 228.9 ms (D-086, D-087).
+
+**Q2. Why does the agreement test use replay mode, not open loop?**
+The simulator processes requests strictly in order. Hit/miss depends on order, so the server must see the same order to be comparable. Replay sends each request after the previous one finished, from one client. Speed does not matter for this test; only hit ratio is compared.
+
+**Q3. What is a cache stampede, and what does singleflight do?**
+When a popular key misses (or expires), many clients ask for it at once; without protection every one of them calls the slow backend. Singleflight lets the first caller do the backend call and makes the others wait for its result. Test: 50 concurrent GETs of one missing key gave 1 backend call with singleflight and 50 without (D-085).
+
+**Q4. Why can the server hit ratio differ from the simulator at all, if the policies match exactly (golden test)?**
+The server uses 16 shards: each shard evicts among its own keys, not among all keys, so eviction is not global. Capacity is split across shards, and keys hash unevenly. The protocol allows 0.5 percentage points for this (protocol 11.2). A smoke test on a tiny 3,000-request trace showed differences up to 10 points at 1% size: there capacity was only a few items per shard, so sharding dominates. This is why the real test uses traces with at least 100,000 objects.
+
+**Q5. Why was a new clock needed on Windows?**
+Go's time.Now on this machine advances in steps of about 0.33-0.5 ms, so a 50 microsecond request usually measured 0 (199,971 of 200,000 short gaps read zero). QueryPerformanceCounter has a 200 ns step here. Whole-run timings of a second or more (Unit 5B benchmarks) are not affected (D-087).
+
+**Q6. Why must the open-loop worker pool be large?**
+Little's law: requests in flight = arrival rate x time each takes. At 2,000 requests/s and a worst backend delay of about 0.11 s, about 220 requests can be in flight; with fewer workers, requests would wait for a worker and the client itself would add queueing. 512 workers leave headroom (D-089).
+
+**Q7. Why is one HdrHistogram kept per worker?**
+The library's histogram is not safe for concurrent writes. Each worker records into its own and they are merged at the end, which is exact (bucket counts add) and needs no lock on the hot path.
+
+**Q8. What is the main weakness of the latency numbers?**
+Load generator, node and backend share one 16-thread laptop, so they compete for CPU, and the backend delay is simulated by sleeping. Numbers show differences between policies on this setup, not production latency. Runs are repeated 5 times and reported as median with min and max to show the spread.
