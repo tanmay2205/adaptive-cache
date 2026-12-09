@@ -171,7 +171,7 @@ type Metrics struct {
 	BackendCalls, BackendErrors, SharedMisses  int64
 	Evictions, Items, Used                     int64
 	HitRatio                                   float64 // hits / gets since the last reset
-	CPUSeconds                                 float64 // Go runtime estimate of process CPU time
+	CPUSeconds                                 float64 // Go runtime estimate of busy CPU time (total minus idle)
 	HeapBytes, Goroutines                      int64
 	UptimeSeconds                              float64
 	Config                                     map[string]any
@@ -188,13 +188,16 @@ func (s *Server) Snapshot() Metrics {
 	if m.Gets > 0 {
 		m.HitRatio = float64(m.Hits) / float64(m.Gets)
 	}
-	sample := []metrics.Sample{{Name: "/cpu/classes/total:cpu-seconds"}, {Name: "/memory/classes/heap/objects:bytes"}}
+	// "total" is CPU time available to the process (GOMAXPROCS x wall time),
+	// idle included, so busy time is total minus idle (D-087).
+	sample := []metrics.Sample{{Name: "/cpu/classes/total:cpu-seconds"},
+		{Name: "/cpu/classes/idle:cpu-seconds"}, {Name: "/memory/classes/heap/objects:bytes"}}
 	metrics.Read(sample)
-	if sample[0].Value.Kind() == metrics.KindFloat64 {
-		m.CPUSeconds = sample[0].Value.Float64()
+	if sample[0].Value.Kind() == metrics.KindFloat64 && sample[1].Value.Kind() == metrics.KindFloat64 {
+		m.CPUSeconds = sample[0].Value.Float64() - sample[1].Value.Float64()
 	}
-	if sample[1].Value.Kind() == metrics.KindUint64 {
-		m.HeapBytes = int64(sample[1].Value.Uint64())
+	if sample[2].Value.Kind() == metrics.KindUint64 {
+		m.HeapBytes = int64(sample[2].Value.Uint64())
 	}
 	return m
 }

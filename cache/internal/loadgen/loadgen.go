@@ -31,6 +31,8 @@ import (
 	"time"
 
 	"github.com/HdrHistogram/hdrhistogram-go"
+
+	"github.com/tanmay2205/adaptive-cache/cache/internal/clock"
 )
 
 // Req is one trace request.
@@ -127,22 +129,23 @@ func ratio(a, b int64) float64 {
 
 func newHist() *hdrhistogram.Histogram { return hdrhistogram.New(1, 60_000_000, 3) }
 
-// tally is one worker's counters; merged at the end.
+// tally is one worker's counters; merged at the end. Times are clock.Nanos
+// readings: time.Now is too coarse on Windows to time one request (D-087).
 type tally struct {
 	Result
-	start, end time.Time // first and last counted request (send / finish)
+	start, end int64 // first and last counted request (send / finish), 0 = none
 }
 
 func newTally() *tally { return &tally{Result: Result{Latency: newHist()}} }
 
-func (t *tally) record(r Req, hit bool, err error, from, done time.Time) {
-	if t.start.IsZero() || from.Before(t.start) {
+func (t *tally) record(r Req, hit bool, err error, from, done int64) {
+	if t.start == 0 || from < t.start {
 		t.start = from
 	}
-	if done.After(t.end) {
+	if done > t.end {
 		t.end = done
 	}
-	_ = t.Latency.RecordValue(max(1, done.Sub(from).Microseconds()))
+	_ = t.Latency.RecordValue(max(1, (done-from)/1000)) // microseconds
 	if err != nil {
 		t.Errors++
 		return
@@ -169,15 +172,15 @@ func merge(ts []*tally) Result {
 		all.BytesHit += t.BytesHit
 		all.Deletes += t.Deletes
 		all.Latency.Merge(t.Latency)
-		if !t.start.IsZero() && (all.start.IsZero() || t.start.Before(all.start)) {
+		if t.start != 0 && (all.start == 0 || t.start < all.start) {
 			all.start = t.start
 		}
-		if t.end.After(all.end) {
+		if t.end > all.end {
 			all.end = t.end
 		}
 	}
-	if !all.start.IsZero() {
-		all.Elapsed = all.end.Sub(all.start)
+	if all.start != 0 {
+		all.Elapsed = time.Duration(all.end - all.start)
 	}
 	return all.Result
 }
@@ -251,9 +254,9 @@ func Run(cfg Config, trace []Req) (Result, error) {
 		if cfg.Rate <= 0 {
 			return Result{}, errors.New("loadgen: open mode needs Rate > 0")
 		}
-		start := time.Now().Add(50 * time.Millisecond)
-		interval := time.Duration(float64(time.Second) / cfg.Rate)
-		sched := func(i int) time.Time { return start.Add(time.Duration(i) * interval) }
+		start := clock.Nanos() + int64(50*time.Millisecond)
+		interval := float64(time.Second) / cfg.Rate
+		sched := func(i int) int64 { return start + int64(float64(i)*interval) }
 		return runPool(cfg, trace, boundary, sched), nil
 	}
 	return Result{}, fmt.Errorf("loadgen: unknown mode %q", cfg.Mode)
@@ -264,10 +267,10 @@ func runReplay(cfg Config, trace []Req, boundary int) Result {
 	c := newClient(cfg)
 	t := newTally()
 	for i, r := range trace {
-		from := time.Now()
+		from := clock.Nanos()
 		hit, err := c.do(r)
 		if i >= boundary {
-			t.record(r, hit, err, from, time.Now())
+			t.record(r, hit, err, from, clock.Nanos())
 		}
 	}
 	return merge([]*tally{t})
@@ -275,13 +278,13 @@ func runReplay(cfg Config, trace []Req, boundary int) Result {
 
 type job struct {
 	i    int
-	from time.Time // scheduled start (open) or zero (closed)
+	from int64 // scheduled start in clock.Nanos (open) or 0 (closed)
 }
 
 // runPool feeds jobs to Workers goroutines. With sched (open loop) a
 // dispatcher releases job i at sched(i); latency counts from sched(i).
 // Without it (closed loop) workers take the next job as soon as they are free.
-func runPool(cfg Config, trace []Req, boundary int, sched func(int) time.Time) Result {
+func runPool(cfg Config, trace []Req, boundary int, sched func(int) int64) Result {
 	jobs := make(chan job, 1<<16)
 	tallies := make([]*tally, cfg.Workers)
 	var wg sync.WaitGroup
@@ -293,12 +296,12 @@ func runPool(cfg Config, trace []Req, boundary int, sched func(int) time.Time) R
 			c := newClient(cfg)
 			for j := range jobs {
 				from := j.from
-				if from.IsZero() {
-					from = time.Now()
+				if from == 0 {
+					from = clock.Nanos()
 				}
 				hit, err := c.do(trace[j.i])
 				if j.i >= boundary {
-					t.record(trace[j.i], hit, err, from, time.Now())
+					t.record(trace[j.i], hit, err, from, clock.Nanos())
 				}
 			}
 		}(tallies[w])
@@ -307,8 +310,10 @@ func runPool(cfg Config, trace []Req, boundary int, sched func(int) time.Time) R
 		j := job{i: i}
 		if sched != nil {
 			j.from = sched(i)
-			if d := time.Until(j.from); d > 0 {
-				time.Sleep(d)
+			// Sleep is coarse on Windows (about 0.5 ms), so requests leave in
+			// small bursts; latency still counts from the scheduled time.
+			if d := j.from - clock.Nanos(); d > 0 {
+				time.Sleep(time.Duration(d))
 			}
 		}
 		jobs <- j

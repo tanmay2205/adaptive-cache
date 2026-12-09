@@ -1,0 +1,16 @@
+    clock_test.go:23: min non-zero step 200 ns, zero readings 0 of 20000
+--- PASS: TestResolution (0.02s)
+--- PASS: TestAgreesWithWallClock (0.10s)
+ok  	github.com/tanmay2205/adaptive-cache/cache/internal/clock	1.258s
+--- PASS: TestParseTrace (0.00s)
+--- PASS: TestReplayCountsLikeTheSimulator (0.05s)
+--- PASS: TestWarmupBoundary (0.03s)
+--- PASS: TestClosedAndOpenComplete (0.23s)
+    loadgen_test.go:111: p95: closed 0.43 ms, open 228.99 ms; max: closed 300.5, open 300.8
+--- PASS: TestOpenLoopSeesTheStallClosedLoopHides (3.00s)
+ok  	github.com/tanmay2205/adaptive-cache/cache/internal/loadgen	4.388s
+--- PASS: TestReadThroughHitAndMetrics (0.03s)
+--- PASS: TestPutDeleteAndEvictions (0.02s)
+--- PASS: TestBackendDownGives502 (0.01s)
+--- PASS: TestStampedeSingleflight (0.50s)
+ok  	github.com/tanmay2205/adaptive-cache/cache/internal/server	1.616s

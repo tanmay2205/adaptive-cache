@@ -1,0 +1,7 @@
+[RAN-CC] 2026-12-09, owner's machine (Ryzen 7 7840HS, Windows 11, Go 1.27.2).
+Throwaway program: 200,000 times, t0 := time.Now(); ~200 multiplications; d := time.Since(t0).
+Output:
+time.Since: min non-zero 333.7µs, zero readings 199971 of 200000
+Sleep(50us) took 506.4µs
+After the fix, internal/clock (QueryPerformanceCounter) test output:
+min non-zero step 200 ns, zero readings 0 of 20000
