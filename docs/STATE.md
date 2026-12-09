@@ -4,10 +4,10 @@ Tier target: 2 (decide later; Tier 1 is the guaranteed minimum)
 Last completed unit: 3 - Simulator, classic policies, Belady OPT (docs/checkpoints/phase-3.md). Verdict: PASSED. Before it: Unit 2 (PASSED WITH OPEN ITEMS), Unit 1 (PASSED WITH ONE OWNER WAIVER), Unit 0
 Current unit: 4 - Modern baselines and the headroom gate (approved 2026-12-09, D-060)
 Next unit: 5A (needs owner approval after Unit 4 review)
-In progress: Unit 4 inc 1 SIEVE done (D-061); next S3-FIFO, W-TinyLFU. Unit 2 open items: real traces not downloaded, R2 R3 formats UNVERIFIED, cluster/volume choice open
+In progress: Unit 4 inc 1 SIEVE (D-061), inc 2 S3-FIFO (D-062) done; next W-TinyLFU (D-063). Unit 2 open items: real traces not downloaded, R2 R3 formats UNVERIFIED, cluster/volume choice open
 GitHub: remote origin https://github.com/tanmay2205/adaptive-cache (public), branch main. Rules (D-031): commit after every increment; push in batches when the assistant says a push is due; never force-push or rewrite history; if a push is rejected stop and paste the error; paper PDFs and long quotes are never committed; sign-in is done by the user in the browser
 Frozen documents: docs/protocol.md at tag protocol-v1 (any change is a DEVIATION, protocol Section 17). Interfaces frozen: none yet (blueprint 3.3 and 3.4 are the plan)
-Key decisions in force: Part 1D (D-001 to D-011) plus D-012 to D-061   Amendments in force: A1-A7, A9 autonomous mode (A8 PROPOSED, owner decides)
+Key decisions in force: Part 1D (D-001 to D-011) plus D-012 to D-063   Amendments in force: A1-A7, A9 autonomous mode (A8 PROPOSED, owner decides)
 Confirmed results (pointers): Unit 2 workload properties 63/63 [RAN-CC]; Unit 3 miss-ratio curves (results/unit3/summary.md) and libCacheSim cross-check 180/180 (docs/validation-unit3.md) [RAN-CC]; baseline policies only
 Protocol facts Unit 2 must follow: real traces R1 Twitter, R2 MSR Cambridge, R3 Tencent (reserve R4 to R6); subsampling = MurmurHash3 key hash, seed 0, power-of-two rate, cap 5,000,000 requests; floors 100,000 unique objects and 100-object cells; workloads W1 to W9 parameters fixed in Unit 2 before any policy runs; trace data never committed; licences re-read on download day
 Open problems:
@@ -24,4 +24,4 @@ Assumptions: shell is PowerShell; dates from Get-Date; fallback heuristic S3-FIF
 Environment: results/ENVIRONMENT.md (Date 2026-10-28), unchanged in Unit 1; Go 1.27.2, Python 3.13.7 (.venv), Docker 28.3.3
 Machine-local setup (not in repo): VS Code user setting terminal.integrated.env.windows; go env CC=C:\msys64\ucrt64\bin\gcc.exe
 Carry into Unit 2: docs/checkpoints/phase-1.md, this file, `git tag --list` output, protocol Sections 5 and 6, packet from `python tools/make_context_packet.py --unit 2`
-NEXT ACTION (single, concrete): Unit 4 inc 2, S3-FIFO from [S3-FIFO] Algorithm 1
+NEXT ACTION (single, concrete): Unit 4 inc 3, W-TinyLFU per D-063
