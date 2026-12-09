@@ -63,13 +63,14 @@ type item struct {
 }
 
 type shard struct {
-	mu       sync.RWMutex
-	items    map[string]*item
-	keys     []string       // every cached key, any order (for sampling)
-	idx      map[string]int // key -> position in keys
-	used     int64
-	capacity int64
-	pol      policy.Policy
+	mu        sync.RWMutex
+	items     map[string]*item
+	keys      []string       // every cached key, any order (for sampling)
+	idx       map[string]int // key -> position in keys
+	used      int64
+	capacity  int64
+	pol       policy.Policy
+	evictions int64 // capacity evictions, under mu
 }
 
 // New builds a store. Capacity is split as evenly as possible: each shard
@@ -189,6 +190,7 @@ func (s *Store) Set(key string, value []byte, ttl time.Duration) error {
 		}
 		sh.remove(victim)
 		sh.pol.OnEvict(victim)
+		sh.evictions++
 	}
 	sh.add(key, &item{value: v, size: size, expiresAt: exp})
 	sh.pol.OnInsert(key, size, 0, now)
@@ -229,6 +231,18 @@ func (s *Store) Len() int {
 		sh.mu.RUnlock()
 	}
 	return n
+}
+
+// Evictions returns how many items were removed to make room (not deletes
+// or expiries) since the store was made.
+func (s *Store) Evictions() int64 {
+	var e int64
+	for _, sh := range s.shards {
+		sh.mu.RLock()
+		e += sh.evictions
+		sh.mu.RUnlock()
+	}
+	return e
 }
 
 func (s *Store) Used() int64 {

@@ -1,0 +1,212 @@
+// Package server is the cache node's HTTP layer (blueprint Phase 6).
+//
+//	GET    /v1/kv/{key}[?size=N]  value; a miss is read through from the
+//	                              backend (one backend call per key at a time,
+//	                              singleflight) and stored
+//	PUT    /v1/kv/{key}           store the request body
+//	DELETE /v1/kv/{key}           remove the key
+//	GET    /metrics               counters and process figures as JSON
+//	POST   /admin/reset           zero the request counters (warm-up boundary)
+//
+// GET and PUT responses carry X-Cache: HIT or MISS. For PUT, HIT means the key
+// was already cached, which is how the simulator counts a SET (D-085).
+package server
+
+import (
+	"encoding/json"
+	"fmt"
+	"io"
+	"net/http"
+	"net/url"
+	"runtime"
+	"runtime/metrics"
+	"strconv"
+	"sync/atomic"
+	"time"
+
+	"github.com/tanmay2205/adaptive-cache/cache/internal/singleflight"
+	"github.com/tanmay2205/adaptive-cache/cache/internal/store"
+)
+
+// Options configures a Server.
+type Options struct {
+	Store       *store.Store
+	BackendURL  string       // e.g. http://127.0.0.1:9001
+	Client      *http.Client // default: keep-alive client with a 10 s timeout
+	NoSingle    bool         // turn singleflight off (stampede comparison, E8)
+	Description map[string]any
+	MaxBody     int64 // PUT body limit; default 64 MiB
+}
+
+// Server is an http.Handler.
+type Server struct {
+	o     Options
+	sf    singleflight.Group
+	mux   *http.ServeMux
+	start time.Time
+
+	gets, hits, misses, sets, setHits, deletes atomic.Int64
+	backendCalls, backendErrors, shared        atomic.Int64
+}
+
+func New(o Options) *Server {
+	if o.Client == nil {
+		o.Client = &http.Client{Timeout: 10 * time.Second, Transport: &http.Transport{
+			MaxIdleConns: 1024, MaxIdleConnsPerHost: 1024, IdleConnTimeout: 90 * time.Second}}
+	}
+	if o.MaxBody <= 0 {
+		o.MaxBody = 64 << 20
+	}
+	s := &Server{o: o, mux: http.NewServeMux(), start: time.Now()}
+	s.mux.HandleFunc("GET /v1/kv/{key}", s.get)
+	s.mux.HandleFunc("PUT /v1/kv/{key}", s.put)
+	s.mux.HandleFunc("DELETE /v1/kv/{key}", s.del)
+	s.mux.HandleFunc("GET /metrics", s.metrics)
+	s.mux.HandleFunc("POST /admin/reset", s.reset)
+	return s
+}
+
+func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) { s.mux.ServeHTTP(w, r) }
+
+func (s *Server) get(w http.ResponseWriter, r *http.Request) {
+	key := r.PathValue("key")
+	s.gets.Add(1)
+	if v, ok := s.o.Store.Get(key); ok {
+		s.hits.Add(1)
+		writeValue(w, "HIT", v)
+		return
+	}
+	s.misses.Add(1)
+	size := r.URL.Query().Get("size")
+	fetch := func() ([]byte, error) { return s.fetch(key, size) }
+	var v []byte
+	var err error
+	if s.o.NoSingle {
+		v, err = fetch()
+	} else {
+		var sh bool
+		v, err, sh = s.sf.Do(key, fetch)
+		if sh {
+			s.shared.Add(1)
+		}
+	}
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusBadGateway)
+		return
+	}
+	writeValue(w, "MISS", v)
+}
+
+// fetch reads key from the backend and stores it. It runs once per key at a
+// time under singleflight; the store keeps its own copy of the value.
+func (s *Server) fetch(key, size string) ([]byte, error) {
+	s.backendCalls.Add(1)
+	u := s.o.BackendURL + "/v1/obj?key=" + url.QueryEscape(key)
+	if size != "" {
+		u += "&size=" + url.QueryEscape(size)
+	}
+	resp, err := s.o.Client.Get(u)
+	if err != nil {
+		s.backendErrors.Add(1)
+		return nil, fmt.Errorf("backend: %w", err)
+	}
+	defer resp.Body.Close()
+	v, err := io.ReadAll(resp.Body)
+	if err != nil || resp.StatusCode != http.StatusOK {
+		s.backendErrors.Add(1)
+		return nil, fmt.Errorf("backend: status %d, %v", resp.StatusCode, err)
+	}
+	_ = s.o.Store.Set(key, v, 0) // a value too large for its shard is served, not stored
+	return v, nil
+}
+
+func (s *Server) put(w http.ResponseWriter, r *http.Request) {
+	key := r.PathValue("key")
+	v, err := io.ReadAll(http.MaxBytesReader(w, r.Body, s.o.MaxBody))
+	if err != nil {
+		http.Error(w, "body too large or unreadable", http.StatusRequestEntityTooLarge)
+		return
+	}
+	ttl := time.Duration(0)
+	if t := r.URL.Query().Get("ttl"); t != "" {
+		if ttl, err = time.ParseDuration(t); err != nil {
+			http.Error(w, "bad ttl", http.StatusBadRequest)
+			return
+		}
+	}
+	s.sets.Add(1)
+	state := "MISS"
+	if s.o.Store.Contains(key) { // not atomic with Set; exact for one client in order
+		state = "HIT"
+		s.setHits.Add(1)
+	}
+	if err := s.o.Store.Set(key, v, ttl); err != nil {
+		http.Error(w, err.Error(), http.StatusRequestEntityTooLarge)
+		return
+	}
+	w.Header().Set("X-Cache", state)
+	w.WriteHeader(http.StatusNoContent)
+}
+
+func (s *Server) del(w http.ResponseWriter, r *http.Request) {
+	s.deletes.Add(1)
+	if s.o.Store.Delete(r.PathValue("key")) {
+		w.WriteHeader(http.StatusNoContent)
+		return
+	}
+	w.WriteHeader(http.StatusNotFound)
+}
+
+func (s *Server) reset(w http.ResponseWriter, r *http.Request) {
+	for _, c := range []*atomic.Int64{&s.gets, &s.hits, &s.misses, &s.sets, &s.setHits,
+		&s.deletes, &s.backendCalls, &s.backendErrors, &s.shared} {
+		c.Store(0)
+	}
+	w.WriteHeader(http.StatusNoContent)
+}
+
+// Metrics is the /metrics document.
+type Metrics struct {
+	Gets, Hits, Misses, Sets, SetHits, Deletes int64
+	BackendCalls, BackendErrors, SharedMisses  int64
+	Evictions, Items, Used                     int64
+	HitRatio                                   float64 // hits / gets since the last reset
+	CPUSeconds                                 float64 // Go runtime estimate of process CPU time
+	HeapBytes, Goroutines                      int64
+	UptimeSeconds                              float64
+	Config                                     map[string]any
+}
+
+func (s *Server) Snapshot() Metrics {
+	m := Metrics{Gets: s.gets.Load(), Hits: s.hits.Load(), Misses: s.misses.Load(),
+		Sets: s.sets.Load(), SetHits: s.setHits.Load(), Deletes: s.deletes.Load(),
+		BackendCalls: s.backendCalls.Load(), BackendErrors: s.backendErrors.Load(),
+		SharedMisses: s.shared.Load(), Evictions: s.o.Store.Evictions(),
+		Items: int64(s.o.Store.Len()), Used: s.o.Store.Used(),
+		Goroutines: int64(runtime.NumGoroutine()), UptimeSeconds: time.Since(s.start).Seconds(),
+		Config: s.o.Description}
+	if m.Gets > 0 {
+		m.HitRatio = float64(m.Hits) / float64(m.Gets)
+	}
+	sample := []metrics.Sample{{Name: "/cpu/classes/total:cpu-seconds"}, {Name: "/memory/classes/heap/objects:bytes"}}
+	metrics.Read(sample)
+	if sample[0].Value.Kind() == metrics.KindFloat64 {
+		m.CPUSeconds = sample[0].Value.Float64()
+	}
+	if sample[1].Value.Kind() == metrics.KindUint64 {
+		m.HeapBytes = int64(sample[1].Value.Uint64())
+	}
+	return m
+}
+
+func (s *Server) metrics(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Content-Type", "application/json")
+	_ = json.NewEncoder(w).Encode(s.Snapshot())
+}
+
+func writeValue(w http.ResponseWriter, state string, v []byte) {
+	w.Header().Set("X-Cache", state)
+	w.Header().Set("Content-Type", "application/octet-stream")
+	w.Header().Set("Content-Length", strconv.Itoa(len(v)))
+	_, _ = w.Write(v)
+}
