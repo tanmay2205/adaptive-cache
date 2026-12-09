@@ -36,6 +36,12 @@ type Options struct {
 	Mode      Mode                 // CountItems (default) or CountBytes
 	NewPolicy func() policy.Policy // one policy per shard; required
 	Now       func() time.Time     // clock; default time.Now (tests pass a fake)
+
+	// SweepInterval > 0 starts a background goroutine that, every interval,
+	// samples SweepSample keys per shard (default 20) and deletes the expired
+	// ones. 0 means lazy expiry only. Call Close to stop it.
+	SweepInterval time.Duration
+	SweepSample   int
 }
 
 // Store is safe for concurrent use.
@@ -43,6 +49,11 @@ type Store struct {
 	shards []*shard
 	mode   Mode
 	now    func() time.Time
+
+	sweepSample int
+	stop        chan struct{}
+	done        chan struct{}
+	closeOnce   sync.Once
 }
 
 type item struct {
@@ -70,11 +81,15 @@ func New(o Options) (*Store, error) {
 	if o.Now == nil {
 		o.Now = time.Now
 	}
-	if o.Shards < 1 || o.NewPolicy == nil || o.Capacity/int64(o.Shards) < 1 ||
+	if o.SweepSample == 0 {
+		o.SweepSample = 20
+	}
+	if o.Shards < 1 || o.NewPolicy == nil || o.SweepInterval < 0 || o.SweepSample < 1 || o.Capacity/int64(o.Shards) < 1 ||
 		(o.Mode != CountItems && o.Mode != CountBytes) {
 		return nil, ErrBadOptions
 	}
-	s := &Store{shards: make([]*shard, o.Shards), mode: o.Mode, now: o.Now}
+	s := &Store{shards: make([]*shard, o.Shards), mode: o.Mode, now: o.Now,
+		sweepSample: o.SweepSample}
 	base, extra := o.Capacity/int64(o.Shards), o.Capacity%int64(o.Shards)
 	for i := range s.shards {
 		c := base
@@ -84,7 +99,16 @@ func New(o Options) (*Store, error) {
 		s.shards[i] = &shard{items: map[string]*item{}, idx: map[string]int{},
 			capacity: c, pol: o.NewPolicy()}
 	}
+	if o.SweepInterval > 0 {
+		s.stop, s.done = make(chan struct{}), make(chan struct{})
+		go s.sweeper(o.SweepInterval)
+	}
 	return s, nil
+}
+
+// expired reports whether it has a TTL that has run out at now.
+func (it *item) expired(now time.Time) bool {
+	return !it.expiresAt.IsZero() && !now.Before(it.expiresAt)
 }
 
 // fnv1a is the 64-bit FNV-1a hash of a string, written out so that hashing
@@ -112,6 +136,11 @@ func (s *Store) Get(key string) ([]byte, bool) {
 	defer sh.mu.Unlock()
 	it, ok := sh.items[key]
 	if !ok {
+		return nil, false
+	}
+	if it.expired(now) { // lazy expiry: an expired item is a miss
+		sh.remove(key)
+		sh.pol.OnDelete(key)
 		return nil, false
 	}
 	sh.pol.OnHit(key, now)
@@ -142,7 +171,7 @@ func (s *Store) Set(key string, value []byte, ttl time.Duration) error {
 	sh.mu.Lock()
 	defer sh.mu.Unlock()
 	if it, ok := sh.items[key]; ok {
-		if it.size == size {
+		if it.size == size && !it.expired(now) {
 			it.value, it.expiresAt = v, exp
 			sh.pol.OnHit(key, now)
 			return nil
@@ -179,17 +208,19 @@ func (s *Store) Delete(key string) bool {
 	return true
 }
 
-// Contains reports whether key is cached, without touching the policy, so it
-// needs only the read lock.
+// Contains reports whether key is cached and not expired, without touching
+// the policy or removing anything, so it needs only the read lock.
 func (s *Store) Contains(key string) bool {
 	sh := s.shardFor(key)
+	now := s.now()
 	sh.mu.RLock()
 	defer sh.mu.RUnlock()
-	_, ok := sh.items[key]
-	return ok
+	it, ok := sh.items[key]
+	return ok && !it.expired(now)
 }
 
-// Len returns the number of cached items; Used the capacity units in use.
+// Len returns the number of stored items and Used the capacity units in use.
+// Both include expired items that no Get or sweep has removed yet.
 func (s *Store) Len() int {
 	n := 0
 	for _, sh := range s.shards {
