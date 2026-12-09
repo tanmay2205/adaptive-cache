@@ -1,0 +1,13 @@
+config,mean_Mops,min_Mops,max_Mops,mean_hit_pct,reps
+LRU/shards=256/goroutines=1,3.24,3.00,3.61,74.91,5
+LRU/shards=256/goroutines=64,25.49,24.19,26.53,76.33,5
+LRU/shards=256/goroutines=8,18.94,17.30,19.95,92.32,5
+LRU/shards=64/goroutines=1,3.67,3.27,4.18,74.93,5
+LRU/shards=64/goroutines=64,19.89,17.95,21.42,75.82,5
+LRU/shards=64/goroutines=8,17.71,16.13,19.06,89.67,5
+SIEVE/shards=256/goroutines=1,3.89,3.71,4.30,80.25,5
+SIEVE/shards=256/goroutines=64,28.56,27.02,30.51,80.91,5
+SIEVE/shards=256/goroutines=8,17.83,16.20,19.33,95.86,5
+SIEVE/shards=64/goroutines=1,3.83,1.62,4.82,80.34,5
+SIEVE/shards=64/goroutines=64,23.42,22.42,24.10,81.31,5
+SIEVE/shards=64/goroutines=8,16.91,15.17,18.19,94.17,5

@@ -1,0 +1,14 @@
+File: store.test.exe
+Build ID: C:\Users\hp\AppData\Local\Temp\go-build159880452\b001\store.test.exe2026-12-09 17:24:39.5551208 +0530 IST
+Type: delay
+Time: 2026-12-09 17:24:44 IST
+Showing nodes accounting for 74.58s, 99.90% of 74.65s total
+Dropped 130 nodes (cum <= 0.37s)
+Showing top 6 nodes out of 26
+      flat  flat%   sum%        cum   cum%
+    69.46s 93.05% 93.05%     69.76s 93.46%  sync.(*Mutex).Unlock (inline)
+     5.12s  6.86% 99.90%      5.12s  6.86%  runtime.unlock (inline)
+         0     0% 99.90%     45.87s 61.44%  github.com/tanmay2205/adaptive-cache/cache/internal/store.(*Store).Get
+         0     0% 99.90%     45.58s 61.05%  github.com/tanmay2205/adaptive-cache/cache/internal/store.(*Store).Get.deferwrap1
+         0     0% 99.90%     24.25s 32.48%  github.com/tanmay2205/adaptive-cache/cache/internal/store.(*Store).Set
+         0     0% 99.90%     23.88s 31.99%  github.com/tanmay2205/adaptive-cache/cache/internal/store.(*Store).Set.deferwrap1
