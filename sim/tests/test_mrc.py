@@ -35,3 +35,15 @@ def test_end_to_end(tmp_path):
     assert "Wx_tiny" in (tmp_path / "summary.md").read_text(encoding="utf-8")
     assert set(load(str(out))["Wx_tiny"]) == {"FIFO", "LRU", "LFU", "CLOCK",
                                               "OPT"}
+
+
+def test_run_workload_all_policies(tmp_path):
+    p = tmp_path / "Wx_tiny_seed0.csv"
+    tiny(p)
+    rows, problems = run_workload(str(p), "all")
+    assert len(rows) == len(SIZES) * 8
+    assert problems == []
+    assert {r["policy"] for r in rows} == {"FIFO", "LRU", "LFU", "CLOCK",
+                                           "SIEVE", "S3-FIFO", "W-TinyLFU",
+                                           "OPT"}
+    assert {r["experiment_id"] for r in rows} == {"E1-U4-all-objects"}
