@@ -1,0 +1,10 @@
+Trial (not the formal cross-check), 2026-12-09, W1_zipf_a1.0, object count, no warm-up [RAN-CC]
+libCacheSim 0.3.5 (commit 9fb64ef), wtinyLFU defaults:
+W1_zipf_a1.0.csv WTinyLFU-w0.01-SLRU cache size     3425, 2000000 req, miss ratio 0.4128
+W1_zipf_a1.0.csv WTinyLFU-w0.01-SLRU cache size    34241, 2000000 req, miss ratio 0.2784
+W1_zipf_a1.0.csv WTinyLFU-w0.01-SLRU cache size   136962, 2000000 req, miss ratio 0.2033
+ours W-TinyLFU (D-063, D-064):
+3425 0.421273
+34241 0.278032
+136962 0.202113
+abs diff: 0.0085, 0.0004, 0.0012 (rule D-063: <= 0.01)

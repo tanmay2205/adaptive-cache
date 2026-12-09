@@ -5,7 +5,7 @@ import random
 import pytest
 
 from sim.policies.classic import CLOCK
-from sim.policies.modern import S3FIFO, SIEVE
+from sim.policies.modern import S3FIFO, SIEVE, TinyLFUSketch, WTinyLFU
 from sim.runner import make_trace, run
 
 
@@ -174,3 +174,118 @@ def test_s3fifo_reference_wide_keys(seed):
     run(make_trace(keys), S3FIFO(cap), cap, warmup=0, record=rec)
     assert ([(h, e[0] if e else None) for _, h, e in rec]
             == s3fifo_reference(keys, cap))
+
+
+# ---- W-TinyLFU (D-063, D-064) ------------------------------------------------
+
+def test_sketch_doorkeeper_counts_first_access():
+    sk = TinyLFUSketch(1024)
+    assert sk.estimate("a") == 0
+    sk.add("a")                      # only the doorkeeper
+    assert sk.estimate("a") == 1
+    sk.add("a")
+    sk.add("a")                      # counters now 2, plus doorkeeper 1
+    assert sk.estimate("a") == 3
+    assert sk.estimate("b") == 0
+
+
+def test_sketch_saturates_and_halves_at_sample_size():
+    sk = TinyLFUSketch(2)            # sample W = 20 adds
+    for _ in range(19):
+        sk.add("a")                  # 1 doorkeeper + 18 raises, capped at 15
+    assert sk.estimate("a") == 16
+    sk.add("a")                      # 20th add: reset
+    assert sk.estimate("a") == 7     # 15 // 2, doorkeeper cleared
+
+
+FILL = " ".join(str(i) for i in range(1, 101))
+
+
+def test_wtinylfu_tie_keeps_main_victim():
+    # C=100: window 1, main 99. After 1..100 the window holds 100 and
+    # probation holds 1..99. 101: candidate 100 (est 1) vs victim 1 (est 1):
+    # not strictly higher -> the candidate is evicted.
+    assert outcome(WTinyLFU(100), FILL + " 101", 100)[1] == ["100"]
+
+
+def test_wtinylfu_more_frequent_candidate_wins():
+    # 100 hit in the window (est 2) beats probation LRU 1 (est 1)
+    assert outcome(WTinyLFU(100), FILL + " 100 101", 100)[1] == ["1"]
+
+
+def test_wtinylfu_probation_hit_is_protected():
+    # 1 hit -> protected, so main's victim is 2 (tie -> candidate 100 goes);
+    # after 100 is hit too (est 2), 2 is evicted instead
+    assert outcome(WTinyLFU(100), FILL + " 1 101", 100)[1] == ["100"]
+    assert outcome(WTinyLFU(100), FILL + " 1 100 101", 100)[1] == ["2"]
+
+
+def test_wtinylfu_protected_overflow_demotes_to_probation():
+    p = WTinyLFU(100)                # protected share int(0.8 * 99) = 79
+    keys = FILL + " " + " ".join(str(i) for i in range(1, 81))
+    run(make_trace(keys.split()), p, 100, warmup=0)
+    assert len(p._prot) == 79 and next(reversed(p._prob)) == "1"
+
+
+class ExactCounts:
+    """Exact frequencies, no doorkeeper, no reset: isolates the queue logic."""
+    def __init__(self):
+        self.c = {}
+
+    def add(self, k):
+        self.c[k] = self.c.get(k, 0) + 1
+
+    def estimate(self, k):
+        return self.c.get(k, 0)
+
+
+def wtinylfu_reference(keys, cap):
+    w_cap = max(1, int(cap * 0.01))
+    m_cap = cap - w_cap
+    p_cap = int(m_cap * 0.8)
+    win, prob, prot, cnt, out = [], [], [], {}, []
+    for k in keys:
+        cnt[k] = cnt.get(k, 0) + 1
+        if k in win or k in prob or k in prot:
+            if k in win:
+                win.remove(k)
+                win.append(k)
+            elif k in prot:
+                prot.remove(k)
+                prot.append(k)
+            else:
+                prob.remove(k)
+                prot.append(k)
+                while len(prot) > p_cap:
+                    prob.append(prot.pop(0))
+            out.append((True, None))
+            continue
+        ev = None
+        if len(win) + len(prob) + len(prot) == cap:
+            v = prob[0] if prob else prot[0]
+            if len(win) >= w_cap and cnt[win[0]] > cnt[v]:
+                (prob if v in prob else prot).remove(v)
+                ev = v
+            elif len(win) >= w_cap:
+                ev = win.pop(0)
+            else:
+                (prob if v in prob else prot).remove(v)
+                ev = v
+        win.append(k)
+        while len(win) > w_cap and len(prob) + len(prot) < m_cap:
+            prob.append(win.pop(0))
+        out.append((False, ev))
+    return out
+
+
+@pytest.mark.parametrize("seed", range(10))
+def test_wtinylfu_queue_logic_equals_reference(seed):
+    rng = random.Random(seed)
+    n, cap = rng.choice([150, 300, 600]), rng.choice([100, 150, 230])
+    keys = [f"k{rng.randrange(n) if rng.random() < 0.5 else rng.randrange(60)}"
+            for _ in range(4000)]
+    rec = []
+    run(make_trace(keys), WTinyLFU(cap, sketch=ExactCounts()), cap, warmup=0,
+        record=rec)
+    assert ([(h, e[0] if e else None) for _, h, e in rec]
+            == wtinylfu_reference(keys, cap))

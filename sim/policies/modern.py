@@ -2,9 +2,11 @@
 
 SIEVE follows Algorithm 1 of [SIEVE] (NSDI '24, Section 3.1).
 S3-FIFO follows the authors' libCacheSim code S3FIFOv0.c (D-062).
+W-TinyLFU follows [TinyLFU] Sections 3-4 (D-063, D-064).
 """
 from __future__ import annotations
 
+import hashlib
 from collections import OrderedDict
 
 
@@ -159,5 +161,162 @@ class S3FIFO:
         else:
             self._m_used -= self._m.pop(key)
         del self._freq[key]
+
+    on_delete = on_evict
+
+
+def _pow2_at_least(n: int) -> int:
+    p = 1
+    while p < n:
+        p *= 2
+    return p
+
+
+class TinyLFUSketch:
+    """Frequency estimate of [TinyLFU] Section 3 (D-063, D-064).
+
+    Count-min sketch: 4 rows, width = smallest power of two >= items, 4-bit
+    counters (stop at 15). In front of it a doorkeeper Bloom filter sized for W
+    keys at about 1% false positives (bits = power of two >= 9.6 W, 7 hashes).
+    add(key): a key not in the doorkeeper is only put there; otherwise its 4
+    counters are raised by 1. Every add counts towards the sample; after W
+    adds all counters and the sample count are halved (integer division) and
+    the doorkeeper is cleared (Sections 3.3 and 3.4.2). W = 10 x items, the
+    Caffeine setting reported in Section 5. estimate(key) = the smallest of
+    its 4 counters, plus 1 if the key is in the doorkeeper. Hashes come from
+    blake2b with a fixed key, so runs are deterministic (protocol Section 9).
+    """
+    ROWS, CAP, DK_HASHES = 4, 15, 7
+
+    def __init__(self, items: int, sample_factor: int = 10) -> None:
+        items = max(1, items)
+        self.width = _pow2_at_least(items)
+        self.sample = sample_factor * items
+        self.dk_bits = _pow2_at_least(int(9.6 * self.sample) + 1)
+        self._rows = [bytearray(self.width) for _ in range(self.ROWS)]
+        self._dk = bytearray(self.dk_bits // 8)
+        self._count = 0
+        self._memo: dict[str, tuple[list[int], list[int]]] = {}
+
+    def _slots(self, key: str) -> tuple[list[int], list[int]]:
+        s = self._memo.get(key)
+        if s is None:
+            d = hashlib.blake2b(key.encode(), digest_size=16,
+                                key=b"adaptive-cache-seed0").digest()
+            a, b, c, e = (int.from_bytes(d[i:i + 4], "little")
+                          for i in (0, 4, 8, 12))
+            b, e = b | 1, e | 1
+            s = ([(a + i * b) & (self.width - 1) for i in range(self.ROWS)],
+                 [(c + j * e) & (self.dk_bits - 1)
+                  for j in range(self.DK_HASHES)])
+            self._memo[key] = s
+        return s
+
+    def _in_dk(self, bits: list[int]) -> bool:
+        return all(self._dk[x >> 3] >> (x & 7) & 1 for x in bits)
+
+    def add(self, key: str) -> None:
+        cms, dk = self._slots(key)
+        if not self._in_dk(dk):
+            for x in dk:
+                self._dk[x >> 3] |= 1 << (x & 7)
+        else:
+            for row, x in zip(self._rows, cms):
+                if row[x] < self.CAP:
+                    row[x] += 1
+        self._count += 1
+        if self._count >= self.sample:
+            for row in self._rows:
+                for i, v in enumerate(row):
+                    if v:
+                        row[i] = v >> 1
+            self._dk = bytearray(len(self._dk))
+            self._count //= 2
+
+    def estimate(self, key: str) -> int:
+        cms, dk = self._slots(key)
+        return (min(row[x] for row, x in zip(self._rows, cms))
+                + (1 if self._in_dk(dk) else 0))
+
+
+class WTinyLFU:
+    """W-TinyLFU of [TinyLFU] Section 4 (D-063, D-064).
+
+    Window: LRU holding max(1, int(0.01 C)). Main: SLRU holding the rest, with
+    the protected part limited to int(0.8 x main) and new keys entering the
+    probation part. Every request is recorded in the sketch. A new key always
+    enters the window; when the window is over its share its LRU key moves to
+    main if main has room. When the cache is full and the window is at (or
+    over) its share, the window's LRU key (candidate) competes with main's
+    victim (probation LRU, else protected LRU): the candidate stays only if
+    its estimate is strictly higher; the loser is evicted. Otherwise main's
+    victim is evicted. Hits: window -> window MRU; probation -> protected MRU
+    (protected overflow goes back to probation MRU); protected -> MRU.
+    """
+    name = "W-TinyLFU"
+
+    def __init__(self, capacity: int, sketch=None,
+                 sketch_items: int | None = None) -> None:
+        self._w_cap = max(1, int(capacity * 0.01))
+        self._m_cap = capacity - self._w_cap
+        self._p_cap = int(self._m_cap * 0.8)
+        self._win: OrderedDict[str, int] = OrderedDict()    # LRU first
+        self._prob: OrderedDict[str, int] = OrderedDict()
+        self._prot: OrderedDict[str, int] = OrderedDict()
+        self._w_used = self._prob_used = self._prot_used = 0
+        self.sketch = sketch or TinyLFUSketch(sketch_items or capacity)
+
+    def on_hit(self, key: str, t: int) -> None:
+        self.sketch.add(key)
+        if key in self._win:
+            self._win.move_to_end(key)
+        elif key in self._prot:
+            self._prot.move_to_end(key)
+        else:
+            size = self._prob.pop(key)
+            self._prob_used -= size
+            self._prot[key] = size
+            self._prot_used += size
+            while self._prot_used > self._p_cap and len(self._prot) > 1:
+                k, s = self._prot.popitem(last=False)
+                self._prot_used -= s
+                self._prob[k] = s
+                self._prob_used += s
+
+    def on_insert(self, key: str, size: int, cost: float, t: int) -> None:
+        self.sketch.add(key)
+        self._win[key] = size
+        self._w_used += size
+        while self._w_used > self._w_cap and len(self._win) > 1:
+            k, s = next(iter(self._win.items()))
+            if self._prob_used + self._prot_used + s > self._m_cap:
+                break
+            del self._win[k]
+            self._w_used -= s
+            self._prob[k] = s
+            self._prob_used += s
+
+    def _main_victim(self) -> str | None:
+        if self._prob:
+            return next(iter(self._prob))
+        if self._prot:
+            return next(iter(self._prot))
+        return None
+
+    def victim(self) -> str:
+        v = self._main_victim()
+        if self._win and (self._w_used >= self._w_cap or v is None):
+            c = next(iter(self._win))
+            if v is None or self.sketch.estimate(c) <= self.sketch.estimate(v):
+                return c
+        return v
+
+    def on_evict(self, key: str) -> None:
+        if key in self._win:
+            self._w_used -= self._win.pop(key)
+        elif key in self._prob:
+            self._prob_used -= self._prob.pop(key)
+        else:
+            self._prot_used -= self._prot.pop(key)
 
     on_delete = on_evict
