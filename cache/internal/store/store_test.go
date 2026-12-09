@@ -153,10 +153,12 @@ func TestByteCapacity(t *testing.T) {
 }
 
 // checkInvariants verifies that items, keys, idx and used agree in every shard
-// and that no shard is over capacity.
+// and that no shard is over capacity. It takes each shard's read lock.
 func checkInvariants(t *testing.T, s *Store) {
 	t.Helper()
 	for n, sh := range s.shards {
+		sh.mu.RLock()
+		defer sh.mu.RUnlock()
 		var used int64
 		for k, it := range sh.items {
 			used += it.size
