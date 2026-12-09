@@ -1,6 +1,6 @@
 # Unit 6 study bank
 
-STUDY BANK (written by Claude, not the owner's answers). Check questions with model answers for revision. They are not a record of the owner's understanding and not an exam pass (A9 d). Background: decision log D-082 to D-089. DRAFT: written while the agreement run was in progress; questions on its results are added when the results exist.
+STUDY BANK (written by Claude, not the owner's answers). Check questions with model answers for revision. They are not a record of the owner's understanding and not an exam pass (A9 d). Background: decision log D-082 to D-089. Q1-Q8 written during the runs; Q9-Q12 added with the results (D-093, D-095).
 
 **Q1. What is coordinated omission, and how does the open-loop mode avoid it?**
 A closed-loop client sends a request, waits for the answer, then sends the next. If the server stalls for 300 ms, the client sends nothing during the stall, so only one request looks slow, although real users arriving in those 300 ms would all have waited. The client has "coordinated" with the server and omitted the bad samples. The open-loop mode starts requests on a fixed schedule whatever happens, and measures latency from the scheduled start time, so the queue behind a stall is counted. Test result [RAN-CC]: one 300 ms stall in 2,000 requests gave closed-loop p95 0.43 ms and open-loop p95 228.9 ms (D-086, D-087).
@@ -25,3 +25,15 @@ The library's histogram is not safe for concurrent writes. Each worker records i
 
 **Q8. What is the main weakness of the latency numbers?**
 Load generator, node and backend share one 16-thread laptop, so they compete for CPU, and the backend delay is simulated by sleeping. Numbers show differences between policies on this setup, not production latency. Runs are repeated 5 times and reported as median with min and max to show the spread.
+
+**Q9. The agreement test passed for 43 of 45 cells. Why do you still call two cells failing, when you know the cause?**
+The protocol fixed the rule (0.5 pp against the unsharded simulator) before the results. Changing the rule after seeing a failure would be moving the goalposts. So the cells are reported as failing, and the explanation is reported next to them with evidence: a 16-shard simulation gives the server's LFU numbers to four decimals (D-090, D-091).
+
+**Q10. Why is LFU, and only LFU, sensitive to sharding on R1?**
+In one LFU cache, keys with high counts take almost all the space, and new keys compete for the few slots at count 1, where they are evicted before a second hit. With 16 shards there are 16 such low-count groups, so more new keys survive to be hit again. FIFO, LRU, SIEVE and S3-FIFO do not lock old popular keys in like this, so splitting barely changes them. On the synthetic traces LFU was within 0.02 pp, so the effect depends on the real trace's mix of old popular and new keys.
+
+**Q11. Why are p95 and p99 almost the same for all four policies?**
+About a third of keys cost 100 ms on a miss. With hit ratios of 0.2-0.6, far more than 5% of requests are misses on those keys, so p95 and p99 fall inside the 100 ms +-10% band whatever the policy (spread between policies at most 0.9 ms in median p95). A better policy shows in p50 and in the hit ratio, not in these tails. To separate policies by tail latency you would need hit ratios high enough that slow misses fall below 5% or 1% of requests.
+
+**Q12. On R1 the server's hit ratio in the latency runs was 21-28 points below the simulator. Is the server broken?**
+No. In those runs misses take 5-100 ms and requests arrive at 2,000 per second. R1 repeats keys within milliseconds, so while the first miss is waiting for the backend, more GETs of the same key arrive; singleflight sends them one backend call but they are still misses. The simulator fills the cache instantly. A simulation with fills delayed by each key's backend delay gives 0.336 for LRU on R1 against the server's 0.342, and changes W1 and W4 by at most 0.02 points. The in-order agreement test uses a 0 ms backend, so it does not have this effect (D-095).

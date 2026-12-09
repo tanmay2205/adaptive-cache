@@ -1,0 +1,6 @@
+    server_test.go:145: 50 concurrent misses on one key: backend calls 1 with singleflight, 50 without
+--- PASS: TestStampedeSingleflight (0.47s)
+ok  	github.com/tanmay2205/adaptive-cache/cache/internal/server	1.532s
+    loadgen_test.go:111: p95: closed 0.34 ms, open 219.39 ms; max: closed 301.1, open 300.5
+--- PASS: TestOpenLoopSeesTheStallClosedLoopHides (2.85s)
+ok  	github.com/tanmay2205/adaptive-cache/cache/internal/loadgen	3.899s

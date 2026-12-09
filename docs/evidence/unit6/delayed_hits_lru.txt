@@ -1,0 +1,3 @@
+data/prepared/R1_cluster45_sampled.csv cap 8165 rate 2000: instant fill 0.5557, delayed fill 0.3362
+data/workloads/run1/W1_zipf_a1.0_seed0.csv cap 6543 rate 2000: instant fill 0.5504, delayed fill 0.5502
+data/workloads/run1/W4_scan_seed0.csv cap 6000 rate 2000: instant fill 0.2271, delayed fill 0.2269

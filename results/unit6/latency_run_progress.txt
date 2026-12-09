@@ -1,0 +1,82 @@
+rep 1 R1_cluster45_sampled LRU: 101s
+rep 1 R1_cluster45_sampled LFU: 101s
+rep 1 R1_cluster45_sampled SIEVE: 101s
+rep 1 R1_cluster45_sampled S3-FIFO: 101s
+rep 1 W1_zipf_a1.0_seed0 LRU: 101s
+rep 1 W1_zipf_a1.0_seed0 LFU: 101s
+rep 1 W1_zipf_a1.0_seed0 SIEVE: 101s
+rep 1 W1_zipf_a1.0_seed0 S3-FIFO: 101s
+rep 1 W4_scan_seed0 LRU: 101s
+rep 1 W4_scan_seed0 LFU: 101s
+rep 1 W4_scan_seed0 SIEVE: 101s
+rep 1 W4_scan_seed0 S3-FIFO: 101s
+rep 2 R1_cluster45_sampled LRU: 101s
+rep 2 R1_cluster45_sampled LFU: 101s
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\Coding\adaptive-cache\sim\experiments\latency.py", line 121, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "D:\Coding\adaptive-cache\sim\experiments\latency.py", line 116, in main
+    run(a.traces, a.out, a.reps, a.policies, a.rate, a.limit)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Coding\adaptive-cache\sim\experiments\latency.py", line 53, in run
+    node = start([exe["node"], "-addr", f"127.0.0.1:{nport}",
+                  "-backend", f"http://127.0.0.1:{bport}",
+                  "-policy", pol, "-capacity", str(cap), "-mode", "items",
+                  "-shards", str(SHARDS), "-sweep", "0"],
+                 f"http://127.0.0.1:{nport}/metrics", log)
+  File "D:\Coding\adaptive-cache\sim\experiments\agreement.py", line 69, in start
+    wait_ready(url, p)
+    ~~~~~~~~~~^^^^^^^^
+  File "D:\Coding\adaptive-cache\sim\experiments\agreement.py", line 57, in wait_ready
+    raise RuntimeError(f"process exited early: {proc.args}")
+RuntimeError: process exited early: ['C:\\Users\\hp\\AppData\\Local\\Temp\\latency-bin-w5hwo_ba\\node.exe', '-addr', '127.0.0.1:61269', '-backend', 'http://127.0.0.1:60924', '-policy', 'SIEVE', '-capacity', '8165', '-mode', 'items', '-shards', '16', '-sweep', '0']
+14 runs already done, skipped
+rep 2 R1_cluster45_sampled SIEVE: 101s
+rep 2 R1_cluster45_sampled S3-FIFO: 101s
+rep 2 W1_zipf_a1.0_seed0 LRU: 101s
+rep 2 W1_zipf_a1.0_seed0 LFU: 101s
+rep 2 W1_zipf_a1.0_seed0 SIEVE: 101s
+rep 2 W1_zipf_a1.0_seed0 S3-FIFO: 101s
+rep 2 W4_scan_seed0 LRU: 101s
+rep 2 W4_scan_seed0 LFU: 101s
+rep 2 W4_scan_seed0 SIEVE: 101s
+rep 2 W4_scan_seed0 S3-FIFO: 101s
+rep 3 R1_cluster45_sampled LRU: 101s
+rep 3 R1_cluster45_sampled LFU: 101s
+rep 3 R1_cluster45_sampled SIEVE: 101s
+rep 3 R1_cluster45_sampled S3-FIFO: 101s
+rep 3 W1_zipf_a1.0_seed0 LRU: 101s
+rep 3 W1_zipf_a1.0_seed0 LFU: 101s
+rep 3 W1_zipf_a1.0_seed0 SIEVE: 101s
+rep 3 W1_zipf_a1.0_seed0 S3-FIFO: 101s
+rep 3 W4_scan_seed0 LRU: 101s
+rep 3 W4_scan_seed0 LFU: 101s
+rep 3 W4_scan_seed0 SIEVE: 101s
+rep 3 W4_scan_seed0 S3-FIFO: 101s
+rep 4 R1_cluster45_sampled LRU: 101s
+rep 4 R1_cluster45_sampled LFU: 101s
+rep 4 R1_cluster45_sampled SIEVE: 101s
+rep 4 R1_cluster45_sampled S3-FIFO: 101s
+rep 4 W1_zipf_a1.0_seed0 LRU: 101s
+rep 4 W1_zipf_a1.0_seed0 LFU: 101s
+rep 4 W1_zipf_a1.0_seed0 SIEVE: 101s
+rep 4 W1_zipf_a1.0_seed0 S3-FIFO: 101s
+rep 4 W4_scan_seed0 LRU: 101s
+rep 4 W4_scan_seed0 LFU: 101s
+rep 4 W4_scan_seed0 SIEVE: 101s
+rep 4 W4_scan_seed0 S3-FIFO: 101s
+rep 5 R1_cluster45_sampled LRU: 101s
+rep 5 R1_cluster45_sampled LFU: 101s
+rep 5 R1_cluster45_sampled SIEVE: 101s
+rep 5 R1_cluster45_sampled S3-FIFO: 101s
+rep 5 W1_zipf_a1.0_seed0 LRU: 101s
+rep 5 W1_zipf_a1.0_seed0 LFU: 101s
+rep 5 W1_zipf_a1.0_seed0 SIEVE: 101s
+rep 5 W1_zipf_a1.0_seed0 S3-FIFO: 101s
+rep 5 W4_scan_seed0 LRU: 101s
+rep 5 W4_scan_seed0 LFU: 101s
+rep 5 W4_scan_seed0 SIEVE: 101s
+rep 5 W4_scan_seed0 S3-FIFO: 101s

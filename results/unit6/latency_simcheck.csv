@@ -1,0 +1,13 @@
+workload,policy,capacity,sim_hit_ratio,server_median,diff_pp
+R1_cluster45_sampled,LFU,8165,0.5226,0.2407,-28.19
+R1_cluster45_sampled,LRU,8165,0.5557,0.3419,-21.38
+R1_cluster45_sampled,S3-FIFO,8165,0.5607,0.3367,-22.40
+R1_cluster45_sampled,SIEVE,8165,0.5529,0.3180,-23.49
+W1_zipf_a1.0_seed0,LFU,6543,0.5943,0.5942,-0.01
+W1_zipf_a1.0_seed0,LRU,6543,0.5504,0.5501,-0.03
+W1_zipf_a1.0_seed0,S3-FIFO,6543,0.5956,0.5954,-0.02
+W1_zipf_a1.0_seed0,SIEVE,6543,0.5943,0.5942,-0.01
+W4_scan_seed0,LFU,6000,0.2344,0.2344,+0.00
+W4_scan_seed0,LRU,6000,0.2271,0.2266,-0.05
+W4_scan_seed0,S3-FIFO,6000,0.2328,0.2325,-0.03
+W4_scan_seed0,SIEVE,6000,0.2344,0.2344,+0.00
