@@ -89,8 +89,10 @@ def capacity(trace_path: str, frac: float) -> int:
 
 
 def _one(exe, bport, tp, name, frac, cap, pol, rep, part, log_path) -> float:
-    """One replay: fresh node, loadgen into its own part file, node stopped."""
-    with open(log_path, "a", encoding="utf-8") as log:
+    """One replay: fresh node, loadgen into its own part file, node stopped.
+    Each replay logs to its own file next to its part: parallel appends to one
+    shared log lost lines on Windows (first full run)."""
+    with open(part + ".log", "a", encoding="utf-8") as log:
         nport = free_port()
         node = start([exe["node"], "-addr", f"127.0.0.1:{nport}",
                       "-backend", f"http://127.0.0.1:{bport}",
