@@ -1,0 +1,91 @@
+225 replays to run, 8 at a time
+[1/225] R1_cluster45_sampled 0.01 LRU rep 2: 673s
+[2/225] R1_cluster45_sampled 0.01 LRU rep 3: 675s
+[3/225] R1_cluster45_sampled 0.01 LRU rep 1: 676s
+[4/225] R1_cluster45_sampled 0.01 FIFO rep 2: 678s
+[5/225] R1_cluster45_sampled 0.01 FIFO rep 5: 679s
+[6/225] R1_cluster45_sampled 0.01 FIFO rep 4: 680s
+[7/225] R1_cluster45_sampled 0.01 FIFO rep 1: 680s
+[8/225] R1_cluster45_sampled 0.01 FIFO rep 3: 683s
+[9/225] R1_cluster45_sampled 0.01 LRU rep 4: 660s
+[10/225] R1_cluster45_sampled 0.01 LRU rep 5: 660s
+[11/225] R1_cluster45_sampled 0.01 SIEVE rep 1: 659s
+[12/225] R1_cluster45_sampled 0.01 LFU rep 2: 689s
+[13/225] R1_cluster45_sampled 0.01 LFU rep 1: 692s
+[14/225] R1_cluster45_sampled 0.01 LFU rep 3: 689s
+[15/225] R1_cluster45_sampled 0.01 LFU rep 5: 690s
+[16/225] R1_cluster45_sampled 0.01 LFU rep 4: 691s
+[17/225] R1_cluster45_sampled 0.01 SIEVE rep 2: 663s
+[18/225] R1_cluster45_sampled 0.01 SIEVE rep 3: 665s
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\Coding\adaptive-cache\sim\experiments\agreement.py", line 225, in <module>
+    run(a.traces, a.out, a.reps, a.policies, a.sizes, a.parallel)
+         ^^^^^^
+  File "D:\Coding\adaptive-cache\sim\experiments\agreement.py", line 219, in main
+    c = sub.add_parser("compare")
+  File "D:\Coding\adaptive-cache\sim\experiments\agreement.py", line 147, in run
+    j = futs[f]
+    
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "D:\Coding\adaptive-cache\sim\experiments\agreement.py", line 95, in _one
+    with open(part + ".log", "a", encoding="utf-8") as log:
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+                      "-policy", pol, "-capacity", str(cap),
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Coding\adaptive-cache\sim\experiments\agreement.py", line 69, in start
+    wait_ready(url, p)
+    ~~~~~~~~~~^^^^^^^^
+  File "D:\Coding\adaptive-cache\sim\experiments\agreement.py", line 57, in wait_ready
+    raise RuntimeError(f"process exited early: {proc.args}")
+RuntimeError: process exited early: ['C:\\Users\\hp\\AppData\\Local\\Temp\\agreement-bin-8dsnqy8o\\node.exe', '-addr', '127.0.0.1:53589', '-backend', 'http://127.0.0.1:57865', '-policy', 'FIFO', '-capacity', '102484', '-mode', 'items', '-shards', '16', '-sweep', '0']
+40 replays to run, 8 at a time
+[1/40] W1_zipf_a1.0_seed0 0.1 FIFO rep 5: 363s
+[2/40] W1_zipf_a1.0_seed0 0.1 FIFO rep 4: 363s
+[3/40] W1_zipf_a1.0_seed0 0.1 FIFO rep 1: 363s
+[4/40] W1_zipf_a1.0_seed0 0.1 FIFO rep 3: 363s
+[5/40] W1_zipf_a1.0_seed0 0.1 FIFO rep 2: 364s
+[6/40] W1_zipf_a1.0_seed0 0.01 SIEVE rep 5: 382s
+[7/40] W1_zipf_a1.0_seed0 0.01 S3-FIFO rep 4: 382s
+[8/40] R1_cluster45_sampled 0.1 FIFO rep 1: 645s
+[9/40] W1_zipf_a1.0_seed0 0.1 LRU rep 3: 351s
+[10/40] W1_zipf_a1.0_seed0 0.1 LRU rep 1: 351s
+[11/40] W1_zipf_a1.0_seed0 0.1 LRU rep 4: 350s
+[12/40] W1_zipf_a1.0_seed0 0.1 LRU rep 5: 351s
+[13/40] W1_zipf_a1.0_seed0 0.1 LRU rep 2: 353s
+[14/40] W1_zipf_a1.0_seed0 0.1 LFU rep 1: 341s
+[15/40] W1_zipf_a1.0_seed0 0.1 LFU rep 2: 342s
+[16/40] W1_zipf_a1.0_seed0 0.1 LFU rep 3: 334s
+[17/40] W1_zipf_a1.0_seed0 0.1 SIEVE rep 1: 332s
+[18/40] W1_zipf_a1.0_seed0 0.1 LFU rep 4: 333s
+[19/40] W1_zipf_a1.0_seed0 0.1 LFU rep 5: 333s
+[20/40] W1_zipf_a1.0_seed0 0.1 SIEVE rep 3: 333s
+[21/40] W1_zipf_a1.0_seed0 0.1 SIEVE rep 4: 332s
+[22/40] W1_zipf_a1.0_seed0 0.1 SIEVE rep 5: 333s
+[23/40] W1_zipf_a1.0_seed0 0.1 S3-FIFO rep 1: 333s
+[24/40] W1_zipf_a1.0_seed0 0.1 S3-FIFO rep 2: 334s
+[25/40] W1_zipf_a1.0_seed0 0.4 FIFO rep 2: 320s
+[26/40] W1_zipf_a1.0_seed0 0.4 FIFO rep 3: 319s
+[27/40] W1_zipf_a1.0_seed0 0.4 FIFO rep 4: 320s
+[28/40] W1_zipf_a1.0_seed0 0.1 S3-FIFO rep 3: 334s
+[29/40] W1_zipf_a1.0_seed0 0.1 S3-FIFO rep 5: 333s
+[30/40] W1_zipf_a1.0_seed0 0.1 S3-FIFO rep 4: 334s
+[31/40] W1_zipf_a1.0_seed0 0.4 FIFO rep 1: 340s
+[32/40] W1_zipf_a1.0_seed0 0.4 LRU rep 1: 317s
+[33/40] W1_zipf_a1.0_seed0 0.4 LRU rep 2: 320s
+[34/40] W1_zipf_a1.0_seed0 0.4 LRU rep 3: 319s
+[35/40] W1_zipf_a1.0_seed0 0.4 LRU rep 4: 320s
+[36/40] W1_zipf_a1.0_seed0 0.4 LFU rep 2: 317s
+[37/40] W1_zipf_a1.0_seed0 0.4 LFU rep 1: 320s
+[38/40] W1_zipf_a1.0_seed0 0.4 LRU rep 5: 320s
+[39/40] W1_zipf_a1.0_seed0 0.4 LFU rep 3: 317s
+[40/40] W1_zipf_a1.0_seed0 0.4 LFU rep 4: 289s
+merged 225 rows into results/unit6/agreement_raw.csv

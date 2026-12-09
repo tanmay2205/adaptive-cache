@@ -1,0 +1,11 @@
+cells 45, reps per cell {'5'}
+identical across 5 reps: 45 cells
+largest max-min spreads (pp):
+  0.0000 W4_scan_seed0 0.4 SIEVE
+  0.0000 W4_scan_seed0 0.4 S3-FIFO
+  0.0000 W4_scan_seed0 0.4 LRU
+  0.0000 W4_scan_seed0 0.4 LFU
+  0.0000 W4_scan_seed0 0.4 FIFO
+  0.0000 W4_scan_seed0 0.1 SIEVE
+within 0.5 pp: 43 of 45
+exact hit counts identical across reps: 45 of 45 cells
