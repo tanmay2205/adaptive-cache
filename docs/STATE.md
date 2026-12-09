@@ -4,10 +4,10 @@ Tier target: 2 (decide later; Tier 1 is the guaranteed minimum)
 Last completed unit: 5A - Go engine part A (docs/checkpoints/phase-5a.md). Verdict: PASSED. Before it: Unit 4 (PASSED WITH ONE OWNER WAIVER), Unit 3, Unit 2 (open items), Unit 1, Unit 0
 Current unit: 5B - Go engine part B (approved 2026-12-10, D-076)
 Next unit: 6 (needs owner approval after Unit 5B review)
-In progress: Unit 5B inc 1 done (Go LFU and SIEVE, D-076); next S3-FIFO. Unit 2 open items: real traces not downloaded, R2 R3 formats UNVERIFIED, cluster/volume choice open. Byte capacity + Belady-size deferred to Phase 14 (D-069)
+In progress: Unit 5B inc 1-2 done (Go LFU, SIEVE D-076; S3-FIFO, registry, policy capacity D-077); next golden test. Unit 2 open items: real traces not downloaded, R2 R3 formats UNVERIFIED, cluster/volume choice open. Byte capacity + Belady-size deferred to Phase 14 (D-069)
 GitHub: remote origin https://github.com/tanmay2205/adaptive-cache (public), branch main. Rules (D-031): commit after every increment; push in batches when the assistant says a push is due; never force-push or rewrite history; if a push is rejected stop and paste the error; paper PDFs and long quotes are never committed; sign-in is done by the user in the browser
 Frozen documents: docs/protocol.md at tag protocol-v1 (any change is a DEVIATION, protocol Section 17). Interfaces frozen: none yet (blueprint 3.3 and 3.4 are the plan)
-Key decisions in force: Part 1D (D-001 to D-011) plus D-012 to D-076   Amendments in force: A1-A7, A9 autonomous mode (A8 PROPOSED, owner decides)
+Key decisions in force: Part 1D (D-001 to D-011) plus D-012 to D-077   Amendments in force: A1-A7, A9 autonomous mode (A8 PROPOSED, owner decides)
 Confirmed results (pointers): Unit 2 workload properties 63/63; Unit 3 MRC + libCacheSim 180/180 (docs/validation-unit3.md); Unit 4 SIEVE/S3-FIFO 36/36 exact, W-TinyLFU 29/36 (waived), headroom gate PROCEED with W2 caveat (results/unit4/headroom.md) [RAN-CC]; heuristics only
 Protocol facts Unit 2 must follow: real traces R1 Twitter, R2 MSR Cambridge, R3 Tencent (reserve R4 to R6); subsampling = MurmurHash3 key hash, seed 0, power-of-two rate, cap 5,000,000 requests; floors 100,000 unique objects and 100-object cells; workloads W1 to W9 parameters fixed in Unit 2 before any policy runs; trace data never committed; licences re-read on download day
 Open problems:
@@ -24,4 +24,4 @@ Assumptions: shell is PowerShell; dates from Get-Date; fallback heuristic S3-FIF
 Environment: results/ENVIRONMENT.md (Date 2026-10-28), unchanged in Unit 1; Go 1.27.2, Python 3.13.7 (.venv), Docker 28.3.3
 Machine-local setup (not in repo): VS Code user setting terminal.integrated.env.windows; go env CC=C:\msys64\ucrt64\bin\gcc.exe
 Carry into Unit 2: docs/checkpoints/phase-1.md, this file, `git tag --list` output, protocol Sections 5 and 6, packet from `python tools/make_context_packet.py --unit 2`
-NEXT ACTION (single, concrete): Unit 5B inc 2, Go S3-FIFO and per-shard capacity for policies
+NEXT ACTION (single, concrete): Unit 5B inc 3, golden test Go vs simulator

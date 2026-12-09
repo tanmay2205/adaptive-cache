@@ -10,7 +10,7 @@ import (
 	"github.com/tanmay2205/adaptive-cache/cache/internal/policy"
 )
 
-func newStore(t *testing.T, shards int, capacity int64, mode Mode, np func() policy.Policy) *Store {
+func newStore(t *testing.T, shards int, capacity int64, mode Mode, np func(int64) policy.Policy) *Store {
 	t.Helper()
 	s, err := New(Options{Shards: shards, Capacity: capacity, Mode: mode, NewPolicy: np})
 	if err != nil {
@@ -19,8 +19,8 @@ func newStore(t *testing.T, shards int, capacity int64, mode Mode, np func() pol
 	return s
 }
 
-func lru() policy.Policy  { return policy.NewLRU() }
-func fifo() policy.Policy { return policy.NewFIFO() }
+func lru(int64) policy.Policy  { return policy.NewLRU() }
+func fifo(int64) policy.Policy { return policy.NewFIFO() }
 
 // access is one cache request as the simulator sees it: a hit, or a miss
 // followed by an insert.
@@ -232,6 +232,35 @@ func TestKeysSpreadOverShards(t *testing.T) {
 	for n, sh := range s.shards {
 		if len(sh.items) < 80 || len(sh.items) > 240 { // mean 156
 			t.Errorf("shard %d holds %d keys", n, len(sh.items))
+		}
+	}
+}
+
+// Every policy keeps the store consistent under random Get/Set/Delete in both
+// capacity modes (the store panics if a policy names a key it does not hold).
+func TestRandomOpsAllPolicies(t *testing.T) {
+	for _, name := range policy.Names() {
+		for _, mode := range []Mode{CountItems, CountBytes} {
+			np := func(c int64) policy.Policy { p, _ := policy.New(name, c); return p }
+			s := newStore(t, 4, 300, mode, np)
+			r := rand.New(rand.NewPCG(7, uint64(mode)))
+			for i := 0; i < 20000; i++ {
+				k := fmt.Sprintf("k%d", r.IntN(400))
+				switch r.IntN(10) {
+				case 0:
+					s.Delete(k)
+				case 1, 2, 3:
+					_ = s.Set(k, make([]byte, r.IntN(30)), 0) // size 0 allowed
+				default:
+					if _, ok := s.Get(k); !ok {
+						_ = s.Set(k, make([]byte, 1+r.IntN(30)), 0)
+					}
+				}
+			}
+			checkInvariants(t, s)
+			if s.Len() == 0 {
+				t.Errorf("%s mode %d: empty store", name, mode)
+			}
 		}
 	}
 }

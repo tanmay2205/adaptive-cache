@@ -31,11 +31,11 @@ var (
 
 // Options configures a Store.
 type Options struct {
-	Shards    int                  // default 64
-	Capacity  int64                // total, split over the shards; required
-	Mode      Mode                 // CountItems (default) or CountBytes
-	NewPolicy func() policy.Policy // one policy per shard; required
-	Now       func() time.Time     // clock; default time.Now (tests pass a fake)
+	Shards    int                                // default 64
+	Capacity  int64                              // total, split over the shards; required
+	Mode      Mode                               // CountItems (default) or CountBytes
+	NewPolicy func(capacity int64) policy.Policy // one per shard, given the shard's capacity share; required
+	Now       func() time.Time                   // clock; default time.Now (tests pass a fake)
 
 	// SweepInterval > 0 starts a background goroutine that, every interval,
 	// samples SweepSample keys per shard (default 20) and deletes the expired
@@ -97,7 +97,7 @@ func New(o Options) (*Store, error) {
 			c++
 		}
 		s.shards[i] = &shard{items: map[string]*item{}, idx: map[string]int{},
-			capacity: c, pol: o.NewPolicy()}
+			capacity: c, pol: o.NewPolicy(c)}
 	}
 	if o.SweepInterval > 0 {
 		s.stop, s.done = make(chan struct{}), make(chan struct{})
