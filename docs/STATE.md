@@ -1,5 +1,5 @@
 # PROJECT STATE (<=60 lines; replace, don't append)
-Updated: 2026-12-10   Tags: phase-0, phase-1, protocol-v1, phase-2, phase-3, phase-4, phase-5a, phase-5b, phase-6 (Unit 6 checkpoint commit)
+Updated: 2026-12-10   Tags: phase-0, phase-1, protocol-v1, phase-2, phase-3, phase-4, phase-5a, phase-5b, phase-6 (Unit 6 checkpoint commit), phase-6.1 (after review fixes, D-097 to D-100)
 Tier target: 2 (decide later; Tier 1 is the guaranteed minimum)
 Last completed unit: 6 - server, fake backend, load generator (docs/checkpoints/phase-6.md). Verdict: PASSED WITH NOTES (2 R1 LFU agreement cells fail, explained by sharding, D-090/D-091; R1 delayed hits D-095). Before it: 5B, 5A, Unit 4 (PASSED WITH ONE OWNER WAIVER), Unit 3, Unit 2 (open items), Unit 1, Unit 0
 Current unit: none (Unit 6 done; waiting for owner review)
@@ -27,4 +27,4 @@ Assumptions: shell is PowerShell; dates from Get-Date; fallback heuristic S3-FIF
 Environment: results/ENVIRONMENT.md (Date 2026-12-10, refreshed before each Unit 6 latency block), unchanged in Unit 1; Go 1.27.2, Python 3.13.7 (.venv), Docker 28.3.3
 Machine-local setup (not in repo): VS Code user setting terminal.integrated.env.windows; go env CC=C:\msys64\ucrt64\bin\gcc.exe
 Carry into Unit 2: docs/checkpoints/phase-1.md, this file, `git tag --list` output, protocol Sections 5 and 6, packet from `python tools/make_context_packet.py --unit 2`
-NEXT ACTION (single, concrete): owner reviews docs/checkpoints/phase-6.md and results/unit6/README.md, chooses how to tag the post-review commit (add phase-6.1, or move phase-6 with explicit OK), pushes, and approves or not the start of Unit 7
+NEXT ACTION (single, concrete): owner reviews docs/checkpoints/phase-6.md and results/unit6/README.md, pushes (commits + tag phase-6.1), and approves or not the start of Unit 7
