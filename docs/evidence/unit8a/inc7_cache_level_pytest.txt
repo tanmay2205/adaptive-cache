@@ -1,0 +1,15 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.7, pytest-9.2.0, pluggy-1.7.0 -- D:\Coding\adaptive-cache\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Coding\adaptive-cache
+configfile: pytest.ini
+collecting ... collected 6 items
+
+sim/tests/test_cache_level.py::test_default_share_is_s3fifo_exactly PASSED [ 16%]
+sim/tests/test_cache_level.py::test_share_changes_behaviour PASSED       [ 33%]
+sim/tests/test_cache_level.py::test_window_stats_hand_example PASSED     [ 50%]
+sim/tests/test_cache_level.py::test_no_model_before_switch_is_s3fifo PASSED [ 66%]
+sim/tests/test_cache_level.py::test_decisions_do_not_depend_on_the_future PASSED [ 83%]
+sim/tests/test_cache_level.py::test_runner_cell PASSED                   [100%]
+
+============================== 6 passed in 5.40s ==============================
