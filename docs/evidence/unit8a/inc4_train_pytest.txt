@@ -1,0 +1,19 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.7, pytest-9.2.0, pluggy-1.7.0 -- D:\Coding\adaptive-cache\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Coding\adaptive-cache
+configfile: pytest.ini
+collecting ... collected 10 items
+
+ml/tests/test_train.py::test_learns_the_toy_rule[l1-lr] PASSED           [ 10%]
+ml/tests/test_train.py::test_learns_the_toy_rule[l1-g20] PASSED          [ 20%]
+ml/tests/test_train.py::test_learns_the_toy_rule[l1-g50] PASSED          [ 30%]
+ml/tests/test_train.py::test_learns_the_toy_rule[l3-lr] PASSED           [ 40%]
+ml/tests/test_train.py::test_learns_the_toy_rule[l3-g20] PASSED          [ 50%]
+ml/tests/test_train.py::test_learns_the_toy_rule[l3-g50] PASSED          [ 60%]
+ml/tests/test_train.py::test_training_uses_only_training_rows PASSED     [ 70%]
+ml/tests/test_train.py::test_missing_label_gives_no_model PASSED         [ 80%]
+ml/tests/test_train.py::test_lr_scorer_matches_sklearn_decision_function PASSED [ 90%]
+ml/tests/test_train.py::test_ece_perfect_and_bad PASSED                  [100%]
+
+============================= 10 passed in 6.35s ==============================
