@@ -3,6 +3,8 @@ Usage: python tex2html.py manuscript.tex references.bib authors.json out.html
 """
 import json, re, sys, html
 
+TWOCOL = "--twocol" in sys.argv
+sys.argv = [a for a in sys.argv if a != "--twocol"]
 tex_path, bib_path, auth_path, out_path = sys.argv[1:5]
 tex = open(tex_path, encoding="utf-8").read()
 bib = open(bib_path, encoding="utf-8").read()
@@ -178,12 +180,31 @@ html_body = "\n".join(out)
 # drop empty Acknowledgements heading if followed directly by another heading
 html_body = re.sub(r"<h2>Acknowledgements</h2>\s*(?=<h2>)", "", html_body)
 
-auth_html = ", ".join(
+auth_html = (" · " if TWOCOL else ", ").join(
     f"{html.escape(a['name'])}<sup>{a['affil']}{'*' if a.get('corresponding') else ''}</sup>" for a in authors["authors"])
 aff_html = "".join(f"<div class='aff'><sup>{i+1}</sup>{html.escape(x)}</div>" for i, x in enumerate(authors["affiliations"]))
 corr = next(a for a in authors["authors"] if a.get("corresponding"))
 corr_html = f"<div class='aff'>*Corresponding author. E-mail: {html.escape(corr['email'])}" + (f"; ORCID: {html.escape(corr['orcid'])}" if corr.get("orcid") else "") + "</div>"
 
+TWOCOL_CSS = """
+@page { size: A4; margin: 18mm 15mm 16mm 15mm;
+  @top-center { content: "PREVIEW LAYOUT for internal review only \\2014  not the journal\\2019s typeset version"; font-family: "Times New Roman", serif; font-size: 8pt; color: #333; }
+  @bottom-center { content: counter(page); font-family: "Times New Roman", serif; font-size: 9pt; } }
+body { font-size: 10pt; line-height: 1.28; }
+.runhead { font-size: 8pt; text-align: center; color: #333; margin-bottom: 6pt; border-bottom: 0.4pt solid #888; padding-bottom: 3pt; }
+h1 { font-size: 15pt; text-align: center; margin: 4pt 0 8pt; }
+.authors, .aff { text-align: center; }
+.authors { font-size: 10.5pt; }
+.abstract { font-size: 9.5pt; }
+.cols { column-count: 2; column-gap: 7mm; column-fill: balance; }
+.cols h2 { font-size: 11pt; margin: 10pt 0 4pt; }
+.cols h3 { font-size: 10pt; margin: 8pt 0 3pt; }
+.cols p { margin: 0 0 4pt; hyphens: auto; }
+.tbl, .fig { column-span: all; }
+.tbl table { font-size: 8.5pt; }
+.cols ol.refs { font-size: 8.5pt; }
+""" if TWOCOL else ""
+HEADER = ""
 doc = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><title>{html.escape(re.sub(r'<.*?>','',inline(title)))}</title>
 <style>
 @page {{ size: A4; margin: 25mm 22mm 25mm 22mm; @bottom-center {{ content: counter(page); }} }}
@@ -207,13 +228,13 @@ ol.refs {{ font-size: 9.5pt; padding-left: 22pt; }}
 ol.refs li {{ margin-bottom: 3pt; text-align: left; }}
 a {{ color: #000; text-decoration: none; word-break: break-all; }}
 ol, ul {{ margin: 0 0 6pt; }}
-</style></head><body>
+{TWOCOL_CSS}</style></head><body>{HEADER}
 <h1>{inline(title)}</h1>
 <div class="authors">{auth_html}</div>
 {aff_html}{corr_html}
 <div class="abstract"><p><b>Abstract</b> {inline(" ".join(abstract.split()))}</p>
 <p><b>Keywords</b> {inline(keywords).replace(", ", " · ")}</p></div>
-{html_body}
+{"<div class=cols>" if TWOCOL else ""}{html_body}{"</div>" if TWOCOL else ""}
 </body></html>"""
 open(out_path, "w", encoding="utf-8").write(doc)
 print("refs cited:", len(cite_order), "labels:", labels)
