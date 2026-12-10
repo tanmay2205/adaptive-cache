@@ -13,6 +13,7 @@ from docx.oxml import OxmlElement
 
 P = sys.argv[1]
 SUB = f"{P}/submission"
+OUT = sys.argv[2] if len(sys.argv) > 2 else SUB
 auth = json.load(open(f"{P}/build/authors.json", encoding="utf-8"))
 TITLE = "Learned Eviction and Predictive Prefetching for Distributed In-Memory Caches: A Review and a Measurement-First Framework"
 
@@ -127,7 +128,7 @@ def manuscript():
         elif cls == "fig":
             d.add_picture(f"{SUB}/Fig1.png", width=Cm(16))
             q = d.add_paragraph(); runs(q, el.find("p"), size=Pt(11))
-    d.save(f"{SUB}/Manuscript.docx")
+    d.save(f"{OUT}/Manuscript.docx")
 
 
 def title_page():
@@ -144,14 +145,14 @@ def title_page():
         if el.tag == "h2" and on: break
         if on and el.tag == "p":
             q = d.add_paragraph(); runs(q, el)
-    d.save(f"{SUB}/Title_Page.docx")
+    d.save(f"{OUT}/Title_Page.docx")
 
 
 def highlights():
     d = new_doc(); d.add_heading("Highlights", level=1)
     for line in open(f"{P}/highlights.txt", encoding="utf-8"):
         if line.strip(): d.add_paragraph(line.strip(), style="List Bullet")
-    d.save(f"{SUB}/Highlights.docx")
+    d.save(f"{OUT}/Highlights.docx")
 
 
 def cover_letter():
@@ -162,7 +163,7 @@ def cover_letter():
         for k, line in enumerate(para.split("\n")):
             if k: q.add_run().add_break()
             q.add_run(line)
-    d.save(f"{SUB}/Cover_Letter.docx")
+    d.save(f"{OUT}/Cover_Letter.docx")
 
 
 manuscript(); title_page(); highlights(); cover_letter()
