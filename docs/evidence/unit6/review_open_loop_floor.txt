@@ -1,0 +1,10 @@
+[RAN-CC] 2026-12-10 review of Unit 6. All-hit trace (20,000 GETs over 50 keys, every request a hit), node LRU cap 1000, 16 shards, backend 0 ms; loadgen closed (1 worker), open 2000/s and open 500/s (512 workers), 3 repetitions, warm-up 10%. Latency in ms.
+mode=closed rate=0 rep=0 p50 0.145 p95 0.185 p99 0.283 thr 6716.9
+mode=open rate=2000 rep=0 p50 0.450 p95 0.787 p99 1.170 thr 2000.0
+mode=open rate=500 rep=0 p50 0.501 p95 0.924 p99 1.527 thr 500.0
+mode=closed rate=0 rep=1 p50 0.087 p95 0.134 p99 0.212 thr 10717.3
+mode=open rate=2000 rep=1 p50 0.434 p95 0.781 p99 1.098 thr 2000.0
+mode=open rate=500 rep=1 p50 0.506 p95 0.919 p99 1.470 thr 500.0
+mode=closed rate=0 rep=2 p50 0.085 p95 0.134 p99 0.222 thr 10817.3
+mode=open rate=2000 rep=2 p50 0.429 p95 0.757 p99 0.994 thr 2000.1
+mode=open rate=500 rep=2 p50 0.495 p95 0.914 p99 1.342 thr 500.0
