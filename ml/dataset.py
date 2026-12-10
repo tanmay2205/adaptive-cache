@@ -203,30 +203,40 @@ def main() -> None:
     ap.add_argument("--manifest-copy", default="results/unit7/datasets",
                     help="also write the manifest here (committed; data/ is not)")
     args = ap.parse_args()
-    tr = load_trace(args.trace)
-    cap = math.ceil(args.frac * footprint(tr))       # protocol 8
-    rows, man = build(tr, cap, args.seed)
-    name = f"{os.path.basename(args.trace).removesuffix('.csv')}_f{args.frac}_s{args.seed}"
-    man["trace_path"] = args.trace.replace("\\", "/")
-    man["capacity_frac"] = args.frac
+    print(write_dataset(args.trace, args.frac, args.seed, args.out, args.manifest_copy))
+
+
+def write_dataset(trace_path: str, frac: float, seed: int, out_dir: str = "data/datasets",
+                  manifest_copy: str = "results/unit7/datasets") -> str:
+    """Build one dataset (protocol 8 capacity) and write rows + manifest; return a summary line."""
+    from sim.runner import load_trace
+    tr = load_trace(trace_path)
+    cap = math.ceil(frac * footprint(tr))       # protocol 8
+    rows, man = build(tr, cap, seed)
+    name = dataset_name(trace_path, frac, seed)
+    man["trace_path"] = trace_path.replace("\\", "/")
+    man["capacity_frac"] = frac
     man["code_commit"] = subprocess.run(["git", "rev-parse", "--short", "HEAD"],
                                         capture_output=True, text=True).stdout.strip()
-    d = os.path.join(args.out, name)
+    d = os.path.join(out_dir, name)
     os.makedirs(d, exist_ok=True)
     cols = ["t", "segment", "key", *FEATURE_NAMES, "l1", "l2", "l3"]
     with gzip.open(os.path.join(d, "rows.csv.gz"), "wt", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=cols)
         w.writeheader()
         w.writerows(rows)
-    for out in (d, args.manifest_copy):
+    for out in (d, manifest_copy):
         os.makedirs(out, exist_ok=True)
         p = os.path.join(out, "manifest.json" if out == d else f"{name}.manifest.json")
         with open(p, "w", encoding="utf-8") as f:
             json.dump(man, f, indent=2)
-    print(f"{name}: version {man['version']}, rows {len(rows)} "
-          f"({', '.join(f'{s} {man['rows'][s]['count']}' for s in SEGMENTS)}), "
-          f"H {man['labels']['H']}, B {man['labels']['B']}, rate {man['sampling']['rate']:.4f}")
+    return (f"{name}: version {man['version']}, rows {len(rows)} "
+            f"({', '.join(f'{s} {man['rows'][s]['count']}' for s in SEGMENTS)}), "
+            f"H {man['labels']['H']}, B {man['labels']['B']}, rate {man['sampling']['rate']:.4f}")
 
+
+def dataset_name(trace_path: str, frac: float, seed: int) -> str:
+    return f"{os.path.basename(trace_path).removesuffix('.csv')}_f{frac}_s{seed}"
 
 if __name__ == "__main__":
     main()

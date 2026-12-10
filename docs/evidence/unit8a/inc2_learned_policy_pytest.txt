@@ -1,0 +1,21 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.7, pytest-9.2.0, pluggy-1.7.0 -- D:\Coding\adaptive-cache\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Coding\adaptive-cache
+configfile: pytest.ini
+collecting ... collected 12 items
+
+sim/tests/test_learned_policy.py::test_full_sample_with_recency_score_is_lru[0] PASSED [  8%]
+sim/tests/test_learned_policy.py::test_full_sample_with_recency_score_is_lru[1] PASSED [ 16%]
+sim/tests/test_learned_policy.py::test_full_sample_with_recency_score_is_lru[2] PASSED [ 25%]
+sim/tests/test_learned_policy.py::test_full_sample_with_recency_score_is_lru[3] PASSED [ 33%]
+sim/tests/test_learned_policy.py::test_before_switch_it_is_s3fifo PASSED [ 41%]
+sim/tests/test_learned_policy.py::test_decisions_do_not_depend_on_the_future[0] PASSED [ 50%]
+sim/tests/test_learned_policy.py::test_decisions_do_not_depend_on_the_future[1] PASSED [ 58%]
+sim/tests/test_learned_policy.py::test_decisions_do_not_depend_on_the_future[2] PASSED [ 66%]
+sim/tests/test_learned_policy.py::test_model_start_and_decision_count PASSED [ 75%]
+sim/tests/test_learned_policy.py::test_scorer_sees_k_candidates_with_all_features PASSED [ 83%]
+sim/tests/test_e2_baselines.py::test_window_counts PASSED                [ 91%]
+sim/tests/test_e2_baselines.py::test_run_trace_small PASSED              [100%]
+
+============================= 12 passed in 1.31s ==============================
