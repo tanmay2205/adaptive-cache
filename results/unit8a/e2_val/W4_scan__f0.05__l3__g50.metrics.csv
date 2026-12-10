@@ -1,0 +1,3 @@
+workload,cache_size_frac,label,config,segment,rows,positive_share,auc,brier,ece,model_detail
+W4_scan,0.05,l3,g50,train,200784,0.43809765718383936,0.9829980988241607,,,"{'depth': 4, 'nodes': 1158}"
+W4_scan,0.05,l3,g50,val,100024,0.4064224586099336,0.9342097209094798,,,"{'depth': 4, 'nodes': 1158}"

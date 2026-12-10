@@ -1,0 +1,3 @@
+workload,cache_size_frac,label,config,segment,rows,positive_share,auc,brier,ece,model_detail
+R1_cluster45_sampled.csv,0.001,l2,lr,train,199368,0.16290979495204846,0.9099884558611023,0.07257321661162187,0.01905582860146679,{'n_inputs': 16}
+R1_cluster45_sampled.csv,0.001,l2,lr,val,103824,0.16913237787024193,0.9036739122547365,0.07487717962156126,0.01370051291601703,{'n_inputs': 16}

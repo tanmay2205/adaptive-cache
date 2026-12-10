@@ -1,0 +1,3 @@
+workload,cache_size_frac,label,config,segment,rows,positive_share,auc,brier,ece,model_detail
+W1_zipf_a1.2,0.1,l3,g20,train,199640,0.2951162091765177,0.894316350419118,,,"{'depth': 3, 'nodes': 260}"
+W1_zipf_a1.2,0.1,l3,g20,val,99912,0.283219232924974,0.8978250782138831,,,"{'depth': 3, 'nodes': 260}"

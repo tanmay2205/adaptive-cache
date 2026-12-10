@@ -1,0 +1,3 @@
+workload,cache_size_frac,label,config,segment,rows,positive_share,auc,brier,ece,model_detail
+W6_burst,0.05,l3,g20,train,199208,0.14239387976386492,0.8538587615198296,,,"{'depth': 3, 'nodes': 260}"
+W6_burst,0.05,l3,g20,val,100784,0.13800801714557867,0.8559404457855816,,,"{'depth': 3, 'nodes': 260}"

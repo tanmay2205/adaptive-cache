@@ -1,0 +1,5 @@
+experiment_id,workload,policy,cache_size_frac,seed,hit_ratio,byte_hit_ratio,p50,p95,p99,throughput,cpu_pct,mem_mb,prefetch_accuracy,wasted_bytes,notes
+E2-U8A-learned-val,W1_zipf_a1.0,Learned-g20-l1-K8,0.2,1,0.776590,0.776590,,,,,,,,,window=val;start=1000000;end=1400000;capacity=68481;requests=400000;hits=310636;model_start=1000000;decisions=89364;no_model=0;dataset=e8969fac0e20
+E2-U8A-learned-val,W1_zipf_a1.0,Learned-g20-l1-K16,0.2,1,0.779913,0.779913,,,,,,,,,window=val;start=1000000;end=1400000;capacity=68481;requests=400000;hits=311965;model_start=1000000;decisions=88035;no_model=0;dataset=e8969fac0e20
+E2-U8A-learned-val,W1_zipf_a1.0,Learned-g20-l1-K32,0.2,1,0.780933,0.780933,,,,,,,,,window=val;start=1000000;end=1400000;capacity=68481;requests=400000;hits=312373;model_start=1000000;decisions=87627;no_model=0;dataset=e8969fac0e20
+E2-U8A-learned-val,W1_zipf_a1.0,Learned-g20-l1-K64,0.2,1,0.781367,0.781367,,,,,,,,,window=val;start=1000000;end=1400000;capacity=68481;requests=400000;hits=312547;model_start=1000000;decisions=87453;no_model=0;dataset=e8969fac0e20

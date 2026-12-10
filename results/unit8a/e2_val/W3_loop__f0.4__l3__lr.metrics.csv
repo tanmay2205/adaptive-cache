@@ -1,0 +1,3 @@
+workload,cache_size_frac,label,config,segment,rows,positive_share,auc,brier,ece,model_detail
+W3_loop,0.4,l3,lr,train,200504,0.2660894545744723,0.9966606978481202,,,{'n_inputs': 16}
+W3_loop,0.4,l3,lr,val,227928,0.26563212944438597,0.9950225621746887,,,{'n_inputs': 16}

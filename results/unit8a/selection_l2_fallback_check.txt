@@ -1,0 +1,9 @@
+pool cells with no L2 model (policy = S3-FIFO): 22 of 54
+Counter({0.4: 9, 0.2: 9, 0.1: 3, 0.05: 1})
+
+Per-trace value (val window) of plain S3-FIFO and of the primaries on cells WITH an L2 model only:
+  S3-FIFO: mean over 9 traces -4.79%
+  Learned-lr-l2-K64: mean over 9 traces -2.31%
+  Learned-g20-l2-K64: mean over 9 traces -3.29%
+  Learned-lr-l3-K16: mean over 9 traces -1.02%
+  Learned-g20-l1-K16: mean over 9 traces -2.60%
