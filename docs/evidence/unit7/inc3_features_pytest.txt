@@ -1,0 +1,20 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.7, pytest-9.2.0, pluggy-1.7.0 -- D:\Coding\adaptive-cache\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Coding\adaptive-cache
+configfile: pytest.ini
+collecting ... collected 11 items
+
+ml/tests/test_features.py::test_spec_lists_every_feature_with_a_reason PASSED [  9%]
+ml/tests/test_features.py::test_hand_example PASSED                      [ 18%]
+ml/tests/test_features.py::test_unseen_key_has_missing_history PASSED    [ 27%]
+ml/tests/test_features.py::test_delete_forgets_history PASSED            [ 36%]
+ml/tests/test_features.py::test_three_gaps_most_recent_first PASSED      [ 45%]
+ml/tests/test_features.py::test_no_future_leakage[0] PASSED              [ 54%]
+ml/tests/test_features.py::test_no_future_leakage[1] PASSED              [ 63%]
+ml/tests/test_features.py::test_no_future_leakage[2] PASSED              [ 72%]
+ml/tests/test_features.py::test_no_future_leakage[3] PASSED              [ 81%]
+ml/tests/test_features.py::test_no_future_leakage[4] PASSED              [ 90%]
+ml/tests/test_features.py::test_window_counts_match_brute_force PASSED   [100%]
+
+============================= 11 passed in 0.23s ==============================
