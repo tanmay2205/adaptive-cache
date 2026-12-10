@@ -29,16 +29,16 @@ Approval: owner in chat 2026-12-10, "pushed, start Unit 7"; choices "Build Belad
 | 5 | Record: leakage audit table | PASS | docs/leakage-audit.md (generated from the feature spec) |
 
 ## Notes the owner must see
-- **L2 boundary often missing (D-104, corrected by D-107).** At protocol 8 capacity, protocol 12.4 gives no L2 boundary in 16 of 39 cells (13 traces x 1/10/40%): every 40% cell, plus W4, W5 and R1 at 10%. Belady-size always finds a cached object with no future request, so no eviction is recorded. Where B exists, B/capacity is 1.2-27.6. L2 is the protocol's main label for E2. Keeping the rule means E2 has no L2 arm in those cells. A different rule (for example a low percentile of all eviction distances) would be a DEVIATION from protocol-v1. **Owner decision needed before Phase 8.**
+- **L2 boundary often missing (D-104, corrected by D-107).** At protocol 8 capacity, protocol 12.4 gives no L2 boundary in 16 of 39 cells (13 traces x 1/10/40%): every 40% cell, plus W4, W5 and R1 at 10%. Belady-size always finds a cached object with no future request, so no eviction is recorded. Where B exists, B/capacity is 1.2-27.6. L2 is the protocol's main label for E2. Keeping the rule means E2 has no L2 arm in those cells. A different rule (for example a low percentile of all eviction distances) would be a DEVIATION from protocol-v1. **Owner decided (D-109): keep the rule; those cells have no L2 label.**
 - **Belady-size built in Unit 7, not Phase 14** (owner, D-102). The byte-capacity E1 runs stay in Phase 14. In object-count mode it ranks exactly like OPT.
 - **Very long feature windows at larger sizes.** W = H (ASSUMPTION, D-102), and H grows with capacity: at 10% it is 89,397 (W1), 102,353 (W4) and 255,199 (R1) requests. So count_w15 covers more than the whole training segment there. Not changed; worth checking when features are judged in Phase 8.
 - Positive-label shares in the training rows (manifests): L1 0.089-0.403, L2 0.196-0.388 where it exists.
 
 ## Verdict
-UNIT PASSED WITH NOTES: criterion 2 has a note on R1 (`size` follows the stored value online). The L2 coverage issue needs an owner decision before Phase 8. Owner understanding is not tested by this verdict; the study bank is Claude-written (A9 d).
+UNIT PASSED WITH NOTES: criterion 2 has a note on R1 (`size` follows the stored value online). The owner kept the L2 rule (D-109). Owner understanding is not tested by this verdict; the study bank is Claude-written (A9 d).
 
 ## Unresolved problems
-1. L2 coverage (above): owner decision.
+1. L2 coverage (above): rule kept (D-109); Phase 8 reports L2 only where B exists.
 2. R1 records different sizes for one key; online `size` is the stored value's size and depends on cache state (D-106).
 3. miss_cost is not in the telemetry format (blueprint 3.4), so it cannot be checked online.
 4. Reference cache for row sampling is LRU (ASSUMPTION, D-105); Phase 8 may want rows from the learned policy's own cache.
