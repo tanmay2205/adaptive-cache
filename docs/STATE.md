@@ -2,12 +2,12 @@
 Updated: 2026-12-10   Tags: phase-0, phase-1, protocol-v1, phase-2, phase-3, phase-4, phase-5a, phase-5b, phase-6 (Unit 6 checkpoint commit), phase-6.1 (after review fixes, D-097 to D-100)
 Tier target: 2 (decide later; Tier 1 is the guaranteed minimum)
 Last completed unit: 6 - server, fake backend, load generator (docs/checkpoints/phase-6.md). Verdict: PASSED WITH NOTES (2 R1 LFU agreement cells fail, explained by sharding, D-090/D-091; R1 delayed hits D-095). Before it: 5B, 5A, Unit 4 (PASSED WITH ONE OWNER WAIVER), Unit 3, Unit 2 (open items), Unit 1, Unit 0
-Current unit: none (Unit 6 done; waiting for owner review)
-Next unit: 7 - telemetry and dataset pipeline (needs owner approval after Unit 6 review)
-In progress: nothing. Unit 6 review fixes done (D-096 to D-099); latency baseline run 3 is the reported one (D-100); latency_v1_*, latency_v2_* superseded. R1 cluster45 sampled trace in data/prepared (not committed; raw .zst kept in data/raw/twitter). Unit 2 open items: R2 R3 formats UNVERIFIED. Byte capacity + Belady-size deferred to Phase 14 (D-069)
+Current unit: 7 - telemetry and dataset pipeline (blueprint Phase 7); started 2026-12-10, plan and owner choices D-102
+Next unit: 8A - learned eviction, models and simulator (needs owner approval after Unit 7 review)
+In progress: Unit 7 increment 1 (telemetry logger). Unit 6 review fixes done (D-096 to D-099); latency baseline run 3 is the reported one (D-100); latency_v1_*, latency_v2_* superseded. R1 cluster45 sampled trace in data/prepared (not committed; raw .zst kept in data/raw/twitter). Unit 2 open items: R2 R3 formats UNVERIFIED. Byte capacity + Belady-size deferred to Phase 14 (D-069)
 GitHub: remote origin https://github.com/tanmay2205/adaptive-cache (public), branch main. Rules (D-031): commit after every increment; push in batches when the assistant says a push is due; never force-push or rewrite history; if a push is rejected stop and paste the error; paper PDFs and long quotes are never committed; sign-in is done by the user in the browser
 Frozen documents: docs/protocol.md at tag protocol-v1 (any change is a DEVIATION, protocol Section 17). Interfaces frozen: none yet (blueprint 3.3 and 3.4 are the plan)
-Key decisions in force: Part 1D (D-001 to D-011) plus D-012 to D-100   Amendments in force: A1-A7, A9 autonomous mode (A8 PROPOSED, owner decides)
+Key decisions in force: Part 1D (D-001 to D-011) plus D-012 to D-102   Amendments in force: A1-A7, A9 autonomous mode (A8 PROPOSED, owner decides)
 Confirmed results (pointers): results/KEY_RESULTS.md R-601 to R-607 (Unit 6: agreement 43/45, stability, stampede 50->1, latency baseline, delayed hits); Unit 5B golden 60/60 exact, docs/bottleneck-5b.md; Unit 2 workload properties 63/63; Unit 3 MRC + libCacheSim 180/180; Unit 4 SIEVE/S3-FIFO 36/36 exact, W-TinyLFU 29/36 (waived), headroom gate PROCEED with W2 caveat [RAN-CC]
 Protocol facts Unit 2 must follow: real traces R1 Twitter, R2 MSR Cambridge, R3 Tencent (reserve R4 to R6); subsampling = MurmurHash3 key hash, seed 0, power-of-two rate, cap 5,000,000 requests; floors 100,000 unique objects and 100-object cells; workloads W1 to W9 parameters fixed in Unit 2 before any policy runs; trace data never committed; licences re-read on download day
 Open problems:

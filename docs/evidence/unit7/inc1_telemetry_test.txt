@@ -1,0 +1,9 @@
+=== RUN   TestWritesHeaderAndEvents
+--- PASS: TestWritesHeaderAndEvents (0.00s)
+=== RUN   TestOverloadDropsInsteadOfBlocking
+    telemetry_test.go:90: 10000 Log calls in 3.174ms; accepted 798, dropped 9202
+--- PASS: TestOverloadDropsInsteadOfBlocking (0.00s)
+=== RUN   TestConcurrentLogAndLogAfterClose
+--- PASS: TestConcurrentLogAndLogAfterClose (0.01s)
+PASS
+ok  	github.com/tanmay2205/adaptive-cache/cache/internal/telemetry	1.172s
