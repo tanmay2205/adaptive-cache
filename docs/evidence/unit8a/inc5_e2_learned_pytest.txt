@@ -1,0 +1,11 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.7, pytest-9.2.0, pluggy-1.7.0 -- D:\Coding\adaptive-cache\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Coding\adaptive-cache
+configfile: pytest.ini
+collecting ... collected 2 items
+
+sim/tests/test_e2_learned.py::test_val_and_test_phases PASSED            [ 50%]
+sim/tests/test_e2_learned.py::test_seeds_change_runs_but_rerun_is_identical PASSED [100%]
+
+============================== 2 passed in 7.58s ==============================
