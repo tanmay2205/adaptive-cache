@@ -1,0 +1,39 @@
+W1_zipf_a0.6_seed0.csv frac=0.01 cap=7349: B=77112 recorded=184247 evictions_after_warmup=625570 B/cap=10.493
+W1_zipf_a0.6_seed0.csv frac=0.1 cap=73482: B=308799 recorded=43318 evictions_after_warmup=418508 B/cap=4.202
+W1_zipf_a0.6_seed0.csv frac=0.4 cap=293926: B=None recorded=0 evictions_after_warmup=221741
+W1_zipf_a0.8_seed0.csv frac=0.01 cap=5841: B=52250 recorded=162045 evictions_after_warmup=493440 B/cap=8.945
+W1_zipf_a0.8_seed0.csv frac=0.1 cap=58401: B=327656 recorded=28495 evictions_after_warmup=307332 B/cap=5.610
+W1_zipf_a0.8_seed0.csv frac=0.4 cap=233604: B=None recorded=0 evictions_after_warmup=156886
+W1_zipf_a1.0_seed0.csv frac=0.01 cap=3425: B=36992 recorded=101730 evictions_after_warmup=284214 B/cap=10.801
+W1_zipf_a1.0_seed0.csv frac=0.1 cap=34241: B=349458 recorded=12733 evictions_after_warmup=164510 B/cap=10.206
+W1_zipf_a1.0_seed0.csv frac=0.4 cap=136962: B=None recorded=0 evictions_after_warmup=80240
+W1_zipf_a1.2_seed0.csv frac=0.01 cap=1288: B=23456 recorded=51586 evictions_after_warmup=118235 B/cap=18.211
+W1_zipf_a1.2_seed0.csv frac=0.1 cap=12878: B=334023 recorded=4215 evictions_after_warmup=59359 B/cap=25.937
+W1_zipf_a1.2_seed0.csv frac=0.4 cap=51512: B=None recorded=0 evictions_after_warmup=28108
+W2_uniform_seed0.csv frac=0.01 cap=8647: B=106619 recorded=156048 evictions_after_warmup=698463 B/cap=12.330
+W2_uniform_seed0.csv frac=0.1 cap=86461: B=340161 recorded=54436 evictions_after_warmup=519037 B/cap=3.934
+W2_uniform_seed0.csv frac=0.4 cap=345843: B=None recorded=0 evictions_after_warmup=286386
+W3_loop_seed0.csv frac=0.01 cap=2248: B=27297 recorded=632063 evictions_after_warmup=734837 B/cap=12.143
+W3_loop_seed0.csv frac=0.1 cap=22472: B=27373 recorded=62972 evictions_after_warmup=145523 B/cap=1.218
+W3_loop_seed0.csv frac=0.4 cap=89888: B=None recorded=0 evictions_after_warmup=35080
+W4_scan_seed0.csv frac=0.01 cap=4200: B=13407 recorded=258768 evictions_after_warmup=434569 B/cap=3.192
+W4_scan_seed0.csv frac=0.1 cap=42000: B=None recorded=0 evictions_after_warmup=160002
+W4_scan_seed0.csv frac=0.4 cap=168000: B=None recorded=0 evictions_after_warmup=52000
+W5_shift_seed0.csv frac=0.01 cap=4917: B=45475 recorded=47576 evictions_after_warmup=280105 B/cap=9.249
+W5_shift_seed0.csv frac=0.1 cap=49170: B=None recorded=0 evictions_after_warmup=221123
+W5_shift_seed0.csv frac=0.4 cap=196678: B=None recorded=0 evictions_after_warmup=89865
+W6_burst_seed0.csv frac=0.01 cap=5628: B=47421 recorded=141098 evictions_after_warmup=453645 B/cap=8.426
+W6_burst_seed0.csv frac=0.1 cap=56276: B=364311 recorded=26235 evictions_after_warmup=288134 B/cap=6.474
+W6_burst_seed0.csv frac=0.4 cap=225104: B=None recorded=0 evictions_after_warmup=145184
+W7_session_seed0.csv frac=0.01 cap=2766: B=20925 recorded=286541 evictions_after_warmup=495445 B/cap=7.565
+W7_session_seed0.csv frac=0.1 cap=27655: B=152397 recorded=90381 evictions_after_warmup=274396 B/cap=5.511
+W7_session_seed0.csv frac=0.4 cap=110618: B=None recorded=0 evictions_after_warmup=119869
+W8_sizecost_seed0.csv frac=0.01 cap=5842: B=56369 recorded=161673 evictions_after_warmup=493868 B/cap=9.649
+W8_sizecost_seed0.csv frac=0.1 cap=58420: B=321450 recorded=28654 evictions_after_warmup=308271 B/cap=5.502
+W8_sizecost_seed0.csv frac=0.4 cap=233680: B=None recorded=0 evictions_after_warmup=157770
+W9_session_sizecost_seed0.csv frac=0.01 cap=2766: B=20925 recorded=286541 evictions_after_warmup=495445 B/cap=7.565
+W9_session_sizecost_seed0.csv frac=0.1 cap=27655: B=152397 recorded=90381 evictions_after_warmup=274396 B/cap=5.511
+W9_session_sizecost_seed0.csv frac=0.4 cap=110618: B=None recorded=0 evictions_after_warmup=119869
+R1_cluster45_sampled.csv frac=0.01 cap=10249: B=283205 recorded=36795 evictions_after_warmup=506568 B/cap=27.632
+R1_cluster45_sampled.csv frac=0.1 cap=102484: B=None recorded=0 evictions_after_warmup=444767
+R1_cluster45_sampled.csv frac=0.4 cap=409936: B=None recorded=0 evictions_after_warmup=168366

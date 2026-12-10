@@ -1,0 +1,6 @@
+R1_cluster45_sampled_f0.01_s0: version b2cdb71a441d, rows 459360 (train 200696, val 101704, test 156960), H 21928, B 283205, rate 0.0412
+R1_cluster45_sampled_f0.1_s0: version fe39de7c2dcc, rows 461408 (train 200544, val 100840, test 160024), H 255199, B None, rate 0.0478
+W1_zipf_a1.0_seed0_f0.01_s0: version 1a83caa10ad4, rows 451488 (train 199416, val 101616, test 150456), H 6017, B 36992, rate 0.0625
+W1_zipf_a1.0_seed0_f0.1_s0: version 4b7e3b013016, rows 450208 (train 199864, val 99232, test 151112), H 89397, B 349458, rate 0.0996
+W4_scan_seed0_f0.01_s0: version ed52b69ced95, rows 452368 (train 199328, val 101536, test 151504), H 4699, B 13407, rate 0.0373
+W4_scan_seed0_f0.1_s0: version dca450f0fcc5, rows 452688 (train 202104, val 100144, test 150440), H 102353, B None, rate 0.1535
