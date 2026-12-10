@@ -1,0 +1,5 @@
+Reviews 29 sources on heuristic and learned cache eviction and prefetching.
+Identifies five gaps, led by missing simulator-versus-server checks.
+Proposes a measurement-first framework for a distributed cache in Go.
+Simulator and server hit ratios agree within 0.5 points in 43 of 45 cases.
+Misses during in-flight fetches cut a real-trace hit ratio from 0.556 to 0.336.

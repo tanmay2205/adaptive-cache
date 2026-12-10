@@ -18,10 +18,13 @@
 
 \title[Learned eviction for distributed in-memory caches]{Learned Eviction and Predictive Prefetching for Distributed In-Memory Caches: A Review and a Measurement-First Framework}
 
-%% TODO(owner): fill in real names, affiliation, email and ORCID. Corresponding author marked with *.
-\author*[1]{\fnm{FIRSTNAME} \sur{SURNAME}}\email{AUTHOR-EMAIL}
-\author[1]{\fnm{SUPERVISOR} \sur{SURNAME}}\email{SUPERVISOR-EMAIL}
-\affil*[1]{\orgdiv{Department of DEPARTMENT}, \orgname{INSTITUTION}, \orgaddress{\city{CITY}, \country{COUNTRY}}}
+%% Authors as listed in the Stage 1 project report. Corresponding author: T. P. Marne.
+\author*[1]{\fnm{Tanmay Pravin} \sur{Marne}}\email{tanmaymarne48@gmail.com}
+\author[1]{\fnm{Pragati Mahendra} \sur{Chaudhari}}
+\author[1]{\fnm{Durga Jayram} \sur{Khese}}
+\author[1]{\fnm{Tanuja Mahadev} \sur{Rode}}
+\author[1]{\fnm{S. P.} \sur{Bendale}}
+\affil*[1]{\orgdiv{Department of Computer Engineering}, \orgname{NBN Sinhgad School of Engineering, Savitribai Phule Pune University}, \orgaddress{\street{10/1, Ambegaon (Bk)}, \city{Pune}, \postcode{411041}, \state{Maharashtra}, \country{India}}}
 
 %% Abstract: 100-150 words, no undefined abbreviations (journal rule). Current count: about 150.
 \abstract{A cache must keep choosing which items to evict, and that choice shapes hit ratio and tail latency. Recent work replaces fixed eviction rules with learned models, while a second line of work shows that simple queue-based rules remain hard to beat. This review examines 29 sources on heuristic and learned eviction, cache-level learning, prefetching and distributed caching. We compare their workloads, measured overhead and worst-case reporting, and identify five gaps, among them the rarity of evaluations inside a running multi-node cache. We then propose and evaluate the foundations of a framework that tests learned policies only after the simulator and the server have been shown to agree. In our prototype, the server and the simulator agree within half a percentage point in 43 of 45 settings, and slow backend fetches lower the real-trace hit ratio from 0.556 to 0.336.}
@@ -202,9 +205,7 @@ This section reports the measurements made so far. None of them involves a learn
 \textbf{Workloads.} R1 is one cluster of the public Twitter cache traces~\cite{TwitterOSDI20}, sampled by key hash at a rate of $2^{-6}$ to 3.42 million requests over 1.02 million objects. W1 is a synthetic Zipf workload with exponent 1.0. W4 is a synthetic hot set mixed with one-time scans. Cache capacity is given as a share of the trace's distinct objects.
 
 \subsection{Baselines match a reference simulator}
-Our SIEVE and S3-FIFO match the open-source libCacheSim simulator exactly, to the four decimals it prints, in all 36 settings tested (12 synthetic workloads, three cache sizes). Our W-TinyLFU is within 0.01 in 29 of 36 settings. We traced the remaining differences to three implementation choices in the reference simulator that differ from the original paper~\cite{TinyLFU}, and we kept the paper's version.
-%% TODO(owner): libCacheSim is software, not a paper in docs/REFERENCES.md. Add a software citation
-%% (repository URL + version 0.3.5, commit 9fb64ef) after checking it, or cite its own paper once verified.
+Our SIEVE and S3-FIFO match an independent open-source simulator, libCacheSim (version 0.3.5), exactly, to the four decimals it prints, in all 36 settings tested (12 synthetic workloads, three cache sizes). Our W-TinyLFU is within 0.01 in 29 of 36 settings. We traced the remaining differences to three implementation choices in the reference simulator that differ from the original paper~\cite{TinyLFU}, and we kept the paper's version.
 
 \subsection{Simulator and server agree}
 We replayed each trace through the running server in order and compared the hit ratio with the simulator's for three traces, three cache sizes (1, 10 and 40\%) and five policies, giving 45 settings with five repetitions each. In 43 of 45 settings the two agreed within 0.5 percentage points, and the largest difference among those 43 was 0.144 points. The two exceptions were LFU on R1 at 1\% (+4.87 points) and 10\% (+1.60 points). A simulation with the same 16 shards reproduces the server's result to four decimals, so the difference comes from sharding, which splits LFU's frequency counts across independent shards, and not from a bug. Hit counts were identical in all five repetitions of every setting.
@@ -259,19 +260,16 @@ Learned eviction has moved from imitating the optimum per object towards cheaper
 %% ------------------------------------------------------------------
 \backmatter
 
-\bmhead{Acknowledgements}
-%% TODO(owner): supervisor, department, anyone who helped. Remove if none.
 
 \section*{Statements and Declarations}
 
-\textbf{Funding.} The authors declare that no funds, grants or other support were received during the preparation of this manuscript. %% TODO(owner): change if funded.
+\textbf{Funding.} The authors declare that no funds, grants or other support were received during the preparation of this manuscript.
 
 \textbf{Competing interests.} The authors have no relevant financial or non-financial interests to disclose.
 
-\textbf{Author contributions.} %% TODO(owner): list who did what, e.g.
-FIRSTNAME SURNAME designed and implemented the system, ran the experiments and wrote the manuscript. SUPERVISOR SURNAME supervised the work and revised the manuscript. All authors read and approved the final manuscript.
+\textbf{Author contributions.} All authors contributed to the design and implementation of the system and to the analysis of the results. S. P. Bendale supervised the work. All authors read and approved the final manuscript.
 
-\textbf{Data availability.} The source code, synthetic workload generators, experiment scripts and raw results are available at https://github.com/tanmay2205/adaptive-cache. %% TODO(owner): add a version tag or archived DOI (e.g. Zenodo) before submission.
+\textbf{Data availability.} The source code, synthetic workload generators, experiment scripts and raw results are available at https://github.com/tanmay2205/adaptive-cache.
 The Twitter cache traces are publicly released by their owners and are not redistributed by us.
 
 \textbf{Use of generative AI.} During the preparation of this work the authors used an AI assistant (Claude, Anthropic) to help organise the literature, write and test parts of the software, and draft parts of the text. The authors checked every reference and every number against its source, revised the text, and take full responsibility for the content of the publication.

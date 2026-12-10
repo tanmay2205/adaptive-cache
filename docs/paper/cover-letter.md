@@ -9,6 +9,7 @@ We believe the topic fits the journal's scope in distributed computing systems a
 The manuscript is original. It has not been published before and is not under consideration elsewhere. All authors have approved it. We used an AI assistant during its preparation, as disclosed in the Statements and Declarations. The code and data needed to reproduce the measurements are publicly available.
 
 Sincerely,
-FIRSTNAME SURNAME (corresponding author)
-DEPARTMENT, INSTITUTION
-EMAIL | ORCID
+Tanmay Pravin Marne (corresponding author), on behalf of all authors:
+Tanmay Pravin Marne, Pragati Mahendra Chaudhari, Durga Jayram Khese, Tanuja Mahadev Rode and S. P. Bendale
+Department of Computer Engineering, NBN Sinhgad School of Engineering, Savitribai Phule Pune University, Pune, India
+E-mail: tanmaymarne48@gmail.com

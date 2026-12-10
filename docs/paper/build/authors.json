@@ -1,2 +1,7 @@
-{"authors":[{"name":"FIRSTNAME SURNAME","affil":"1","corresponding":true,"email":"AUTHOR-EMAIL","orcid":""}],
- "affiliations":["Department of DEPARTMENT, INSTITUTION, CITY, COUNTRY"]}
+{"authors":[
+ {"name":"Tanmay Pravin Marne","affil":"1","corresponding":true,"email":"tanmaymarne48@gmail.com","orcid":""},
+ {"name":"Pragati Mahendra Chaudhari","affil":"1"},
+ {"name":"Durga Jayram Khese","affil":"1"},
+ {"name":"Tanuja Mahadev Rode","affil":"1"},
+ {"name":"S. P. Bendale","affil":"1"}],
+ "affiliations":["Department of Computer Engineering, NBN Sinhgad School of Engineering, Savitribai Phule Pune University, 10/1 Ambegaon (Bk), Pune 411041, Maharashtra, India"]}

@@ -29,3 +29,8 @@ Files:
 Edit `build/authors.json` (names, affiliation, email, ORCID), then in PowerShell from docs/paper:
 `python build/tex2html.py manuscript.tex references.bib build/authors.json build/manuscript.html build/fig.svg`
 then print `build/manuscript.html` to `manuscript.pdf` with Edge (`msedge --headless=new --no-pdf-header-footer --print-to-pdf=...`).
+
+## Submission package (docs/paper/submission)
+Manuscript.docx, Title_Page.docx, Highlights.docx, Cover_Letter.docx, Fig1.eps (Fig1.png is embedded in the manuscript), Manuscript.pdf.
+Rebuild: tex2html.py (above), then `python build/make_fig1.py submission` (needs matplotlib) and `python build/make_docx.py .` (needs python-docx, lxml).
+Note: these files contain the authors' names and the corresponding author's e-mail; the GitHub repo is public.
