@@ -1,0 +1,19 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.7, pytest-9.2.0, pluggy-1.7.0 -- D:\Coding\adaptive-cache\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Coding\adaptive-cache
+configfile: pytest.ini
+collecting ... collected 10 items
+
+ml/tests/test_dataset.py::test_split_points_50_20_30 PASSED              [ 10%]
+ml/tests/test_dataset.py::test_time_split_no_training_row_after_any_test_row[0] PASSED [ 20%]
+ml/tests/test_dataset.py::test_time_split_no_training_row_after_any_test_row[1] PASSED [ 30%]
+ml/tests/test_dataset.py::test_time_split_no_training_row_after_any_test_row[2] PASSED [ 40%]
+ml/tests/test_dataset.py::test_training_side_does_not_depend_on_later_segments[0] PASSED [ 50%]
+ml/tests/test_dataset.py::test_training_side_does_not_depend_on_later_segments[1] PASSED [ 60%]
+ml/tests/test_dataset.py::test_training_side_does_not_depend_on_later_segments[2] PASSED [ 70%]
+ml/tests/test_dataset.py::test_labels_are_inside_the_segment PASSED      [ 80%]
+ml/tests/test_dataset.py::test_rows_are_cached_objects_with_past_features PASSED [ 90%]
+ml/tests/test_dataset.py::test_reproducible_and_manifest PASSED          [100%]
+
+============================= 10 passed in 1.03s ==============================
