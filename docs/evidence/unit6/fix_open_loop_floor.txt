@@ -1,0 +1,10 @@
+[RAN-CC] 2026-12-10 after the dispatcher fix (sleep then spin, D-097), same setup as review_open_loop_floor.txt:
+mode=closed rate=0 rep=0 p50 0.088 p95 0.147 p99 0.245 thr 10467.1
+mode=open rate=2000 rep=0 p50 0.122 p95 0.186 p99 0.360 thr 2000.1
+mode=open rate=500 rep=0 p50 0.147 p95 0.259 p99 0.488 thr 500.0
+mode=closed rate=0 rep=1 p50 0.075 p95 0.106 p99 0.182 thr 12618.4
+mode=open rate=2000 rep=1 p50 0.120 p95 0.178 p99 0.368 thr 2000.1
+mode=open rate=500 rep=1 p50 0.153 p95 0.276 p99 0.613 thr 500.0
+mode=closed rate=0 rep=2 p50 0.078 p95 0.120 p99 0.192 thr 11952.1
+mode=open rate=2000 rep=2 p50 0.121 p95 0.190 p99 0.764 thr 2000.1
+mode=open rate=500 rep=2 p50 0.151 p95 0.266 p99 0.496 thr 500.0

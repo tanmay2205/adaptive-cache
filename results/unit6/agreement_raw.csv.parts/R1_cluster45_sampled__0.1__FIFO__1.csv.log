@@ -1,0 +1,2 @@
+2026/12/10 00:11:51 node on 127.0.0.1:55301: FIFO, capacity 102484 items, 16 shards, backend http://127.0.0.1:55297
+[AGREE R1_cluster45_sampled FIFO 0.1  0.599519 0.753390 0.142 0.323 0.468 5316.9 97.6 88.2   mode=replay;requests=3074638;hits=1843305;errors=0;deletes=0;rate=0;workers=64;warmup=0.1;rep=1;capacity=102484;shards=16]

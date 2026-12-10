@@ -1,0 +1,2 @@
+experiment_id,workload,policy,cache_size_frac,seed,hit_ratio,byte_hit_ratio,p50,p95,p99,throughput,cpu_pct,mem_mb,prefetch_accuracy,wasted_bytes,notes
+AGREE,W4_scan_seed0,FIFO,0.4,,0.777777,0.777777,0.141,0.340,0.510,5421.6,98.7,57.9,,,mode=replay;requests=1800000;hits=1399998;errors=0;deletes=0;rate=0;workers=64;warmup=0.1;rep=5;capacity=168000;shards=16

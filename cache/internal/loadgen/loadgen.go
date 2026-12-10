@@ -25,6 +25,7 @@ import (
 	"net/http"
 	"net/url"
 	"os"
+	"runtime"
 	"strconv"
 	"strings"
 	"sync"
@@ -145,11 +146,11 @@ func (t *tally) record(r Req, hit bool, err error, from, done int64) {
 	if done > t.end {
 		t.end = done
 	}
-	_ = t.Latency.RecordValue(max(1, (done-from)/1000)) // microseconds
-	if err != nil {
+	if err != nil { // a failed request is counted, but its time is not a latency
 		t.Errors++
 		return
 	}
+	_ = t.Latency.RecordValue(max(1, (done-from)/1000)) // microseconds
 	if r.Op == 'D' {
 		t.Deletes++
 		return
@@ -281,6 +282,23 @@ type job struct {
 	from int64 // scheduled start in clock.Nanos (open) or 0 (closed)
 }
 
+// spinWindow is how long before a send time the dispatcher stops sleeping
+// and spins on the clock. time.Sleep overshoots by up to about 0.5 ms on
+// Windows (D-087), and that overshoot was counted as request latency: about
+// 0.35 ms on every open-loop request (D-096).
+const spinWindow = int64(2 * time.Millisecond)
+
+// waitUntil returns at clock.Nanos() >= t: sleep for most of the gap, then
+// spin. The spin keeps one CPU busy while the dispatcher waits.
+func waitUntil(t int64) {
+	if d := t - clock.Nanos(); d > spinWindow {
+		time.Sleep(time.Duration(d - spinWindow))
+	}
+	for clock.Nanos() < t {
+		runtime.Gosched()
+	}
+}
+
 // runPool feeds jobs to Workers goroutines. With sched (open loop) a
 // dispatcher releases job i at sched(i); latency counts from sched(i).
 // Without it (closed loop) workers take the next job as soon as they are free.
@@ -310,11 +328,7 @@ func runPool(cfg Config, trace []Req, boundary int, sched func(int) int64) Resul
 		j := job{i: i}
 		if sched != nil {
 			j.from = sched(i)
-			// Sleep is coarse on Windows (about 0.5 ms), so requests leave in
-			// small bursts; latency still counts from the scheduled time.
-			if d := j.from - clock.Nanos(); d > 0 {
-				time.Sleep(time.Duration(d))
-			}
+			waitUntil(j.from)
 		}
 		jobs <- j
 	}

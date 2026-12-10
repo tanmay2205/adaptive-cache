@@ -1,0 +1,2 @@
+2026/12/10 00:17:55 node on 127.0.0.1:64843: LRU, capacity 34241 items, 16 shards, backend http://127.0.0.1:55297
+[AGREE W1_zipf_a1.0_seed0 LRU 0.1  0.686294 0.686294 0.131 0.308 0.444 5728.6 99.4 15.0   mode=replay;requests=1800000;hits=1235330;errors=0;deletes=0;rate=0;workers=64;warmup=0.1;rep=4;capacity=34241;shards=16]

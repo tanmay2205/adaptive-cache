@@ -1,0 +1,2 @@
+experiment_id,workload,policy,cache_size_frac,seed,hit_ratio,byte_hit_ratio,p50,p95,p99,throughput,cpu_pct,mem_mb,prefetch_accuracy,wasted_bytes,notes
+AGREE,R1_cluster45_sampled,LFU,0.4,,0.670899,0.834004,0.154,0.379,0.607,4599.8,99.3,291.6,,,mode=replay;requests=3074638;hits=2062772;errors=0;deletes=0;rate=0;workers=64;warmup=0.1;rep=2;capacity=409936;shards=16

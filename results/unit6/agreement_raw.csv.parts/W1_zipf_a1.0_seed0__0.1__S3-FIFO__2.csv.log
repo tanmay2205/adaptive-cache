@@ -1,0 +1,2 @@
+2026/12/10 00:28:12 node on 127.0.0.1:65422: S3-FIFO, capacity 34241 items, 16 shards, backend http://127.0.0.1:55297
+[AGREE W1_zipf_a1.0_seed0 S3-FIFO 0.1  0.734130 0.734130 0.125 0.298 0.410 6028.0 99.2 38.2   mode=replay;requests=1800000;hits=1321434;errors=0;deletes=0;rate=0;workers=64;warmup=0.1;rep=2;capacity=34241;shards=16]

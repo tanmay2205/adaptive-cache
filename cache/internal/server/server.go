@@ -21,6 +21,7 @@ import (
 	"runtime"
 	"runtime/metrics"
 	"strconv"
+	"sync"
 	"sync/atomic"
 	"time"
 
@@ -45,8 +46,74 @@ type Server struct {
 	mux   *http.ServeMux
 	start time.Time
 
+	writes [64]writeStripe // ordering of fetch-store against PUT/DELETE (D-097)
+
 	gets, hits, misses, sets, setHits, deletes atomic.Int64
 	backendCalls, backendErrors, shared        atomic.Int64
+}
+
+// writeStripe tracks backend fetches in flight for the keys that hash to it.
+// A PUT or DELETE of a key marks its in-flight fetch dirty; a dirty fetch
+// does not store its (older) value. The stripe lock is held around the
+// mark-and-write and the check-and-store, so neither can slip between the
+// other's two steps. Lock order: stripe, then store shard.
+type writeStripe struct {
+	mu sync.Mutex
+	m  map[string]*fetchState
+}
+
+type fetchState struct {
+	n     int  // fetches of this key in flight (more than 1 only with NoSingle)
+	dirty bool // a PUT or DELETE happened since the first of them started
+}
+
+func (s *Server) stripe(key string) *writeStripe {
+	h := uint32(2166136261) // FNV-1a 32
+	for i := 0; i < len(key); i++ {
+		h ^= uint32(key[i])
+		h *= 16777619
+	}
+	return &s.writes[h%uint32(len(s.writes))]
+}
+
+// beginFetch registers a fetch of key; endFetch removes it.
+func (s *Server) beginFetch(key string) *fetchState {
+	st := s.stripe(key)
+	st.mu.Lock()
+	defer st.mu.Unlock()
+	if st.m == nil {
+		st.m = map[string]*fetchState{}
+	}
+	f := st.m[key]
+	if f == nil {
+		f = &fetchState{}
+		st.m[key] = f
+	}
+	f.n++
+	return f
+}
+
+func (s *Server) endFetch(key string) {
+	st := s.stripe(key)
+	st.mu.Lock()
+	defer st.mu.Unlock()
+	if f := st.m[key]; f != nil {
+		if f.n--; f.n == 0 {
+			delete(st.m, key)
+		}
+	}
+}
+
+// write runs a PUT or DELETE of key: marks any in-flight fetch dirty and
+// applies op, under the stripe lock.
+func (s *Server) write(key string, op func()) {
+	st := s.stripe(key)
+	st.mu.Lock()
+	defer st.mu.Unlock()
+	if f := st.m[key]; f != nil {
+		f.dirty = true
+	}
+	op()
 }
 
 func New(o Options) *Server {
@@ -101,6 +168,8 @@ func (s *Server) get(w http.ResponseWriter, r *http.Request) {
 // time under singleflight; the store keeps its own copy of the value.
 func (s *Server) fetch(key, size string) ([]byte, error) {
 	s.backendCalls.Add(1)
+	f := s.beginFetch(key)
+	defer s.endFetch(key)
 	u := s.o.BackendURL + "/v1/obj?key=" + url.QueryEscape(key)
 	if size != "" {
 		u += "&size=" + url.QueryEscape(size)
@@ -116,7 +185,16 @@ func (s *Server) fetch(key, size string) ([]byte, error) {
 		s.backendErrors.Add(1)
 		return nil, fmt.Errorf("backend: status %d, %v", resp.StatusCode, err)
 	}
-	_ = s.o.Store.Set(key, v, 0) // a value too large for its shard is served, not stored
+	// Store only if no PUT or DELETE of key happened during the fetch: a
+	// newer write must not be overwritten (or a delete undone) by this older
+	// value (D-096, D-097). The value is still returned to the waiting GETs,
+	// which started before that write. Too large for its shard: served only.
+	st := s.stripe(key)
+	st.mu.Lock()
+	if !f.dirty {
+		_ = s.o.Store.Set(key, v, 0)
+	}
+	st.mu.Unlock()
 	return v, nil
 }
 
@@ -136,12 +214,16 @@ func (s *Server) put(w http.ResponseWriter, r *http.Request) {
 	}
 	s.sets.Add(1)
 	state := "MISS"
-	if s.o.Store.Contains(key) { // not atomic with Set; exact for one client in order
-		state = "HIT"
-		s.setHits.Add(1)
-	}
-	if err := s.o.Store.Set(key, v, ttl); err != nil {
-		http.Error(w, err.Error(), http.StatusRequestEntityTooLarge)
+	var setErr error
+	s.write(key, func() {
+		if s.o.Store.Contains(key) { // HIT = already cached (simulator rule)
+			state = "HIT"
+			s.setHits.Add(1)
+		}
+		setErr = s.o.Store.Set(key, v, ttl)
+	})
+	if setErr != nil {
+		http.Error(w, setErr.Error(), http.StatusRequestEntityTooLarge)
 		return
 	}
 	w.Header().Set("X-Cache", state)
@@ -150,7 +232,9 @@ func (s *Server) put(w http.ResponseWriter, r *http.Request) {
 
 func (s *Server) del(w http.ResponseWriter, r *http.Request) {
 	s.deletes.Add(1)
-	if s.o.Store.Delete(r.PathValue("key")) {
+	key, found := r.PathValue("key"), false
+	s.write(key, func() { found = s.o.Store.Delete(key) })
+	if found {
 		w.WriteHeader(http.StatusNoContent)
 		return
 	}

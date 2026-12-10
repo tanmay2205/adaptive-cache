@@ -1,0 +1,4 @@
+[RAN-CC] 2026-12-10 regression after D-097 fixes: python -m sim.experiments.agreement run --traces data/prepared/R1_cluster45_sampled.csv --reps 1 --policies LRU --sizes 0.01
+before fix (results/unit6/agreement_raw.csv, rep 1): requests=3074638;hits=1685658
+after fix: requests=3074638;hits=1685658;errors=0
+Identical: the agreement replay is sequential, so neither fix changes it.
