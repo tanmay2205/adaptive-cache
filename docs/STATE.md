@@ -1,5 +1,5 @@
 # PROJECT STATE (<=60 lines; replace, don't append)
-Updated: 2026-12-10   Tags: phase-0, phase-1, protocol-v1, phase-2, phase-3, phase-4, phase-5a, phase-5b, phase-6 (Unit 6 checkpoint commit), phase-6.1 (after review fixes, D-097 to D-100)
+Updated: 2026-12-10   Tags: phase-0, phase-1, protocol-v1, phase-2, phase-3, phase-4, phase-5a, phase-5b, phase-6 (Unit 6 checkpoint commit), phase-6.1 (after review fixes, D-097 to D-100), phase-7 (Unit 7 checkpoint)
 Tier target: 2 (decide later; Tier 1 is the guaranteed minimum)
 Last completed unit: 7 - telemetry and dataset pipeline (docs/checkpoints/phase-7.md). Verdict: PASSED WITH NOTES (R1 parity: size follows the stored value, D-106; L2 boundary missing in 16 of 39 cells, D-107, rule kept by owner D-109). Before it: 6 (PASSED WITH NOTES), 5B, 5A, 4, 3, 2 (open items), 1, 0
 Current unit: none (Unit 7 done; waiting for owner review)
@@ -28,4 +28,4 @@ Assumptions: shell is PowerShell; dates from Get-Date; fallback heuristic S3-FIF
 Environment: results/ENVIRONMENT.md (Date 2026-12-10, refreshed before each Unit 6 latency block), unchanged in Unit 1; Go 1.27.2, Python 3.13.7 (.venv), Docker 28.3.3
 Machine-local setup (not in repo): VS Code user setting terminal.integrated.env.windows; go env CC=C:\msys64\ucrt64\bin\gcc.exe
 Carry into Unit 2: docs/checkpoints/phase-1.md, this file, `git tag --list` output, protocol Sections 5 and 6, packet from `python tools/make_context_packet.py --unit 2`
-NEXT ACTION (single, concrete): owner reviews docs/checkpoints/phase-7.md and docs/leakage-audit.md, decides the phase-7 tag, pushes, and approves or not the start of Unit 8A
+NEXT ACTION (single, concrete): owner reviews docs/checkpoints/phase-7.md and docs/leakage-audit.md, pushes (commits + tag phase-7), and approves or not the start of Unit 8A
