@@ -1,0 +1,87 @@
+{
+  "features": {
+    "names": [
+      "since_last",
+      "count_w1",
+      "count_w5",
+      "count_w15",
+      "gap1",
+      "gap2",
+      "gap3",
+      "gap_mean",
+      "size",
+      "age",
+      "miss_cost",
+      "last_prefetch"
+    ],
+    "window_W": 22472,
+    "missing_value": -1.0,
+    "definitions": {
+      "since_last": "t minus the index of the key's latest access; MISSING if never accessed",
+      "count_w1": "accesses of the key in requests [t - W, t)",
+      "count_w5": "accesses of the key in requests [t - 5W, t)",
+      "count_w15": "accesses of the key in requests [t - 15W, t)",
+      "gap1": "most recent gap between two accesses of the key (requests); MISSING if fewer than 2",
+      "gap2": "second most recent gap; MISSING if fewer than 3 accesses",
+      "gap3": "third most recent gap; MISSING if fewer than 4 accesses",
+      "gap_mean": "mean of gap1..gap3 that exist; MISSING if none",
+      "size": "size_bytes of the key's latest access; MISSING if never accessed",
+      "age": "t minus the index of the key's first access since its last DELETE; MISSING if never",
+      "miss_cost": "miss_cost_ms of the key's latest access; MISSING if never accessed",
+      "last_prefetch": "1 if the key's latest access was a prefetch, else 0 (always 0 until prefetching exists, Unit 10)"
+    }
+  },
+  "labels": {
+    "H": 22472,
+    "B": 27373,
+    "B_recorded_evictions": 62972,
+    "B_over_capacity": 1.2180936276254895,
+    "definitions": {
+      "l1": "1 if the next request of the object (inside the row's segment) is within H requests",
+      "l2": "relaxed-Belady label (protocol 12.4): 1 ('needed soon') if the next request is within B requests; None if the cell has no boundary",
+      "l3": "ln(1 + min(d, L)); d = distance to the next request inside the segment, L = segment length; no next request -> ln(1 + L)"
+    }
+  },
+  "split": {
+    "n_requests": 2000000,
+    "fractions": [
+      0.5,
+      0.2,
+      0.3
+    ],
+    "warm_start": 200000,
+    "val_start": 1000000,
+    "test_start": 1400000
+  },
+  "sampling": {
+    "reference_cache": "LRU (object count)",
+    "capacity": 22472,
+    "candidates": 8,
+    "max_train_rows": 200000,
+    "training_evictions": 800000,
+    "rate": 0.03125,
+    "seed": 0
+  },
+  "trace_content_sha256": "a077f8337ad752b40c6ec4a1b2ff6c55b0523c41be726b6f878eb8cc446fbad9",
+  "version": "99acecfbf19a",
+  "rows": {
+    "train": {
+      "count": 201280,
+      "l1_pos": 0.6877086645468998,
+      "l2_pos": 0.8771114864864865
+    },
+    "val": {
+      "count": 100608,
+      "l1_pos": 0.6760197996183206,
+      "l2_pos": 0.8604087150127226
+    },
+    "test": {
+      "count": 150216,
+      "l1_pos": 0.6813854715875806,
+      "l2_pos": 0.8705064706822176
+    }
+  },
+  "trace_path": "data/workloads/run1/W3_loop_seed0.csv",
+  "capacity_frac": 0.1,
+  "code_commit": "e7408f4"
+}

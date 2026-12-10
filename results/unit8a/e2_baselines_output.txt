@@ -1,0 +1,2 @@
+traces=13 rows=1248 seconds=1166
+cells_where_a_heuristic_beats_OPT_in_the_window=0 (information)
