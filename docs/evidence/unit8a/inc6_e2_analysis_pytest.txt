@@ -1,0 +1,16 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.7, pytest-9.2.0, pluggy-1.7.0 -- D:\Coding\adaptive-cache\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Coding\adaptive-cache
+configfile: pytest.ini
+collecting ... collected 7 items
+
+sim/tests/test_e2_analysis.py::test_best_heuristic_alphabetical_tie PASSED [ 14%]
+sim/tests/test_e2_analysis.py::test_forms PASSED                         [ 28%]
+sim/tests/test_e2_analysis.py::test_per_trace_value_and_helps PASSED     [ 42%]
+sim/tests/test_e2_analysis.py::test_floor_excludes_small_caches PASSED   [ 57%]
+sim/tests/test_e2_analysis.py::test_overall_rules PASSED                 [ 71%]
+sim/tests/test_e2_analysis.py::test_holm PASSED                          [ 85%]
+sim/tests/test_e2_analysis.py::test_select_prefers_higher_mean_then_list_order PASSED [100%]
+
+============================== 7 passed in 3.56s ==============================
