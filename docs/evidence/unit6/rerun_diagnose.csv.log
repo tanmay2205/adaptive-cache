@@ -1,0 +1,9 @@
+2026/12/10 13:16:40 backend on 127.0.0.1:60353, delays [5ms 20ms 100ms], jitter 0.10
+2026/12/10 13:16:40 node on 127.0.0.1:60355: LFU, capacity 8165 items, 16 shards, backend http://127.0.0.1:60353
+[DIAG R1 LFU 0.1  0.240700 0.302248 5.619 105.535 109.695 1997.8 2.7 13.2   mode=open;requests=180000;hits=43326;errors=0;deletes=0;rate=2000;workers=512;warmup=0.1;server=old;client=old;capacity=8165]
+2026/12/10 13:18:23 node on 127.0.0.1:60240: LFU, capacity 8165 items, 16 shards, backend http://127.0.0.1:60353
+[DIAG R1 LFU 0.1  0.315561 0.385010 5.019 104.831 109.567 1997.8 3.1 19.0   mode=open;requests=180000;hits=56801;errors=0;deletes=0;rate=2000;workers=512;warmup=0.1;server=new;client=old;capacity=8165]
+2026/12/10 13:20:04 node on 127.0.0.1:57959: LFU, capacity 8165 items, 16 shards, backend http://127.0.0.1:60353
+[DIAG R1 LFU 0.1  0.233950 0.301496 5.307 105.343 109.311 1997.8 67.5 19.0   mode=open;requests=180000;hits=42111;errors=0;deletes=0;rate=2000;workers=512;warmup=0.1;server=old;client=new;capacity=8165]
+2026/12/10 13:21:46 node on 127.0.0.1:53118: LFU, capacity 8165 items, 16 shards, backend http://127.0.0.1:60353
+[DIAG R1 LFU 0.1  0.323383 0.402264 4.435 104.383 109.119 1997.8 71.3 12.5   mode=open;requests=180000;hits=58209;errors=0;deletes=0;rate=2000;workers=512;warmup=0.1;server=new;client=new;capacity=8165]

@@ -4,10 +4,10 @@ Tier target: 2 (decide later; Tier 1 is the guaranteed minimum)
 Last completed unit: 6 - server, fake backend, load generator (docs/checkpoints/phase-6.md). Verdict: PASSED WITH NOTES (2 R1 LFU agreement cells fail, explained by sharding, D-090/D-091; R1 delayed hits D-095). Before it: 5B, 5A, Unit 4 (PASSED WITH ONE OWNER WAIVER), Unit 3, Unit 2 (open items), Unit 1, Unit 0
 Current unit: none (Unit 6 done; waiting for owner review)
 Next unit: 7 - telemetry and dataset pipeline (needs owner approval after Unit 6 review)
-In progress: nothing. R1 cluster45 sampled trace in data/prepared (not committed; raw .zst kept in data/raw/twitter). Unit 2 open items: R2 R3 formats UNVERIFIED. Byte capacity + Belady-size deferred to Phase 14 (D-069)
+In progress: nothing. Unit 6 review fixes done and latency rerun (D-096 to D-098); latency_v1_* superseded. R1 cluster45 sampled trace in data/prepared (not committed; raw .zst kept in data/raw/twitter). Unit 2 open items: R2 R3 formats UNVERIFIED. Byte capacity + Belady-size deferred to Phase 14 (D-069)
 GitHub: remote origin https://github.com/tanmay2205/adaptive-cache (public), branch main. Rules (D-031): commit after every increment; push in batches when the assistant says a push is due; never force-push or rewrite history; if a push is rejected stop and paste the error; paper PDFs and long quotes are never committed; sign-in is done by the user in the browser
 Frozen documents: docs/protocol.md at tag protocol-v1 (any change is a DEVIATION, protocol Section 17). Interfaces frozen: none yet (blueprint 3.3 and 3.4 are the plan)
-Key decisions in force: Part 1D (D-001 to D-011) plus D-012 to D-095   Amendments in force: A1-A7, A9 autonomous mode (A8 PROPOSED, owner decides)
+Key decisions in force: Part 1D (D-001 to D-011) plus D-012 to D-098   Amendments in force: A1-A7, A9 autonomous mode (A8 PROPOSED, owner decides)
 Confirmed results (pointers): results/KEY_RESULTS.md R-601 to R-606 (Unit 6: agreement 43/45, stability, stampede 50->1, latency baseline, delayed hits); Unit 5B golden 60/60 exact, docs/bottleneck-5b.md; Unit 2 workload properties 63/63; Unit 3 MRC + libCacheSim 180/180; Unit 4 SIEVE/S3-FIFO 36/36 exact, W-TinyLFU 29/36 (waived), headroom gate PROCEED with W2 caveat [RAN-CC]
 Protocol facts Unit 2 must follow: real traces R1 Twitter, R2 MSR Cambridge, R3 Tencent (reserve R4 to R6); subsampling = MurmurHash3 key hash, seed 0, power-of-two rate, cap 5,000,000 requests; floors 100,000 unique objects and 100-object cells; workloads W1 to W9 parameters fixed in Unit 2 before any policy runs; trace data never committed; licences re-read on download day
 Open problems:
@@ -22,8 +22,9 @@ Open problems:
  - requirements.txt pins only pandas and matplotlib; cache/cmd/hello still present (not removed in Unit 6)
  - Windows port refusals during long runs (D-092, D-094): retried; cause unconfirmed
  - delayed hits (D-095): literature search open; nothing cited
+ - cpu_pct (Go runtime estimate) not valid (D-098); OS-level node CPU needs owner decision
 Assumptions: shell is PowerShell; dates from Get-Date; fallback heuristic S3-FIFO (D-041); data split 50/20/30 (D-040)
 Environment: results/ENVIRONMENT.md (Date 2026-12-10, refreshed before each Unit 6 latency block), unchanged in Unit 1; Go 1.27.2, Python 3.13.7 (.venv), Docker 28.3.3
 Machine-local setup (not in repo): VS Code user setting terminal.integrated.env.windows; go env CC=C:\msys64\ucrt64\bin\gcc.exe
 Carry into Unit 2: docs/checkpoints/phase-1.md, this file, `git tag --list` output, protocol Sections 5 and 6, packet from `python tools/make_context_packet.py --unit 2`
-NEXT ACTION (single, concrete): owner reviews docs/checkpoints/phase-6.md and results/unit6/README.md, pushes (commits + tag phase-6), and approves or not the start of Unit 7
+NEXT ACTION (single, concrete): owner decides (1) whether to fix the cpu_pct measurement (D-098) inside Unit 6 and (2) how to tag the post-review commit (move phase-6 or add phase-6.1); then reviews and pushes, and approves or not the start of Unit 7

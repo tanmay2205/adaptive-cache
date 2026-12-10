@@ -1,0 +1,8 @@
+server=old client=old os_cpu_pct=36.6
+server=new client=old os_cpu_pct=34.1
+server=old client=new os_cpu_pct=23.4
+server=new client=new os_cpu_pct=34.1
+mode=open;requests=180000;hits=43326;errors=0;deletes=0;rate=2000;workers=512;warmup=0.1;server=old;client=old hit_ratio 0.240700 p50 5.619 p95 105.535 runtime_cpu_pct 2.7
+mode=open;requests=180000;hits=56801;errors=0;deletes=0;rate=2000;workers=512;warmup=0.1;server=new;client=old hit_ratio 0.315561 p50 5.019 p95 104.831 runtime_cpu_pct 3.1
+mode=open;requests=180000;hits=42111;errors=0;deletes=0;rate=2000;workers=512;warmup=0.1;server=old;client=new hit_ratio 0.233950 p50 5.307 p95 105.343 runtime_cpu_pct 67.5
+mode=open;requests=180000;hits=58209;errors=0;deletes=0;rate=2000;workers=512;warmup=0.1;server=new;client=new hit_ratio 0.323383 p50 4.435 p95 104.383 runtime_cpu_pct 71.3
