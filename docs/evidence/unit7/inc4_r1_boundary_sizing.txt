@@ -1,0 +1,2 @@
+R1: N=3416264, training n=1708132, capacity(10% of training footprint)=57831
+H=138628 (0.3s); B=None, recorded evictions=0 (8.7s); B/capacity=None

@@ -10,6 +10,8 @@ decides who leaves (blueprint 3.3, Python method names):
     on_evict(key)                  the runner removed that key
     on_delete(key)                 a DELETE removed a cached key
     name                           short policy name
+    before_request(t)              OPTIONAL: called first for every request t
+                                   (Belady-size needs the current time, D-103)
 
 Conventions (decision-log D-054):
 - t is the request index in the trace (protocol 12.1).
@@ -115,8 +117,11 @@ def run(trace: Trace, policy, capacity: int, mode: str = "objects",
     res = Result(policy.name, capacity, mode)
     cached: dict[str, int] = {}          # key -> size held
     used = 0
+    tick = getattr(policy, "before_request", None)
     for t, (k, op, s, c) in enumerate(zip(trace.keys, trace.ops,
                                           trace.sizes, trace.costs)):
+        if tick is not None:
+            tick(t)
         size = 1 if mode == "objects" else s
         if op == "DELETE":
             if k in cached:
