@@ -21,7 +21,7 @@ func traceOf(lines ...string) string {
 func TestParseTrace(t *testing.T) {
 	tr, err := parseTrace(strings.NewReader(traceOf(
 		"0,-,A,GET,10,1.000", "1,-,B,SET,20,1.000", "2,-,A,DELETE,0,1.000")))
-	if err != nil || len(tr) != 3 || tr[0] != (Req{"A", 'G', 10}) || tr[1].Op != 'S' || tr[2].Op != 'D' {
+	if err != nil || len(tr) != 3 || tr[0] != (Req{"A", 'G', 10, "-"}) || tr[1].Op != 'S' || tr[2].Op != 'D' {
 		t.Fatalf("got %v %v", tr, err)
 	}
 	for _, bad := range []string{"nope\n", traceOf("0,-,A,PUT,1,1"), traceOf("0,-,A,GET,x,1"), traceOf("0,A,GET,1,1")} {
@@ -58,7 +58,7 @@ func TestReplayCountsLikeTheSimulator(t *testing.T) {
 		t.Fatalf("%+v %v", res, err)
 	}
 	// SET of a cached key is a hit, of a new key a miss; DELETE is not counted.
-	tr := []Req{{"A", 'S', 5}, {"A", 'S', 5}, {"A", 'D', 0}, {"A", 'G', 5}}
+	tr := []Req{{Key: "A", Op: 'S', Size: 5}, {Key: "A", Op: 'S', Size: 5}, {Key: "A", Op: 'D'}, {Key: "A", Op: 'G', Size: 5}}
 	res, _ = Run(Config{Node: node(t, "LRU", 2), Mode: "replay"}, tr)
 	if res.Requests != 3 || res.Hits != 1 || res.Deletes != 1 || res.BytesReq != 15 || res.BytesHit != 5 {
 		t.Fatalf("SET/DELETE counting: %+v", res)

@@ -38,9 +38,10 @@ import (
 
 // Req is one trace request.
 type Req struct {
-	Key  string
-	Op   byte // 'G' GET, 'S' SET, 'D' DELETE
-	Size int
+	Key     string
+	Op      byte // 'G' GET, 'S' SET, 'D' DELETE
+	Size    int
+	Session string // trace session_id, sent as X-Session-Id (telemetry)
 }
 
 const traceHeader = "timestamp_ms,session_id,key,op,size_bytes,miss_cost_ms"
@@ -82,7 +83,7 @@ func parseTrace(r io.Reader) ([]Req, error) {
 		default:
 			return nil, fmt.Errorf("loadgen: line %d: bad op %q", n, f[3])
 		}
-		out = append(out, Req{Key: f[2], Op: op, Size: size})
+		out = append(out, Req{Key: f[2], Op: op, Size: size, Session: f[1]})
 	}
 	return out, sc.Err()
 }
@@ -218,6 +219,9 @@ func (c *client) do(r Req) (bool, error) {
 	}
 	if err != nil {
 		return false, err
+	}
+	if r.Session != "" {
+		req.Header.Set("X-Session-Id", r.Session) // telemetry session_id (Unit 7)
 	}
 	resp, err := c.http.Do(req)
 	if err != nil {

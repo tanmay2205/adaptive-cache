@@ -8,6 +8,9 @@
 //	GET    /metrics               counters and process figures as JSON
 //	POST   /admin/reset           zero the request counters (warm-up boundary)
 //
+// With Options.Telemetry set, every GET, PUT and DELETE also hands one event
+// to the non-blocking logger (blueprint Phase 7); a request never waits for
+// it. The client may name its session in the X-Session-Id header.
 // GET and PUT responses carry X-Cache: HIT or MISS. For PUT, HIT means the key
 // was already cached, which is how the simulator counts a SET (D-085).
 package server
@@ -25,9 +28,11 @@ import (
 	"sync/atomic"
 	"time"
 
+	"github.com/tanmay2205/adaptive-cache/cache/internal/clock"
 	"github.com/tanmay2205/adaptive-cache/cache/internal/proccpu"
 	"github.com/tanmay2205/adaptive-cache/cache/internal/singleflight"
 	"github.com/tanmay2205/adaptive-cache/cache/internal/store"
+	"github.com/tanmay2205/adaptive-cache/cache/internal/telemetry"
 )
 
 // Options configures a Server.
@@ -38,6 +43,10 @@ type Options struct {
 	NoSingle    bool         // turn singleflight off (stampede comparison, E8)
 	Description map[string]any
 	MaxBody     int64 // PUT body limit; default 64 MiB
+
+	Telemetry *telemetry.Logger // nil: no events (Unit 7)
+	NodeID    string            // node_id column of telemetry events
+	Policy    string            // policy_name column of telemetry events
 }
 
 // Server is an http.Handler.
@@ -138,10 +147,12 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) { s.mux.Serve
 
 func (s *Server) get(w http.ResponseWriter, r *http.Request) {
 	key := r.PathValue("key")
+	t0 := clock.Nanos()
 	s.gets.Add(1)
 	if v, ok := s.o.Store.Get(key); ok {
 		s.hits.Add(1)
 		writeValue(w, "HIT", v)
+		s.event(r, t0, key, "GET", true, len(v))
 		return
 	}
 	s.misses.Add(1)
@@ -160,9 +171,22 @@ func (s *Server) get(w http.ResponseWriter, r *http.Request) {
 	}
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusBadGateway)
+		s.event(r, t0, key, "GET", false, 0)
 		return
 	}
 	writeValue(w, "MISS", v)
+	s.event(r, t0, key, "GET", false, len(v))
+}
+
+// event logs one request if telemetry is on. latency_us is the node's own
+// handling time (arrival to response written).
+func (s *Server) event(r *http.Request, t0 int64, key, op string, hit bool, size int) {
+	if s.o.Telemetry == nil {
+		return
+	}
+	s.o.Telemetry.Log(telemetry.Event{TsMs: time.Now().UnixMilli(), Node: s.o.NodeID,
+		Session: r.Header.Get("X-Session-Id"), Key: key, Op: op, Hit: hit,
+		LatencyUs: (clock.Nanos() - t0) / 1000, Size: int64(size), Policy: s.o.Policy})
 }
 
 // fetch reads key from the backend and stores it. It runs once per key at a
@@ -201,6 +225,7 @@ func (s *Server) fetch(key, size string) ([]byte, error) {
 
 func (s *Server) put(w http.ResponseWriter, r *http.Request) {
 	key := r.PathValue("key")
+	t0 := clock.Nanos()
 	v, err := io.ReadAll(http.MaxBytesReader(w, r.Body, s.o.MaxBody))
 	if err != nil {
 		http.Error(w, "body too large or unreadable", http.StatusRequestEntityTooLarge)
@@ -229,12 +254,15 @@ func (s *Server) put(w http.ResponseWriter, r *http.Request) {
 	}
 	w.Header().Set("X-Cache", state)
 	w.WriteHeader(http.StatusNoContent)
+	s.event(r, t0, key, "SET", state == "HIT", len(v))
 }
 
 func (s *Server) del(w http.ResponseWriter, r *http.Request) {
+	t0 := clock.Nanos()
 	s.deletes.Add(1)
 	key, found := r.PathValue("key"), false
 	s.write(key, func() { found = s.o.Store.Delete(key) })
+	s.event(r, t0, key, "DELETE", found, 0)
 	if found {
 		w.WriteHeader(http.StatusNoContent)
 		return
@@ -259,6 +287,7 @@ type Metrics struct {
 	CPUSeconds                                 float64 // OS count of this process's CPU time, user + kernel (D-098)
 	RuntimeCPUSeconds                          float64 // Go runtime estimate (total minus idle); not valid as a CPU measure (D-098)
 	HeapBytes, Goroutines                      int64
+	TelemetryWritten, TelemetryDropped         int64 // events; both 0 with telemetry off
 	UptimeSeconds                              float64
 	Config                                     map[string]any
 }
@@ -271,6 +300,9 @@ func (s *Server) Snapshot() Metrics {
 		Items: int64(s.o.Store.Len()), Used: s.o.Store.Used(),
 		Goroutines: int64(runtime.NumGoroutine()), UptimeSeconds: time.Since(s.start).Seconds(),
 		Config: s.o.Description}
+	if s.o.Telemetry != nil {
+		m.TelemetryWritten, m.TelemetryDropped = s.o.Telemetry.Written(), s.o.Telemetry.Dropped()
+	}
 	if m.Gets > 0 {
 		m.HitRatio = float64(m.Hits) / float64(m.Gets)
 	}

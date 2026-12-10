@@ -1,0 +1,7 @@
+=== RUN   TestTelemetryEvents
+--- PASS: TestTelemetryEvents (0.04s)
+=== RUN   TestTelemetryStuckWriterDoesNotBlockRequests
+    telemetry_test.go:98: 300 requests answered with a stuck telemetry writer; dropped 295, written 1
+--- PASS: TestTelemetryStuckWriterDoesNotBlockRequests (0.11s)
+PASS
+ok  	github.com/tanmay2205/adaptive-cache/cache/internal/server	1.199s
