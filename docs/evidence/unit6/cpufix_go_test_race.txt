@@ -1,0 +1,12 @@
+?   	github.com/tanmay2205/adaptive-cache/cache/cmd/backend	[no test files]
+ok  	github.com/tanmay2205/adaptive-cache/cache/cmd/hello	1.167s
+?   	github.com/tanmay2205/adaptive-cache/cache/cmd/loadgen	[no test files]
+?   	github.com/tanmay2205/adaptive-cache/cache/cmd/node	[no test files]
+ok  	github.com/tanmay2205/adaptive-cache/cache/internal/backend	1.077s
+ok  	github.com/tanmay2205/adaptive-cache/cache/internal/clock	1.261s
+ok  	github.com/tanmay2205/adaptive-cache/cache/internal/loadgen	4.418s
+ok  	github.com/tanmay2205/adaptive-cache/cache/internal/policy	1.115s
+ok  	github.com/tanmay2205/adaptive-cache/cache/internal/proccpu	1.713s
+ok  	github.com/tanmay2205/adaptive-cache/cache/internal/server	1.889s
+ok  	github.com/tanmay2205/adaptive-cache/cache/internal/singleflight	1.165s
+ok  	github.com/tanmay2205/adaptive-cache/cache/internal/store	4.654s

@@ -150,3 +150,17 @@ func TestStampedeSingleflight(t *testing.T) {
 		t.Errorf("without singleflight only %d calls; the test is not creating a stampede", without)
 	}
 }
+
+// /metrics CPUSeconds is the OS count of this process's CPU time (D-098):
+// busy work in the process must raise it by roughly the busy time.
+func TestSnapshotCPUSecondsIsProcessCPU(t *testing.T) {
+	s := newRig(t, 10, 0, false).srv
+	before := s.Snapshot().CPUSeconds
+	start := time.Now()
+	for time.Since(start) < 200*time.Millisecond {
+	}
+	d := s.Snapshot().CPUSeconds - before
+	if d < 0.1 {
+		t.Fatalf("CPUSeconds rose %.3f s over 200 ms of busy work", d)
+	}
+}

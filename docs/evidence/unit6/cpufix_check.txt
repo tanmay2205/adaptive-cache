@@ -1,0 +1,6 @@
+rep 0: powershell node CPU over whole window 35.5%
+rep 1: powershell node CPU over whole window 43.1%
+rep 2: powershell node CPU over whole window 34.6%
+0 loadgen cpu_pct 37.8 p50 0.202
+1 loadgen cpu_pct 45.5 p50 0.197
+2 loadgen cpu_pct 36.6 p50 0.213

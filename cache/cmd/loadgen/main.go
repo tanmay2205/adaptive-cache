@@ -70,8 +70,9 @@ func main() {
 	}
 	elapsed := time.Since(wall)
 	after, _ := readMetrics(cfg.Node)
-	// cpu_pct: node process CPU time / wall time of the whole run x 100 (may
-	// exceed 100 on several cores); Go runtime estimate. mem_mb: live heap.
+	// cpu_pct: node process CPU time (OS count, user + kernel, D-098) / wall
+	// time of the whole run x 100 (may exceed 100 on several cores).
+	// mem_mb: Go live heap objects, not process memory.
 	cpuPct := 100 * (after.CPUSeconds - before.CPUSeconds) / elapsed.Seconds()
 	row := []string{*exp, *workload, *pol, *frac, *seed,
 		fmt.Sprintf("%.6f", res.HitRatio()), fmt.Sprintf("%.6f", res.ByteHitRatio()),

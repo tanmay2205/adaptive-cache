@@ -1,0 +1,4 @@
+experiment_id,workload,policy,cache_size_frac,seed,hit_ratio,byte_hit_ratio,p50,p95,p99,throughput,cpu_pct,mem_mb,prefetch_accuracy,wasted_bytes,notes
+CPUCHECK,W1,LRU,0.1,,0.517833,0.517833,0.202,104.319,109.119,1978.6,37.8,16.2,,,mode=open;requests=18000;hits=9321;errors=0;deletes=0;rate=2000;workers=512;warmup=0.1;rep=0
+CPUCHECK,W1,LRU,0.1,,0.517944,0.517944,0.197,104.319,109.311,1979.6,45.5,12.2,,,mode=open;requests=18000;hits=9323;errors=0;deletes=0;rate=2000;workers=512;warmup=0.1;rep=1
+CPUCHECK,W1,LRU,0.1,,0.517889,0.517889,0.213,104.383,109.311,1977.8,36.6,17.5,,,mode=open;requests=18000;hits=9322;errors=0;deletes=0;rate=2000;workers=512;warmup=0.1;rep=2
