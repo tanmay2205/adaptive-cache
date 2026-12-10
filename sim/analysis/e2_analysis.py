@@ -40,6 +40,8 @@ def load_rows(patterns: list[str]) -> list[dict]:
             with open(p, encoding="utf-8") as f:
                 for r in csv.DictReader(f):
                     r.update(parse_notes(r["notes"]))
+                    # workload_name() strips "_seed0.csv" only, so R1 rows say "...sampled.csv"
+                    r["workload"] = r["workload"].removesuffix(".csv")
                     r["mr"] = 1.0 - float(r["hit_ratio"])
                     r["cache_size_frac"] = float(r["cache_size_frac"])
                     rows.append(r)
