@@ -16,7 +16,10 @@ Result [RAN-CC]: 43 of 45 cells within 0.5 pp. Outside: R1 LFU at 1% (+4.871 pp)
 ## Baseline latency (blueprint Phase 6; settings D-089, fixed before running)
 Open loop at 2,000 requests/s, 512 workers, first 200,000 requests of each agreement trace, warm-up 10%, capacity 10% of the prefix's unique objects (object count), 16 shards, backend classes 5/20/100 ms with +-10% jitter, LRU/LFU/SIEVE/S3-FIFO, 5 repetitions (repetition loop outermost), one run at a time. Load generator, node and backend share the 16-thread laptop (blueprint pitfall; noted, not avoided).
 
-This is the second run (D-098), made after the review fixes of D-097: the open-loop client now spins for the last 2 ms before each send (client floor about 0.05 ms instead of about 0.35 ms) and the node no longer lets an in-flight fetch overwrite a concurrent PUT/DELETE. ENVIRONMENT.md refreshed at 11:33 on 2026-12-10, just before the run. The first run is kept as latency_v1_* and is superseded (its p50s include the 0.35 ms client floor, and its R1 hit ratios include the overwrite race, see below).
+This is the third run (D-100). ENVIRONMENT.md refreshed at 14:19 on 2026-12-10, just before it. Earlier runs are kept and superseded:
+- latency_v1_* (first run): p50s include a 0.35 ms client floor, and R1 hit ratios include the read-through overwrite race (D-096, D-097, D-098).
+- latency_v2_* (second run, after the D-097 fixes): hit ratios and latencies equal this run's (within 0.01 pp and 0.13 ms in medians), but its cpu_pct is the Go runtime estimate, shown not valid (D-098).
+This run's cpu_pct is the node process's CPU time as counted by the OS (D-099).
 
 | File | Content |
 |---|---|
@@ -24,30 +27,30 @@ This is the second run (D-098), made after the review fixes of D-097: the open-l
 | latency_summary.csv | median / min / max over the 5 repetitions per workload x policy (protocol 10) |
 | latency_simcheck.csv | simulator hit ratio on the same prefix and capacity, next to the server median |
 | latency_run_progress.txt, latency_raw.csv.log | progress and process logs |
-| latency_v1_* | first run, SUPERSEDED (kept for the record, D-096/D-097) |
+| latency_v1_*, latency_v2_* | earlier runs, SUPERSEDED (kept for the record) |
 
-Results [RAN-CC] (medians over 5 repetitions; ms):
+Results [RAN-CC] (medians over 5 repetitions; latency in ms; node CPU in % of one core, median with min-max):
 
-| Workload | Policy | Hit ratio | p50 | p95 | p99 |
-|---|---|---|---|---|---|
-| R1 | LRU | 0.336 | 3.06 | 104.3 | 109.3 |
-| R1 | S3-FIFO | 0.335 | 3.57 | 104.3 | 109.2 |
-| R1 | SIEVE | 0.324 | 4.43 | 104.4 | 109.2 |
-| R1 | LFU | 0.323 | 4.44 | 104.4 | 109.2 |
-| W1 | S3-FIFO | 0.595 | 0.155 | 103.0 | 108.9 |
-| W1 | LFU | 0.594 | 0.157 | 102.9 | 108.9 |
-| W1 | SIEVE | 0.594 | 0.156 | 102.9 | 108.9 |
-| W1 | LRU | 0.550 | 0.164 | 103.8 | 109.1 |
-| W4 | LFU | 0.235 | 18.42 | 106.4 | 109.6 |
-| W4 | SIEVE | 0.234 | 18.43 | 106.4 | 109.6 |
-| W4 | S3-FIFO | 0.232 | 18.48 | 106.5 | 109.7 |
-| W4 | LRU | 0.227 | 18.54 | 106.5 | 109.6 |
+| Workload | Policy | Hit ratio | p50 | p95 | p99 | Node CPU % |
+|---|---|---|---|---|---|---|
+| R1 | LRU | 0.336 | 2.95 | 104.3 | 109.2 | 37.8 (22.6-52.9) |
+| R1 | S3-FIFO | 0.335 | 3.61 | 104.3 | 109.1 | 38.2 (21.9-45.6) |
+| R1 | LFU | 0.324 | 4.44 | 104.4 | 109.2 | 38.0 (23.0-41.8) |
+| R1 | SIEVE | 0.323 | 4.44 | 104.4 | 109.3 | 28.2 (22.0-39.9) |
+| W1 | S3-FIFO | 0.595 | 0.157 | 102.9 | 108.9 | 23.1 (17.8-59.8) |
+| W1 | LFU | 0.594 | 0.154 | 102.9 | 108.9 | 38.4 (19.2-40.0) |
+| W1 | SIEVE | 0.594 | 0.156 | 103.0 | 108.9 | 31.0 (19.4-47.9) |
+| W1 | LRU | 0.550 | 0.163 | 103.8 | 109.1 | 37.1 (18.3-45.5) |
+| W4 | LFU | 0.235 | 18.40 | 106.4 | 109.6 | 32.9 (26.8-67.3) |
+| W4 | SIEVE | 0.234 | 18.42 | 106.4 | 109.6 | 57.5 (33.3-58.7) |
+| W4 | S3-FIFO | 0.232 | 18.46 | 106.5 | 109.6 | 41.8 (27.6-63.9) |
+| W4 | LRU | 0.227 | 18.53 | 106.5 | 109.7 | 41.9 (32.9-52.9) |
 
 Reading:
 1. The target rate was held: median throughput 1,997.6-1,997.8 requests/s in every cell; 0 failed requests.
-2. p95 and p99 are set by the slowest backend class (100 ms +-10%): median p95 102.9-106.5 ms and median p99 108.9-109.7 ms in all 12 cells. Within a workload, policies differ by at most 0.9 ms in median p95 (R1 0.06, W1 0.90, W4 0.06). Largest single p99: 109.8 ms.
-3. p50 follows the hit ratio. On W1 (55-60% hits) the median is a hit: 0.155-0.164 ms, of which about 0.05 ms is client overhead (D-097). On W4 the median is a miss on a fast class (about 18.5 ms). On R1 the share of fast answers is close to 50%, so p50 (3.1-4.4 ms) sits on the jump between fast and slow answers.
-4. Hit ratios agree with the simulator on W1 and W4 (within 0.05 pp, latency_simcheck.csv) but are 19.9-22.9 pp lower on R1. Cause (D-095): delayed hits. R1 repeats keys within milliseconds; while a miss waits 5-100 ms for the backend, further GETs of that key also miss. An LRU simulation with delayed fills gives 0.336 on R1 (server LRU now 0.336) and changes W1/W4 by <= 0.02 pp (docs/evidence/unit6/delayed_hits_lru.txt).
-5. Change from the first run: on R1, LFU rose from 0.241 to 0.323 and SIEVE from 0.318 to 0.324; LRU fell from 0.342 to 0.336 and S3-FIFO from 0.337 to 0.335; W1/W4 hit ratios are unchanged. A 2x2 diagnostic (old/new node x old/new client, R1 LFU, one run each, docs/evidence/unit6/rerun_diagnose.txt) shows the node fix causes it: old node 0.241/0.234, new node 0.316/0.323 (old/new client). Mechanism (code reading, not measured separately): R1 has 17% SETs; in the old node a SET that arrived during a fetch was followed by the fetch's own store, and Store.Set on an existing key calls the policy's OnHit, so the key got an extra access (LFU count +1, SIEVE visited bit). D-096 said the race did not affect the Unit 6 numbers; that was wrong for the latency run (D-098). The agreement test is unaffected (in-order replay has no fetch in flight during a write; regression cell identical, D-097).
-6. Repeat-run spread (max - min over 5 repetitions, any cell): hit ratio 0.24 pp, p95 0.38 ms.
-7. cpu_pct is NOT a valid measure (D-098): it is the Go runtime's estimate (total minus idle). In the diagnostic it reads 2.7-3.1% with the old client and 67.5-71.3% with the new one, while the node's OS process CPU time was 23.4-36.6% in all four runs. The column is reported but must not be used; mem_mb is Go live heap, not process memory.
+2. p95 and p99 are set by the slowest backend class (100 ms +-10%): median p95 102.9-106.5 ms and median p99 108.9-109.7 ms in all 12 cells. Within a workload, policies differ by at most 0.9 ms in median p95 (R1 0.06, W1 0.90, W4 0.06). Largest single p99: 109.9 ms.
+3. p50 follows the hit ratio. On W1 (55-60% hits) the median is a hit: 0.154-0.163 ms, of which about 0.05 ms is client overhead (D-097). On W4 the median is a miss on a fast class (about 18.4-18.5 ms). On R1 the share of fast answers is close to 50%, so p50 (2.9-4.4 ms) sits on the jump between fast and slow answers.
+4. Hit ratios agree with the simulator on W1 and W4 (within 0.05 pp, latency_simcheck.csv) but are 19.9-23.0 pp lower on R1. Cause (D-095): delayed hits. R1 repeats keys within milliseconds; while a miss waits 5-100 ms for the backend, further GETs of that key also miss. An LRU simulation with delayed fills gives 0.336 on R1 (server LRU 0.336) and changes W1/W4 by <= 0.02 pp (docs/evidence/unit6/delayed_hits_lru.txt).
+5. Node CPU (OS count of the node process's CPU time over the run's wall time) is 17.8-67.3% of one core across all 60 runs, cell medians 23.1-57.5%. It varies more between repetitions of one cell (up to 42 points, W1 S3-FIFO 17.8-59.8) than between policies, and shows no trend over repetition order (repetition medians 31.8-41.6%). So no CPU difference between policies can be claimed from this run. The cause of the spread is not known (the node shares the machine with the spinning load generator and the backend). mem_mb is Go live heap objects, not process memory.
+6. Repeat-run spread (max - min over 5 repetitions, any cell): hit ratio 0.03 pp, p95 0.45 ms.
+7. The R1 hit ratios differ from the first run because of the read-through race fix, not the client: a 2x2 diagnostic (old/new node x old/new client, R1 LFU) gave 0.241/0.234 with the old node and 0.316/0.323 with the new node (D-098, docs/evidence/unit6/rerun_diagnose.txt). The agreement test is unaffected (sequential replay; regression cell identical, D-097).
