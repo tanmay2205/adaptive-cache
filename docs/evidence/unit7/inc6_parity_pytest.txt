@@ -1,0 +1,14 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.7, pytest-9.2.0, pluggy-1.7.0 -- D:\Coding\adaptive-cache\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Coding\adaptive-cache
+configfile: pytest.ini
+collecting ... collected 5 items
+
+ml/tests/test_parity.py::test_read_telemetry PASSED                      [ 20%]
+ml/tests/test_parity.py::test_equal_streams_match_and_miss_cost_is_excluded PASSED [ 40%]
+ml/tests/test_parity.py::test_a_changed_size_is_caught PASSED            [ 60%]
+ml/tests/test_parity.py::test_length_or_order_difference_is_reported PASSED [ 80%]
+ml/tests/test_parity.py::test_size_difference_from_an_earlier_set_is_classified PASSED [100%]
+
+============================== 5 passed in 0.12s ==============================

@@ -1,0 +1,3 @@
+2026/12/10 19:22:34 backend on 127.0.0.1:55622, delays [0s], jitter 0.10
+2026/12/10 19:22:34 node on 127.0.0.1:55624: LRU, capacity 1000 items, 16 shards, backend http://127.0.0.1:55622
+[PARITY7 R1_cluster45_sampled.csv LRU 0  0.453010 0.583140 0.202 0.421 0.853 4124.1 87.1 13.7   mode=replay;requests=100000;hits=45301;errors=0;deletes=0;rate=0;workers=64;warmup=0;]
