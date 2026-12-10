@@ -1,0 +1,12 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.7, pytest-9.2.0, pluggy-1.7.0 -- D:\Coding\adaptive-cache\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Coding\adaptive-cache
+configfile: pytest.ini
+collecting ... collected 3 items
+
+ml/tests/test_trees.py::test_equals_lightgbm_raw_score[binary] PASSED    [ 33%]
+ml/tests/test_trees.py::test_equals_lightgbm_raw_score[regression] PASSED [ 66%]
+ml/tests/test_trees.py::test_single_leaf_trees PASSED                    [100%]
+
+============================= 3 passed in 31.95s ==============================
