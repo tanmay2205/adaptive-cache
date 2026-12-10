@@ -7,3 +7,6 @@ venv/
 .pytest_cache/
 node_modules/
 .DS_Store
+
+# per-replay part files of the agreement harness (merged into agreement_raw.csv)
+results/**/*.parts/

@@ -1,2 +1,0 @@
-experiment_id,workload,policy,cache_size_frac,seed,hit_ratio,byte_hit_ratio,p50,p95,p99,throughput,cpu_pct,mem_mb,prefetch_accuracy,wasted_bytes,notes
-AGREE,W1_zipf_a1.0_seed0,LRU,0.4,,0.802617,0.802617,0.123,0.290,0.391,6335.8,100.5,89.0,,,mode=replay;requests=1800000;hits=1444711;errors=0;deletes=0;rate=0;workers=64;warmup=0.1;rep=2;capacity=136962;shards=16

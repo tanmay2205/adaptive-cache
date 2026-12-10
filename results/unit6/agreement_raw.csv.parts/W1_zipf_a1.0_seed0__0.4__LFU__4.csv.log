@@ -1,2 +1,0 @@
-2026/12/10 00:39:04 node on 127.0.0.1:61508: LFU, capacity 136962 items, 16 shards, backend http://127.0.0.1:55297
-[AGREE W1_zipf_a1.0_seed0 LFU 0.4  0.811671 0.811671 0.111 0.266 0.360 7106.9 97.3 105.1   mode=replay;requests=1800000;hits=1461007;errors=0;deletes=0;rate=0;workers=64;warmup=0.1;rep=4;capacity=136962;shards=16]

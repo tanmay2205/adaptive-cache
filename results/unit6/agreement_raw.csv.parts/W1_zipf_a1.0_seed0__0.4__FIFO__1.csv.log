@@ -1,2 +1,0 @@
-2026/12/10 00:29:21 node on 127.0.0.1:52473: FIFO, capacity 136962 items, 16 shards, backend http://127.0.0.1:55297
-[AGREE W1_zipf_a1.0_seed0 FIFO 0.4  0.777260 0.777260 0.132 0.299 0.404 5960.9 98.0 89.7   mode=replay;requests=1800000;hits=1399068;errors=0;deletes=0;rate=0;workers=64;warmup=0.1;rep=1;capacity=136962;shards=16]

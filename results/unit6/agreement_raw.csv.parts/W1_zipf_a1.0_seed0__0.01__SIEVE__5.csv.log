@@ -1,2 +1,0 @@
-2026/12/10 00:11:51 node on 127.0.0.1:55302: SIEVE, capacity 3425 items, 16 shards, backend http://127.0.0.1:55297
-[AGREE W1_zipf_a1.0_seed0 SIEVE 0.01  0.585582 0.585582 0.145 0.321 0.481 5295.2 100.5 3.2   mode=replay;requests=1800000;hits=1054047;errors=0;deletes=0;rate=0;workers=64;warmup=0.1;rep=5;capacity=3425;shards=16]
