@@ -24,3 +24,8 @@ Files:
 - Numbers in Section 11: `results/KEY_RESULTS.md` R-601 to R-607, `docs/validation-unit4.md`, `results/unit6/README.md`.
 - Claims about other papers: `docs/literature-matrix.md` and `docs/REFERENCES.md`. 15 of the 29 cited sources were read in full and 14 from the abstract and passages only.
 - The draft cites 29 of the 30 rows in REFERENCES.md. STCR2025 is not cited: it is kept as a cautionary example only.
+
+## Quick PDF without LaTeX (used for manuscript.pdf)
+Edit `build/authors.json` (names, affiliation, email, ORCID), then in PowerShell from docs/paper:
+`python build/tex2html.py manuscript.tex references.bib build/authors.json build/manuscript.html build/fig.svg`
+then print `build/manuscript.html` to `manuscript.pdf` with Edge (`msedge --headless=new --no-pdf-header-footer --print-to-pdf=...`).

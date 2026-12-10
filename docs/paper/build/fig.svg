@@ -1,0 +1,25 @@
+<svg viewBox="0 0 640 250" xmlns="http://www.w3.org/2000/svg" font-family="Times New Roman, serif" font-size="12">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<g fill="none" stroke="#000" stroke-width="1">
+<rect x="10" y="10" width="130" height="44" rx="4"/><rect x="180" y="10" width="130" height="44" rx="4"/><rect x="350" y="10" width="130" height="44" rx="4"/>
+<rect x="10" y="100" width="130" height="44" rx="4"/><rect x="180" y="100" width="130" height="44" rx="4"/><rect x="350" y="100" width="130" height="44" rx="4"/>
+<rect x="180" y="190" width="130" height="44" rx="4"/><rect x="350" y="190" width="130" height="44" rx="4"/><rect x="500" y="190" width="130" height="44" rx="4"/>
+</g>
+<g text-anchor="middle">
+<text x="75" y="29">Traces</text><text x="75" y="45">(real + synthetic)</text>
+<text x="245" y="29">Simulator</text><text x="245" y="45">(Python)</text>
+<text x="415" y="29">Agreement</text><text x="415" y="45">gate</text>
+<text x="75" y="119">Load generator</text><text x="75" y="135">(open loop)</text>
+<text x="245" y="119">Cache nodes</text><text x="245" y="135">(Go, 16 shards)</text>
+<text x="415" y="119">Backend</text><text x="415" y="135">(cost classes)</text>
+<text x="245" y="209">Telemetry log</text><text x="245" y="225">(non-blocking)</text>
+<text x="415" y="209">Features + labels</text><text x="415" y="225">(past only)</text>
+<text x="565" y="209">Learned policy</text><text x="565" y="225">+ guard</text>
+</g>
+<g stroke="#000" stroke-width="1.2" fill="none" marker-end="url(#a)">
+<line x1="140" y1="32" x2="178" y2="32"/><line x1="75" y1="54" x2="75" y2="98"/>
+<line x1="140" y1="122" x2="178" y2="122"/><line x1="310" y1="122" x2="348" y2="122"/>
+<line x1="310" y1="32" x2="348" y2="32"/><polyline points="300,100 300,80 415,80 415,56"/>
+<line x1="245" y1="144" x2="245" y2="188"/><line x1="310" y1="212" x2="348" y2="212"/><line x1="480" y1="212" x2="498" y2="212"/>
+<polyline points="565,190 565,160 270,160 270,146" stroke-dasharray="5,3"/>
+</g></svg>
