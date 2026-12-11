@@ -1,0 +1,72 @@
+jobs to run: 78
+W1_zipf_a0.6__f0.4__l3__lr: 15 rows, no_model=0, 334s
+W1_zipf_a0.6__f0.2__l3__lr: 15 rows, no_model=0, 436s
+W1_zipf_a0.6__f0.1__l3__lr: 15 rows, no_model=0, 491s
+W1_zipf_a0.6__f0.05__l3__lr: 15 rows, no_model=0, 527s
+W1_zipf_a0.6__f0.001__l3__lr: 15 rows, no_model=0, 533s
+W1_zipf_a0.6__f0.01__l3__lr: 15 rows, no_model=0, 560s
+W1_zipf_a0.8__f0.001__l3__lr: 15 rows, no_model=0, 419s
+W1_zipf_a0.8__f0.4__l3__lr: 15 rows, no_model=0, 213s
+W1_zipf_a0.8__f0.2__l3__lr: 15 rows, no_model=0, 292s
+W1_zipf_a0.8__f0.01__l3__lr: 15 rows, no_model=0, 405s
+W1_zipf_a0.8__f0.05__l3__lr: 15 rows, no_model=0, 352s
+W1_zipf_a0.8__f0.1__l3__lr: 15 rows, no_model=0, 321s
+W1_zipf_a1.0__f0.4__l3__lr: 15 rows, no_model=0, 136s
+W1_zipf_a1.0__f0.2__l3__lr: 15 rows, no_model=0, 161s
+W1_zipf_a1.0__f0.1__l3__lr: 15 rows, no_model=0, 196s
+W1_zipf_a1.0__f0.01__l3__lr: 15 rows, no_model=0, 264s
+W1_zipf_a1.0__f0.05__l3__lr: 15 rows, no_model=0, 220s
+W1_zipf_a1.0__f0.001__l3__lr: 15 rows, no_model=0, 296s
+W1_zipf_a1.2__f0.4__l3__lr: 15 rows, no_model=0, 73s
+W1_zipf_a1.2__f0.2__l3__lr: 15 rows, no_model=0, 81s
+W1_zipf_a1.2__f0.1__l3__lr: 15 rows, no_model=0, 98s
+W1_zipf_a1.2__f0.05__l3__lr: 15 rows, no_model=0, 112s
+W1_zipf_a1.2__f0.01__l3__lr: 15 rows, no_model=0, 144s
+W1_zipf_a1.2__f0.001__l3__lr: 15 rows, no_model=0, 191s
+W2_uniform__f0.4__l3__lr: 15 rows, no_model=0, 419s
+W2_uniform__f0.2__l3__lr: 15 rows, no_model=0, 511s
+W2_uniform__f0.001__l3__lr: 15 rows, no_model=0, 576s
+W2_uniform__f0.1__l3__lr: 15 rows, no_model=0, 559s
+W2_uniform__f0.05__l3__lr: 15 rows, no_model=0, 584s
+W2_uniform__f0.01__l3__lr: 15 rows, no_model=0, 623s
+W3_loop__f0.2__l3__lr: 15 rows, no_model=0, 96s
+W3_loop__f0.4__l3__lr: 15 rows, no_model=0, 88s
+W3_loop__f0.1__l3__lr: 15 rows, no_model=0, 168s
+W3_loop__f0.001__l3__lr: 15 rows, no_model=0, 440s
+W4_scan__f0.05__l3__lr: 15 rows, no_model=0, 164s
+W3_loop__f0.05__l3__lr: 15 rows, no_model=0, 363s
+W3_loop__f0.01__l3__lr: 15 rows, no_model=0, 496s
+W4_scan__f0.2__l3__lr: 15 rows, no_model=0, 123s
+W4_scan__f0.1__l3__lr: 15 rows, no_model=0, 133s
+W4_scan__f0.001__l3__lr: 15 rows, no_model=0, 442s
+W4_scan__f0.4__l3__lr: 15 rows, no_model=0, 210s
+W4_scan__f0.01__l3__lr: 15 rows, no_model=0, 440s
+W5_shift__f0.05__l3__lr: 15 rows, no_model=0, 217s
+W5_shift__f0.01__l3__lr: 15 rows, no_model=0, 275s
+W5_shift__f0.4__l3__lr: 15 rows, no_model=0, 169s
+W5_shift__f0.1__l3__lr: 15 rows, no_model=0, 199s
+W5_shift__f0.001__l3__lr: 15 rows, no_model=0, 301s
+W5_shift__f0.2__l3__lr: 15 rows, no_model=0, 191s
+W6_burst__f0.4__l3__lr: 15 rows, no_model=0, 209s
+W6_burst__f0.2__l3__lr: 15 rows, no_model=0, 258s
+W6_burst__f0.1__l3__lr: 15 rows, no_model=0, 307s
+W6_burst__f0.05__l3__lr: 15 rows, no_model=0, 338s
+W6_burst__f0.001__l3__lr: 15 rows, no_model=0, 417s
+W6_burst__f0.01__l3__lr: 15 rows, no_model=0, 401s
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\Coding\adaptive-cache\sim\experiments\e2_learned.py", line 131, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "D:\Coding\adaptive-cache\sim\experiments\e2_learned.py", line 125, in main
+    print(fu.result(), flush=True)
+          ~~~~~~~~~^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+concurrent.futures.process.BrokenProcessPool: A process in the process pool was terminated abruptly while the future was running or pending.
+=== restart Fri Dec 11 08:04:48 IST 2026 with 4 workers (previous run: BrokenProcessPool after 54 jobs)
+jobs to run: 24
