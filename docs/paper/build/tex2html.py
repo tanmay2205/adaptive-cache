@@ -185,6 +185,10 @@ auth_html = (" · " if TWOCOL else ", ").join(
 aff_html = "".join(f"<div class='aff'><sup>{i+1}</sup>{html.escape(x)}</div>" for i, x in enumerate(authors["affiliations"]))
 corr = next(a for a in authors["authors"] if a.get("corresponding"))
 corr_html = f"<div class='aff'>*Corresponding author. E-mail: {html.escape(corr['email'])}" + (f"; ORCID: {html.escape(corr['orcid'])}" if corr.get("orcid") else "") + "</div>"
+others = [a for a in authors["authors"] if not a.get("corresponding") and a.get("email")]
+if others:
+    corr_html += "<div class='aff'>Contributing authors: " + "; ".join(
+        f"{html.escape(a['name'])} ({html.escape(a['email'])})" for a in others) + "</div>"
 
 TWOCOL_CSS = """
 @page { size: A4; margin: 18mm 15mm 16mm 15mm;

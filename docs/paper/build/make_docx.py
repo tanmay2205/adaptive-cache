@@ -82,6 +82,10 @@ def author_block(doc):
     t = f"*Corresponding author: {c['name']}, e-mail: {c['email']}"
     if c.get("orcid"): t += f", ORCID: {c['orcid']}"
     q.add_run(t).font.size = Pt(11)
+    others = [a for a in auth["authors"] if not a.get("corresponding") and a.get("email")]
+    if others:
+        q = doc.add_paragraph(); q.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        q.add_run("Contributing authors: " + "; ".join(f"{a['name']} ({a['email']})" for a in others)).font.size = Pt(11)
 
 
 def manuscript():
