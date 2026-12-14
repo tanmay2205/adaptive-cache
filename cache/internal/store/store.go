@@ -70,7 +70,8 @@ type shard struct {
 	used      int64
 	capacity  int64
 	pol       policy.Policy
-	evictions int64 // capacity evictions, under mu
+	bytes     policy.ByteObserver // pol, if it wants byte lengths (D-117); else nil
+	evictions int64               // capacity evictions, under mu
 }
 
 // New builds a store. Capacity is split as evenly as possible: each shard
@@ -97,8 +98,10 @@ func New(o Options) (*Store, error) {
 		if int64(i) < extra {
 			c++
 		}
+		p := o.NewPolicy(c)
+		bo, _ := p.(policy.ByteObserver)
 		s.shards[i] = &shard{items: map[string]*item{}, idx: map[string]int{},
-			capacity: c, pol: o.NewPolicy(c)}
+			capacity: c, pol: p, bytes: bo}
 	}
 	if o.SweepInterval > 0 {
 		s.stop, s.done = make(chan struct{}), make(chan struct{})
@@ -144,6 +147,9 @@ func (s *Store) Get(key string) ([]byte, bool) {
 		sh.pol.OnDelete(key)
 		return nil, false
 	}
+	if sh.bytes != nil {
+		sh.bytes.ObserveBytes(key, int64(len(it.value)))
+	}
 	sh.pol.OnHit(key, now)
 	return it.value, true
 }
@@ -174,6 +180,9 @@ func (s *Store) Set(key string, value []byte, ttl time.Duration) error {
 	if it, ok := sh.items[key]; ok {
 		if it.size == size && !it.expired(now) {
 			it.value, it.expiresAt = v, exp
+			if sh.bytes != nil {
+				sh.bytes.ObserveBytes(key, int64(len(v)))
+			}
 			sh.pol.OnHit(key, now)
 			return nil
 		}
@@ -193,6 +202,9 @@ func (s *Store) Set(key string, value []byte, ttl time.Duration) error {
 		sh.evictions++
 	}
 	sh.add(key, &item{value: v, size: size, expiresAt: exp})
+	if sh.bytes != nil {
+		sh.bytes.ObserveBytes(key, int64(len(v)))
+	}
 	sh.pol.OnInsert(key, size, 0, now)
 	return nil
 }

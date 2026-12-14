@@ -1,0 +1,190 @@
+# go test -count=1 -v (no race) [RAN-CC]
+=== RUN   TestLFUFrequencyWins
+--- PASS: TestLFUFrequencyWins (0.00s)
+=== RUN   TestLFUTieGoesToLeastRecentlyUsed
+--- PASS: TestLFUTieGoesToLeastRecentlyUsed (0.00s)
+=== RUN   TestLFUTieAfterHitsUsesRecencyNotInsertion
+--- PASS: TestLFUTieAfterHitsUsesRecencyNotInsertion (0.00s)
+=== RUN   TestLFUDeleteThenVictim
+--- PASS: TestLFUDeleteThenVictim (0.00s)
+=== RUN   TestLFUCountGapsAndEmptyNodes
+--- PASS: TestLFUCountGapsAndEmptyNodes (0.00s)
+=== RUN   TestSIEVENewKeyIsFirstVictim
+--- PASS: TestSIEVENewKeyIsFirstVictim (0.00s)
+=== RUN   TestSIEVEVisitedKeySurvivesInPlace
+--- PASS: TestSIEVEVisitedKeySurvivesInPlace (0.00s)
+=== RUN   TestSIEVEHandWrapsToTail
+--- PASS: TestSIEVEHandWrapsToTail (0.00s)
+=== RUN   TestSIEVEAllVisitedFullLap
+--- PASS: TestSIEVEAllVisitedFullLap (0.00s)
+=== RUN   TestSIEVEDeleteOfHandKeyPassesHandOn
+--- PASS: TestSIEVEDeleteOfHandKeyPassesHandOn (0.00s)
+=== RUN   TestNewPoliciesEmptyAndUnknownKeys
+--- PASS: TestNewPoliciesEmptyAndUnknownKeys (0.00s)
+=== RUN   TestLRUHandTrace
+--- PASS: TestLRUHandTrace (0.00s)
+=== RUN   TestFIFOHandTrace
+--- PASS: TestFIFOHandTrace (0.00s)
+=== RUN   TestLRULongerTrace
+--- PASS: TestLRULongerTrace (0.00s)
+=== RUN   TestDeleteRemovesFromOrder
+--- PASS: TestDeleteRemovesFromOrder (0.00s)
+=== RUN   TestReinsertAfterEvictGoesToBack
+--- PASS: TestReinsertAfterEvictGoesToBack (0.00s)
+=== RUN   TestUnknownKeysAreIgnored
+--- PASS: TestUnknownKeysAreIgnored (0.00s)
+=== RUN   TestS3FIFOOneHitWondersGoToGhostThenMain
+--- PASS: TestS3FIFOOneHitWondersGoToGhostThenMain (0.00s)
+=== RUN   TestS3FIFOTwoHitsPromoteOneHitDoesNot
+--- PASS: TestS3FIFOTwoHitsPromoteOneHitDoesNot (0.00s)
+=== RUN   TestS3FIFOShares
+--- PASS: TestS3FIFOShares (0.00s)
+=== RUN   TestS3FIFOCapacityOneAndEmpty
+--- PASS: TestS3FIFOCapacityOneAndEmpty (0.00s)
+=== RUN   TestRegistry
+--- PASS: TestRegistry (0.00s)
+PASS
+ok  	github.com/tanmay2205/adaptive-cache/cache/internal/policy	0.274s
+=== RUN   TestBeforeSwitchItIsS3FIFO
+--- PASS: TestBeforeSwitchItIsS3FIFO (0.01s)
+=== RUN   TestFullSampleWithRecencyScoreIsLRU
+--- PASS: TestFullSampleWithRecencyScoreIsLRU (0.03s)
+=== RUN   TestClockIsSharedAndModelStartsAtSwitch
+--- PASS: TestClockIsSharedAndModelStartsAtSwitch (0.00s)
+=== RUN   TestSizeFeatureUsesStoredBytes
+--- PASS: TestSizeFeatureUsesStoredBytes (0.00s)
+PASS
+ok  	github.com/tanmay2205/adaptive-cache/cache/internal/policy/learned	0.242s
+=== RUN   TestConcurrentOneShard
+--- PASS: TestConcurrentOneShard (0.01s)
+=== RUN   TestConcurrentManyShards
+--- PASS: TestConcurrentManyShards (0.01s)
+=== RUN   TestConcurrentBytes
+--- PASS: TestConcurrentBytes (0.01s)
+=== RUN   TestConcurrentAllPolicies
+=== RUN   TestConcurrentAllPolicies/FIFO
+=== RUN   TestConcurrentAllPolicies/LFU
+=== RUN   TestConcurrentAllPolicies/LRU
+=== RUN   TestConcurrentAllPolicies/S3-FIFO
+=== RUN   TestConcurrentAllPolicies/SIEVE
+--- PASS: TestConcurrentAllPolicies (0.14s)
+=== RUN   TestConcurrentValuesAreWhole
+--- PASS: TestConcurrentValuesAreWhole (0.00s)
+=== RUN   TestGoldenAgainstSimulator
+=== RUN   TestGoldenAgainstSimulator/g_w1/FIFO/cap12
+=== RUN   TestGoldenAgainstSimulator/g_w1/LRU/cap12
+=== RUN   TestGoldenAgainstSimulator/g_w1/LFU/cap12
+=== RUN   TestGoldenAgainstSimulator/g_w1/SIEVE/cap12
+=== RUN   TestGoldenAgainstSimulator/g_w1/S3-FIFO/cap12
+=== RUN   TestGoldenAgainstSimulator/g_w1/FIFO/cap60
+=== RUN   TestGoldenAgainstSimulator/g_w1/LRU/cap60
+=== RUN   TestGoldenAgainstSimulator/g_w1/LFU/cap60
+=== RUN   TestGoldenAgainstSimulator/g_w1/SIEVE/cap60
+=== RUN   TestGoldenAgainstSimulator/g_w1/S3-FIFO/cap60
+=== RUN   TestGoldenAgainstSimulator/g_w1/FIFO/cap237
+=== RUN   TestGoldenAgainstSimulator/g_w1/LRU/cap237
+=== RUN   TestGoldenAgainstSimulator/g_w1/LFU/cap237
+=== RUN   TestGoldenAgainstSimulator/g_w1/SIEVE/cap237
+=== RUN   TestGoldenAgainstSimulator/g_w1/S3-FIFO/cap237
+=== RUN   TestGoldenAgainstSimulator/g_w1del/FIFO/cap13
+=== RUN   TestGoldenAgainstSimulator/g_w1del/LRU/cap13
+=== RUN   TestGoldenAgainstSimulator/g_w1del/LFU/cap13
+=== RUN   TestGoldenAgainstSimulator/g_w1del/SIEVE/cap13
+=== RUN   TestGoldenAgainstSimulator/g_w1del/S3-FIFO/cap13
+=== RUN   TestGoldenAgainstSimulator/g_w1del/FIFO/cap62
+=== RUN   TestGoldenAgainstSimulator/g_w1del/LRU/cap62
+=== RUN   TestGoldenAgainstSimulator/g_w1del/LFU/cap62
+=== RUN   TestGoldenAgainstSimulator/g_w1del/SIEVE/cap62
+=== RUN   TestGoldenAgainstSimulator/g_w1del/S3-FIFO/cap62
+=== RUN   TestGoldenAgainstSimulator/g_w1del/FIFO/cap246
+=== RUN   TestGoldenAgainstSimulator/g_w1del/LRU/cap246
+=== RUN   TestGoldenAgainstSimulator/g_w1del/LFU/cap246
+=== RUN   TestGoldenAgainstSimulator/g_w1del/SIEVE/cap246
+=== RUN   TestGoldenAgainstSimulator/g_w1del/S3-FIFO/cap246
+=== RUN   TestGoldenAgainstSimulator/g_w3/FIFO/cap8
+=== RUN   TestGoldenAgainstSimulator/g_w3/LRU/cap8
+=== RUN   TestGoldenAgainstSimulator/g_w3/LFU/cap8
+=== RUN   TestGoldenAgainstSimulator/g_w3/SIEVE/cap8
+=== RUN   TestGoldenAgainstSimulator/g_w3/S3-FIFO/cap8
+=== RUN   TestGoldenAgainstSimulator/g_w3/FIFO/cap38
+=== RUN   TestGoldenAgainstSimulator/g_w3/LRU/cap38
+=== RUN   TestGoldenAgainstSimulator/g_w3/LFU/cap38
+=== RUN   TestGoldenAgainstSimulator/g_w3/SIEVE/cap38
+=== RUN   TestGoldenAgainstSimulator/g_w3/S3-FIFO/cap38
+=== RUN   TestGoldenAgainstSimulator/g_w3/FIFO/cap150
+=== RUN   TestGoldenAgainstSimulator/g_w3/LRU/cap150
+=== RUN   TestGoldenAgainstSimulator/g_w3/LFU/cap150
+=== RUN   TestGoldenAgainstSimulator/g_w3/SIEVE/cap150
+=== RUN   TestGoldenAgainstSimulator/g_w3/S3-FIFO/cap150
+=== RUN   TestGoldenAgainstSimulator/g_w4/FIFO/cap17
+=== RUN   TestGoldenAgainstSimulator/g_w4/LRU/cap17
+=== RUN   TestGoldenAgainstSimulator/g_w4/LFU/cap17
+=== RUN   TestGoldenAgainstSimulator/g_w4/SIEVE/cap17
+=== RUN   TestGoldenAgainstSimulator/g_w4/S3-FIFO/cap17
+=== RUN   TestGoldenAgainstSimulator/g_w4/FIFO/cap85
+=== RUN   TestGoldenAgainstSimulator/g_w4/LRU/cap85
+=== RUN   TestGoldenAgainstSimulator/g_w4/LFU/cap85
+=== RUN   TestGoldenAgainstSimulator/g_w4/SIEVE/cap85
+=== RUN   TestGoldenAgainstSimulator/g_w4/S3-FIFO/cap85
+=== RUN   TestGoldenAgainstSimulator/g_w4/FIFO/cap340
+=== RUN   TestGoldenAgainstSimulator/g_w4/LRU/cap340
+=== RUN   TestGoldenAgainstSimulator/g_w4/LFU/cap340
+=== RUN   TestGoldenAgainstSimulator/g_w4/SIEVE/cap340
+=== RUN   TestGoldenAgainstSimulator/g_w4/S3-FIFO/cap340
+--- PASS: TestGoldenAgainstSimulator (0.15s)
+=== RUN   TestGoldenDetectsWrongPolicy
+--- PASS: TestGoldenDetectsWrongPolicy (0.03s)
+=== RUN   TestGetSetDeleteContains
+--- PASS: TestGetSetDeleteContains (0.00s)
+=== RUN   TestOneShardMatchesSimulatorHandTraces
+--- PASS: TestOneShardMatchesSimulatorHandTraces (0.00s)
+=== RUN   TestSetOfCachedKeyIsAHit
+--- PASS: TestSetOfCachedKeyIsAHit (0.00s)
+=== RUN   TestCapacitySplitAndBadOptions
+--- PASS: TestCapacitySplitAndBadOptions (0.00s)
+=== RUN   TestByteCapacity
+--- PASS: TestByteCapacity (0.00s)
+=== RUN   TestRandomOpsKeepInvariants
+--- PASS: TestRandomOpsKeepInvariants (0.01s)
+=== RUN   TestSampleDistinctAndConsistent
+--- PASS: TestSampleDistinctAndConsistent (0.00s)
+=== RUN   TestKeysSpreadOverShards
+--- PASS: TestKeysSpreadOverShards (0.00s)
+=== RUN   TestRandomOpsAllPolicies
+--- PASS: TestRandomOpsAllPolicies (0.06s)
+=== RUN   TestLazyExpiry
+--- PASS: TestLazyExpiry (0.00s)
+=== RUN   TestSetOverExpiredKeyIsAFreshInsert
+--- PASS: TestSetOverExpiredKeyIsAFreshInsert (0.00s)
+=== RUN   TestUpdateResetsTTL
+--- PASS: TestUpdateResetsTTL (0.00s)
+=== RUN   TestSweepOnceRemovesOnlyExpired
+--- PASS: TestSweepOnceRemovesOnlyExpired (0.00s)
+=== RUN   TestBackgroundSweeperAndClose
+--- PASS: TestBackgroundSweeperAndClose (0.00s)
+=== RUN   TestCloseWithoutSweeper
+--- PASS: TestCloseWithoutSweeper (0.00s)
+=== RUN   TestBadSweepOptions
+--- PASS: TestBadSweepOptions (0.00s)
+PASS
+ok  	github.com/tanmay2205/adaptive-cache/cache/internal/store	0.755s
+=== RUN   TestFeatureParityWithPython
+--- PASS: TestFeatureParityWithPython (0.05s)
+=== RUN   TestFeaturesWithGapsInTime
+--- PASS: TestFeaturesWithGapsInTime (0.00s)
+=== RUN   TestEqualityWithPython
+--- PASS: TestEqualityWithPython (0.25s)
+=== RUN   TestLRByHand
+--- PASS: TestLRByHand (0.00s)
+=== RUN   TestTreeByHandIncludingEdgesAndNaN
+--- PASS: TestTreeByHandIncludingEdgesAndNaN (0.00s)
+=== RUN   TestRefusesBadFiles
+--- PASS: TestRefusesBadFiles (0.00s)
+PASS
+ok  	github.com/tanmay2205/adaptive-cache/cache/internal/model	0.661s
+
+# go test -count=1 -race -p 1 (FAILED TO START: ThreadSanitizer allocation error 87; also fails on unchanged internal/telemetry) [RAN-CC]
+FAIL	github.com/tanmay2205/adaptive-cache/cache/internal/telemetry	0.162s
+==13212==ERROR: ThreadSanitizer failed to allocate 0x000004540000 (72613888) bytes at 0x100ee94260000 (error code: 87)
+FAIL	github.com/tanmay2205/adaptive-cache/cache/internal/policy/learned	0.168s
+FAIL

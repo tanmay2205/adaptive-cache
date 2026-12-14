@@ -25,3 +25,12 @@ type Policy interface {
 type Scorer interface {
 	Score(key string, now time.Time) float64
 }
+
+// ByteObserver is an optional capability of policies that need each object's
+// byte length even when capacity is counted in objects (the learned policy's
+// `size` feature, D-117). The store calls ObserveBytes with the stored
+// value's length just before OnHit and before OnInsert, and only for a
+// policy that implements it.
+type ByteObserver interface {
+	ObserveBytes(key string, n int64)
+}
