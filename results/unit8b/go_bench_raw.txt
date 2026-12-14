@@ -1,0 +1,51 @@
+goos: windows
+goarch: amd64
+pkg: github.com/tanmay2205/adaptive-cache/cache/internal/policy/learned
+cpu: AMD Ryzen 7 7840HS w/ Radeon 780M Graphics     
+BenchmarkScore/g20-K8-16         	 7044046	       148.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkScore/g20-K8-16         	 8061248	       146.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkScore/g20-K8-16         	 7965049	       152.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkScore/g20-K8-16         	 8320038	       151.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkScore/g20-K8-16         	 7715368	       138.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkScore/lr-K16-16         	 8255984	       126.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkScore/lr-K16-16         	11381084	       123.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkScore/lr-K16-16         	 9928177	       132.6 ns/op	       0 B/op	       0 allocs/op
+BenchmarkScore/lr-K16-16         	 9335295	       131.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkScore/lr-K16-16         	 9642403	       133.6 ns/op	       0 B/op	       0 allocs/op
+BenchmarkVictim/lr-K16/items=1000-16         	  327994	      3959 ns/op	       0 B/op	       0 allocs/op
+BenchmarkVictim/lr-K16/items=1000-16         	  299318	      3845 ns/op	       0 B/op	       0 allocs/op
+BenchmarkVictim/lr-K16/items=1000-16         	  378312	      3808 ns/op	       0 B/op	       0 allocs/op
+BenchmarkVictim/lr-K16/items=1000-16         	  308350	      3888 ns/op	       0 B/op	       0 allocs/op
+BenchmarkVictim/lr-K16/items=1000-16         	  291978	      3876 ns/op	       0 B/op	       0 allocs/op
+BenchmarkVictim/lr-K16/items=100000-16       	  106837	     11199 ns/op	       0 B/op	       0 allocs/op
+BenchmarkVictim/lr-K16/items=100000-16       	  109954	     11012 ns/op	       0 B/op	       0 allocs/op
+BenchmarkVictim/lr-K16/items=100000-16       	  110979	     10965 ns/op	       0 B/op	       0 allocs/op
+BenchmarkVictim/lr-K16/items=100000-16       	  118296	     10909 ns/op	       0 B/op	       0 allocs/op
+BenchmarkVictim/lr-K16/items=100000-16       	  106004	     11243 ns/op	       0 B/op	       0 allocs/op
+BenchmarkVictim/g20-K8/items=1000-16         	  618493	      1935 ns/op	       0 B/op	       0 allocs/op
+BenchmarkVictim/g20-K8/items=1000-16         	  553515	      1946 ns/op	       0 B/op	       0 allocs/op
+BenchmarkVictim/g20-K8/items=1000-16         	  706892	      1843 ns/op	       0 B/op	       0 allocs/op
+BenchmarkVictim/g20-K8/items=1000-16         	  592960	      1871 ns/op	       0 B/op	       0 allocs/op
+BenchmarkVictim/g20-K8/items=1000-16         	  705757	      1854 ns/op	       0 B/op	       0 allocs/op
+BenchmarkVictim/g20-K8/items=100000-16       	  242554	      5498 ns/op	       0 B/op	       0 allocs/op
+BenchmarkVictim/g20-K8/items=100000-16       	  216362	      5484 ns/op	       0 B/op	       0 allocs/op
+BenchmarkVictim/g20-K8/items=100000-16       	  211226	      5535 ns/op	       0 B/op	       0 allocs/op
+BenchmarkVictim/g20-K8/items=100000-16       	  212074	      5488 ns/op	       0 B/op	       0 allocs/op
+BenchmarkVictim/g20-K8/items=100000-16       	  209347	      5528 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRequest/S3-FIFO-16                  	  816295	      1441 ns/op	     198 B/op	       5 allocs/op
+BenchmarkRequest/S3-FIFO-16                  	  659935	      1547 ns/op	     198 B/op	       5 allocs/op
+BenchmarkRequest/S3-FIFO-16                  	  663466	      1633 ns/op	     198 B/op	       5 allocs/op
+BenchmarkRequest/S3-FIFO-16                  	  824090	      1552 ns/op	     198 B/op	       5 allocs/op
+BenchmarkRequest/S3-FIFO-16                  	  860109	      1522 ns/op	     198 B/op	       5 allocs/op
+BenchmarkRequest/Learned-g20-K8-16           	  301767	      5100 ns/op	      95 B/op	       2 allocs/op
+BenchmarkRequest/Learned-g20-K8-16           	  223428	      5645 ns/op	      83 B/op	       2 allocs/op
+BenchmarkRequest/Learned-g20-K8-16           	  265155	      4957 ns/op	      89 B/op	       2 allocs/op
+BenchmarkRequest/Learned-g20-K8-16           	  334885	      4891 ns/op	     123 B/op	       2 allocs/op
+BenchmarkRequest/Learned-g20-K8-16           	  289382	      4548 ns/op	      92 B/op	       2 allocs/op
+BenchmarkRequest/Learned-lr-K16-16           	  163808	      7159 ns/op	      77 B/op	       2 allocs/op
+BenchmarkRequest/Learned-lr-K16-16           	  153136	      7529 ns/op	      76 B/op	       2 allocs/op
+BenchmarkRequest/Learned-lr-K16-16           	  150390	      7519 ns/op	      76 B/op	       2 allocs/op
+BenchmarkRequest/Learned-lr-K16-16           	  169018	      7191 ns/op	      76 B/op	       2 allocs/op
+BenchmarkRequest/Learned-lr-K16-16           	  157065	      7166 ns/op	      76 B/op	       2 allocs/op
+PASS
+ok  	github.com/tanmay2205/adaptive-cache/cache/internal/policy/learned	86.260s
