@@ -1,0 +1,2 @@
+synthetic_w40: 30000 requests, 23997 feature rows, W=40
+r1_prefix20k: 20000 requests, 15997 feature rows, W=21928

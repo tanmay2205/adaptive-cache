@@ -1,0 +1,8 @@
+=== RUN   TestFeatureParityWithPython
+    features_test.go:65: r1_prefix20k.csv.gz: 20000 requests, 15997 feature rows equal
+    features_test.go:65: synthetic_w40.csv.gz: 30000 requests, 23997 feature rows equal
+--- PASS: TestFeatureParityWithPython (0.06s)
+=== RUN   TestFeaturesWithGapsInTime
+--- PASS: TestFeaturesWithGapsInTime (0.00s)
+PASS
+ok  	github.com/tanmay2205/adaptive-cache/cache/internal/model	0.363s
