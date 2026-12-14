@@ -5,6 +5,7 @@ import (
 	"math/rand/v2"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/tanmay2205/adaptive-cache/cache/internal/model"
 	"github.com/tanmay2205/adaptive-cache/cache/internal/policy"
@@ -144,5 +145,22 @@ func TestConcurrentUseOfSharedClock(t *testing.T) {
 	}
 	if clock.Now() != int64(len(keys)) {
 		t.Fatalf("clock %d, want %d", clock.Now(), len(keys))
+	}
+}
+
+func TestScorerRanksOlderKeyLower(t *testing.T) {
+	var _ policy.Scorer = (*Policy)(nil)
+	p := New(recency(t, 8, 0), &Clock{}, 10, 1)
+	var now time.Time
+	p.OnInsert("old", 1, 0, now)
+	p.OnInsert("mid", 1, 0, now)
+	p.OnInsert("new", 1, 0, now)
+	p.OnHit("mid", now)
+	so, sm, sn := p.Score("old", now), p.Score("mid", now), p.Score("new", now)
+	if !(so < sn && sn < sm) {
+		t.Fatalf("scores old %v new %v mid %v: want old < new < mid (recency)", so, sn, sm)
+	}
+	if v, _ := p.Victim(); v != "old" { // full sample: Victim picks the lowest Score
+		t.Fatalf("victim %q, want old", v)
 	}
 }

@@ -39,7 +39,7 @@ func (c *Clock) Now() int64 { return c.n.Load() }
 
 func (c *Clock) tick() int64 { return c.n.Add(1) - 1 }
 
-// Policy implements policy.Policy and policy.ByteObserver.
+// Policy implements policy.Policy, policy.Scorer and policy.ByteObserver.
 type Policy struct {
 	m        *model.Model
 	clock    *Clock
@@ -153,6 +153,16 @@ func (p *Policy) Victim() (string, bool) {
 		}
 	}
 	return p.cand[best], true
+}
+
+// Score is the model's keep score of key now (higher = keep), the value
+// Victim compares; policy.Scorer. Time is the shared request counter, so the
+// wall-clock argument is ignored. Like the other methods it must be called
+// under the shard's lock. A key with no history scores with all features
+// missing.
+func (p *Policy) Score(key string, _ time.Time) float64 {
+	p.feats.Row(key, p.clock.Now(), p.row)
+	return p.m.Score(p.row)
 }
 
 func (p *Policy) remove(key string) {
