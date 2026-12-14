@@ -1,0 +1,6 @@
+Unit 8B node throughput, W1_zipf_a1.0_seed0 at 10% (capacity from notes), 16 shards, loadgen replay, 64 workers, closed loop, one replay at a time, policies interleaved, 5 reps
+source: results/unit8b/throughput_raw.csv; ENVIRONMENT.md 2026-12-15 01:03
+policy                thr mean     min     max  loss vs S3-FIFO  p50 ms  p99 ms hit ratio
+S3-FIFO                 6929.5  6919.9  6959.2            0.00%   0.111   0.330    0.7341
+Learned-lr-l3-K16       6779.5  6757.3  6801.1            2.17%   0.111   0.343    0.7308
+Learned-g20-l3-K8       6816.2  6793.8  6845.9            1.64%   0.111   0.336    0.7279
