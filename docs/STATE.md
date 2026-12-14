@@ -4,17 +4,17 @@ Tier target: 2 (decide later; Tier 1 is the guaranteed minimum)
 Last completed unit: 8A - learned eviction, models and simulator (docs/checkpoints/phase-8a.md, tag phase-8a). Verdict: PASSED WITH NOTES; H1 answer negative (pool incomplete, object-count only, D-114)
 Current unit: 8B - learned eviction, export and Go integration (blueprint Phase 8 second half); started 2026-12-14, owner choices D-116
 Next unit: 9 - safety guard and fallback (needs owner approval after Unit 8B review)
-In progress: Unit 8B. Done [RAN-CC]: inc 1 model JSON export (18 frozen files, results/unit8b/models); inc 2 Go evaluator, Go = Python on 10,000+ rows per model (max rel. diff 1.8e-15); inc 3 Go feature state, exact parity on 39,994 rows; inc 4 Go learned policy + ByteObserver (D-117). STOPPED (R12): go test -race cannot start on this machine (ThreadSanitizer allocation error 87), also on unchanged packages such as internal/telemetry that passed in Unit 7; plain go test passes. Next: inc 5 node flag + agreement runs, inc 6 Go cost.
+In progress: Unit 8B. Done [RAN-CC]: inc 1 model JSON export (18 frozen files, results/unit8b/models); inc 2 Go evaluator, Go = Python on 10,000+ rows per model (max rel. diff 1.8e-15); inc 3 Go feature state, exact parity on 39,994 rows; inc 4 Go learned policy + ByteObserver (D-117), race tests pass in Docker (D-118). Next: inc 5 node -model flag + agreement runs, inc 6 Go cost.
 GitHub: remote origin https://github.com/tanmay2205/adaptive-cache (public), branch main. Rules (D-031): commit after every increment; push in batches when the assistant says a push is due; never force-push or rewrite history; if a push is rejected stop and paste the error; paper PDFs and long quotes are never committed; sign-in is done by the user in the browser
 Frozen documents: docs/protocol.md at tag protocol-v1 (any change is a DEVIATION, protocol Section 17). Interfaces frozen: none yet (blueprint 3.3 and 3.4 are the plan)
-Key decisions in force: Part 1D (D-001 to D-011) plus D-012 to D-116   Amendments in force: A1-A7, A9 autonomous mode (A8 PROPOSED, owner decides)
+Key decisions in force: Part 1D (D-001 to D-011) plus D-012 to D-118   Amendments in force: A1-A7, A9 autonomous mode (A8 PROPOSED, owner decides)
 Confirmed results (pointers): results/KEY_RESULTS.md R-601 to R-607, R-701 to R-704 and R-801 to R-809 (Unit 8A: H1 negative, cache-level arm, leakage repeat, test AUC, simulator cost, K sensitivity; Unit 7: overload drops, parity, L2 coverage, datasets; Unit 6: agreement 43/45, stability, stampede 50->1, latency baseline, delayed hits); Unit 5B golden 60/60 exact, docs/bottleneck-5b.md; Unit 2 workload properties 63/63; Unit 3 MRC + libCacheSim 180/180; Unit 4 SIEVE/S3-FIFO 36/36 exact, W-TinyLFU 29/36 (waived), headroom gate PROCEED with W2 caveat [RAN-CC]
 Protocol facts Unit 2 must follow: real traces R1 Twitter, R2 MSR Cambridge, R3 Tencent (reserve R4 to R6); subsampling = MurmurHash3 key hash, seed 0, power-of-two rate, cap 5,000,000 requests; floors 100,000 unique objects and 100-object cells; workloads W1 to W9 parameters fixed in Unit 2 before any policy runs; trace data never committed; licences re-read on download day
 Open problems:
  - DEBT (D-043, D-044, D-070): criterion-7 retry; redone check questions Q1 to Q3; Unit 1 learning notes; Unit 1 exam (pass mark 18/24); Unit 4 check questions. None is done
  - supplied papers Catcher+, RoCoCache, EdgeFlow, CXL-KV, UMap, STCR2025 not cited in the related-work draft; distributed-caching theme thin
  - 38 ASSUMPTION lines in protocol.md; thresholds 5%, 5%, 2%, 1% have no source (D-042)
- - race detector: works in any shell once C:\msys64\ucrt64\bin is on PATH (D-071)
+ - race detector: on Windows -race fails (ThreadSanitizer error 87, since 2026-12-14, cause unknown); race tests run in Docker golang:1.27 (D-118)
  - Docker's first command after idle failed twice, then worked (cause unconfirmed)
  - learning gap (D-027): taught in docs/learning/unit-5a-concepts.md (2026-12-09); understanding not yet checked
  - CRLF warnings (core.autocrlf=true): harmless so far; git checkout restores CRLF, run gofmt -w after it
@@ -29,4 +29,4 @@ Assumptions: shell is PowerShell; dates from Get-Date; fallback heuristic S3-FIF
 Environment: results/ENVIRONMENT.md (Date 2026-12-14, refreshed before the Unit 8A cost table), unchanged in Unit 1; Go 1.27.2, Python 3.13.7 (.venv), Docker 28.3.3
 Machine-local setup (not in repo): VS Code user setting terminal.integrated.env.windows; go env CC=C:\msys64\ucrt64\bin\gcc.exe
 Carry into Unit 2: docs/checkpoints/phase-1.md, this file, `git tag --list` output, protocol Sections 5 and 6, packet from `python tools/make_context_packet.py --unit 2`
-NEXT ACTION (single, concrete): owner decides how to handle the race-detector failure, then Unit 8B inc 5 (node -model flag and sim-vs-system agreement)
+NEXT ACTION (single, concrete): Unit 8B inc 5, node -model flag and sim-vs-system agreement for the learned policy

@@ -1,0 +1,25 @@
+go version go1.27.5 linux/amd64
+go: downloading github.com/HdrHistogram/hdrhistogram-go v1.4.0
+?   	github.com/tanmay2205/adaptive-cache/cache/cmd/backend	[no test files]
+ok  	github.com/tanmay2205/adaptive-cache/cache/cmd/hello	1.021s
+?   	github.com/tanmay2205/adaptive-cache/cache/cmd/loadgen	[no test files]
+?   	github.com/tanmay2205/adaptive-cache/cache/cmd/node	[no test files]
+ok  	github.com/tanmay2205/adaptive-cache/cache/internal/backend	1.029s
+ok  	github.com/tanmay2205/adaptive-cache/cache/internal/clock	1.124s
+ok  	github.com/tanmay2205/adaptive-cache/cache/internal/loadgen	4.292s
+ok  	github.com/tanmay2205/adaptive-cache/cache/internal/model	4.438s
+ok  	github.com/tanmay2205/adaptive-cache/cache/internal/policy	1.019s
+ok  	github.com/tanmay2205/adaptive-cache/cache/internal/policy/learned	1.333s
+ok  	github.com/tanmay2205/adaptive-cache/cache/internal/proccpu	1.620s
+ok  	github.com/tanmay2205/adaptive-cache/cache/internal/server	1.904s
+ok  	github.com/tanmay2205/adaptive-cache/cache/internal/singleflight	1.077s
+ok  	github.com/tanmay2205/adaptive-cache/cache/internal/store	5.592s
+ok  	github.com/tanmay2205/adaptive-cache/cache/internal/telemetry	1.046s
+=== RUN   TestConcurrentUseOfSharedClock
+--- PASS: TestConcurrentUseOfSharedClock (0.01s)
+=== RUN   TestConcurrentUseOfSharedClock
+--- PASS: TestConcurrentUseOfSharedClock (0.01s)
+=== RUN   TestConcurrentUseOfSharedClock
+--- PASS: TestConcurrentUseOfSharedClock (0.01s)
+PASS
+ok  	github.com/tanmay2205/adaptive-cache/cache/internal/policy/learned	1.052s

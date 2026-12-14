@@ -118,3 +118,31 @@ func TestSizeFeatureUsesStoredBytes(t *testing.T) {
 		t.Fatalf("size %v (want 7), count_w1 %v (want 2)", row[8], row[1])
 	}
 }
+
+// Several goroutines use one store: the shared Clock is touched from all
+// shards at once (run with -race; D-116).
+func TestConcurrentUseOfSharedClock(t *testing.T) {
+	f, clock := Factory(recency(t, 8, 500), 5)
+	s, err := store.New(store.Options{Shards: 8, Capacity: 8 * 30, NewPolicy: f})
+	if err != nil {
+		t.Fatal(err)
+	}
+	keys := trace(4000)
+	done := make(chan struct{})
+	for g := 0; g < 8; g++ {
+		go func(g int) {
+			defer func() { done <- struct{}{} }()
+			for i := g; i < len(keys); i += 8 {
+				if _, ok := s.Get(keys[i]); !ok {
+					_ = s.Set(keys[i], []byte("12345"), 0)
+				}
+			}
+		}(g)
+	}
+	for g := 0; g < 8; g++ {
+		<-done
+	}
+	if clock.Now() != int64(len(keys)) {
+		t.Fatalf("clock %d, want %d", clock.Now(), len(keys))
+	}
+}
