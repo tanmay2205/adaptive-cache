@@ -1,0 +1,28 @@
+=== RUN   TestEqualityWithPython
+    model_test.go:81: R1_cluster45_sampled__f0.01__g20-l3-K8 (gbdt, version c79be54d7a6a): 10200 rows, max relative difference 9.52e-16
+    model_test.go:81: R1_cluster45_sampled__f0.01__lr-l3-K16 (lr, version f20eceed034f): 10000 rows, max relative difference 1.78e-15
+    model_test.go:81: R1_cluster45_sampled__f0.1__g20-l3-K8 (gbdt, version 59df1c1b197a): 10200 rows, max relative difference 5.57e-16
+    model_test.go:81: R1_cluster45_sampled__f0.1__lr-l3-K16 (lr, version 51ea4f52ed70): 10000 rows, max relative difference 2.48e-16
+    model_test.go:81: R1_cluster45_sampled__f0.4__g20-l3-K8 (gbdt, version 664a0b8cc943): 10200 rows, max relative difference 3.95e-16
+    model_test.go:81: R1_cluster45_sampled__f0.4__lr-l3-K16 (lr, version cc130939166b): 10000 rows, max relative difference 1.97e-16
+    model_test.go:81: W1_zipf_a1.0__f0.01__g20-l3-K8 (gbdt, version b234fd749b08): 10200 rows, max relative difference 6.83e-16
+    model_test.go:81: W1_zipf_a1.0__f0.01__lr-l3-K16 (lr, version fe750e0159e2): 10000 rows, max relative difference 7.17e-16
+    model_test.go:81: W1_zipf_a1.0__f0.1__g20-l3-K8 (gbdt, version 3fdb124082be): 10200 rows, max relative difference 6.11e-16
+    model_test.go:81: W1_zipf_a1.0__f0.1__lr-l3-K16 (lr, version 902ba9f86c18): 10000 rows, max relative difference 4.52e-16
+    model_test.go:81: W1_zipf_a1.0__f0.4__g20-l3-K8 (gbdt, version f6dd2a493281): 10200 rows, max relative difference 4.57e-16
+    model_test.go:81: W1_zipf_a1.0__f0.4__lr-l3-K16 (lr, version d31735bd9fd0): 10000 rows, max relative difference 3.86e-16
+    model_test.go:81: W4_scan__f0.01__g20-l3-K8 (gbdt, version 085016c18308): 10200 rows, max relative difference 4.14e-16
+    model_test.go:81: W4_scan__f0.01__lr-l3-K16 (lr, version 126adf578477): 10000 rows, max relative difference 1.87e-16
+    model_test.go:81: W4_scan__f0.1__g20-l3-K8 (gbdt, version a4528e0fa37b): 10200 rows, max relative difference 2.61e-16
+    model_test.go:81: W4_scan__f0.1__lr-l3-K16 (lr, version ec17b5cd684f): 10000 rows, max relative difference 4.51e-16
+    model_test.go:81: W4_scan__f0.4__g20-l3-K8 (gbdt, version 64252742cd4e): 10200 rows, max relative difference 5.06e-16
+    model_test.go:81: W4_scan__f0.4__lr-l3-K16 (lr, version c4f82a04d1b6): 10000 rows, max relative difference 1.22e-15
+--- PASS: TestEqualityWithPython (0.27s)
+=== RUN   TestLRByHand
+--- PASS: TestLRByHand (0.00s)
+=== RUN   TestTreeByHandIncludingEdgesAndNaN
+--- PASS: TestTreeByHandIncludingEdgesAndNaN (0.00s)
+=== RUN   TestRefusesBadFiles
+--- PASS: TestRefusesBadFiles (0.00s)
+PASS
+ok  	github.com/tanmay2205/adaptive-cache/cache/internal/model	0.479s
