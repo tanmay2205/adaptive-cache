@@ -15,6 +15,13 @@ into a scratch folder first and stopped through their process handles.
 trace, same capacity, warm-up 0.10) and checks protocol 11.2: the mean of the
 server repetitions must be within 0.5 percentage points of the simulator;
 the largest single-repetition difference is reported next to it.
+
+Learned policies (Unit 8B, D-116): give "Learned-lr" or "Learned-g20" as a
+policy. Each cell loads its frozen model file (results/unit8b/models,
+ml/export.py) in both the node (-policy Learned -model F -seed REP) and the
+simulator (sim/policies/learned.py with the same file). Both sample at
+random, so the simulator value is the mean over seeds 1-5 (protocol 10) and
+the check is statistical (A4, protocol 11.2).
 """
 from __future__ import annotations
 
@@ -33,6 +40,18 @@ SIZES = (0.01, 0.10, 0.40)          # protocol 8, system sizes
 SHARDS = 16                          # D-082
 TOLERANCE_PP = 0.5                   # protocol 11.2
 REPS = 5
+LEARNED = {"Learned-lr": "lr-l3-K16", "Learned-g20": "g20-l3-K8"}   # D-112, D-116
+MODELS = "results/unit8b/models"
+SIM_SEEDS = (1, 2, 3, 4, 5)
+
+
+def model_file(workload: str, frac: float, pol: str) -> str:
+    return os.path.join(MODELS, f"{workload.removesuffix('_seed0')}__f{frac}__{LEARNED[pol]}.json")
+
+
+def row_policy(pol: str) -> str:
+    """Policy name written in result rows (the simulator's name)."""
+    return f"Learned-{LEARNED[pol]}" if pol in LEARNED else pol
 
 
 def build(bin_dir: str) -> dict[str, str]:
@@ -83,7 +102,7 @@ def stop(p: subprocess.Popen) -> None:
         p.wait(10)
 
 
-def start_node(exe, bport: int, pol: str, cap: int, log) -> tuple[int, subprocess.Popen]:
+def start_node(exe, bport: int, pol: str, cap: int, log, extra: list[str] = ()) -> tuple[int, subprocess.Popen]:
     """Start a node on a free port. Windows sometimes refuses a port that was
     just reported free ("forbidden by its access permissions", D-092), so try
     a fresh port up to 5 times."""
@@ -93,7 +112,7 @@ def start_node(exe, bport: int, pol: str, cap: int, log) -> tuple[int, subproces
             return nport, start([exe["node"], "-addr", f"127.0.0.1:{nport}",
                                  "-backend", f"http://127.0.0.1:{bport}",
                                  "-policy", pol, "-capacity", str(cap), "-mode", "items",
-                                 "-shards", str(SHARDS), "-sweep", "0"],
+                                 "-shards", str(SHARDS), "-sweep", "0", *extra],
                                 f"http://127.0.0.1:{nport}/metrics", log)
         except RuntimeError:
             if attempt == 4:
@@ -111,13 +130,16 @@ def _one(exe, bport, tp, name, frac, cap, pol, rep, part, log_path) -> float:
     Each replay logs to its own file next to its part: parallel appends to one
     shared log lost lines on Windows (first full run)."""
     with open(part + ".log", "a", encoding="utf-8") as log:
-        nport, node = start_node(exe, bport, pol, cap, log)
+        extra = []
+        if pol in LEARNED:
+            extra = ["-model", model_file(name, frac, pol), "-seed", str(rep)]
+        nport, node = start_node(exe, bport, "Learned" if pol in LEARNED else pol, cap, log, extra)
         t0 = time.time()
         try:
             subprocess.run([exe["loadgen"], "-node", f"http://127.0.0.1:{nport}",
                             "-trace", tp, "-mode", "replay", "-warmup", "0.1",
                             "-experiment", "AGREE", "-workload", name,
-                            "-policy", pol, "-frac", str(frac), "-out", part + ".tmp",
+                            "-policy", row_policy(pol), "-frac", str(frac), "-out", part + ".tmp",
                             "-notes", f"rep={rep};capacity={cap};shards={SHARDS}"],
                            check=True, stdout=log, stderr=subprocess.STDOUT)
             os.replace(part + ".tmp", part)
@@ -183,6 +205,18 @@ def compare_cells(raw: str, trace_dirs: list[str], out: str) -> int:
     from sim.runner import load_trace, run as sim_run
     makers = {"FIFO": lambda c: FIFO(), "LRU": lambda c: LRU(), "LFU": lambda c: LFU(),
               "SIEVE": lambda c: SIEVE(), "S3-FIFO": lambda c: S3FIFO(c)}
+    from ml.export import load_model
+    from sim.policies.learned import Learned
+
+    def learned_hr(trace, cap, wl, frac, pol) -> list[float]:
+        spec = {v: k for k, v in LEARNED.items()}[pol.removeprefix("Learned-")]
+        scorer, d = load_model(model_file(wl, float(frac), spec))
+        out = []
+        for seed in SIM_SEEDS:
+            res = sim_run(trace, Learned(trace, cap, scorer, K=d["K"], seed=seed, switch_at=d["switch_at"],
+                                         window=d["window_W"], name=pol), cap)
+            out.append(res.hits / res.requests)
+        return out
     cells: dict[tuple, list[float]] = {}
     caps: dict[tuple, int] = {}
     for r in csv.DictReader(open(raw, encoding="utf-8")):
@@ -205,8 +239,12 @@ def compare_cells(raw: str, trace_dirs: list[str], out: str) -> int:
                     raise SystemExit(f"trace {wl}: found {len(found)} of {paths}")
                 loaded[wl] = load_trace(found[0])
             cap = caps[(wl, frac, pol)]
-            res = sim_run(loaded[wl], makers[pol](cap), cap)
-            sim_hr = res.hits / res.requests
+            if pol.startswith("Learned-"):
+                sims = learned_hr(loaded[wl], cap, wl, frac, pol)
+                sim_hr = sum(sims) / len(sims)
+            else:
+                res = sim_run(loaded[wl], makers[pol](cap), cap)
+                sim_hr = res.hits / res.requests
             mean = sum(hrs) / len(hrs)
             diff = 100 * (mean - sim_hr)
             mx = max(abs(100 * (h - sim_hr)) for h in hrs)
