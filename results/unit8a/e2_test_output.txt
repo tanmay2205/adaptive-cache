@@ -70,3 +70,181 @@ Traceback (most recent call last):
 concurrent.futures.process.BrokenProcessPool: A process in the process pool was terminated abruptly while the future was running or pending.
 === restart Fri Dec 11 08:04:48 IST 2026 with 4 workers (previous run: BrokenProcessPool after 54 jobs)
 jobs to run: 24
+=== resume Sat Dec 12 21:39:34 IST 2026 with 4 workers (owner: Resume runs)
+jobs to run: 24
+W7_session__f0.1__l3__lr: 15 rows, no_model=0, 282s
+W7_session__f0.05__l3__lr: 15 rows, no_model=0, 311s
+W7_session__f0.001__l3__lr: 15 rows, no_model=0, 341s
+W7_session__f0.01__l3__lr: 15 rows, no_model=0, 353s
+W7_session__f0.4__l3__lr: 15 rows, no_model=0, 182s
+W7_session__f0.2__l3__lr: 15 rows, no_model=0, 254s
+W8_sizecost__f0.001__l3__lr: 15 rows, no_model=0, 412s
+W8_sizecost__f0.01__l3__lr: 15 rows, no_model=0, 414s
+W8_sizecost__f0.05__l3__lr: 15 rows, no_model=0, 369s
+W8_sizecost__f0.1__l3__lr: 15 rows, no_model=0, 337s
+W8_sizecost__f0.4__l3__lr: 15 rows, no_model=0, 238s
+W8_sizecost__f0.2__l3__lr: 15 rows, no_model=0, 327s
+W9_session_sizecost__f0.001__l3__lr: 15 rows, no_model=0, 418s
+W9_session_sizecost__f0.01__l3__lr: 15 rows, no_model=0, 427s
+W9_session_sizecost__f0.05__l3__lr: 15 rows, no_model=0, 359s
+W9_session_sizecost__f0.1__l3__lr: 15 rows, no_model=0, 322s
+W9_session_sizecost__f0.4__l3__lr: 15 rows, no_model=0, 208s
+W9_session_sizecost__f0.2__l3__lr: 15 rows, no_model=0, 297s
+R1_cluster45_sampled.csv__f0.001__l3__lr: 15 rows, no_model=0, 574s
+R1_cluster45_sampled.csv__f0.01__l3__lr: 15 rows, no_model=0, 568s
+R1_cluster45_sampled.csv__f0.05__l3__lr: 15 rows, no_model=0, 520s
+R1_cluster45_sampled.csv__f0.1__l3__lr: 15 rows, no_model=0, 488s
+R1_cluster45_sampled.csv__f0.4__l3__lr: 15 rows, no_model=0, 388s
+R1_cluster45_sampled.csv__f0.2__l3__lr: 15 rows, no_model=0, 431s
+done in 2377s
+jobs to run: 78
+W1_zipf_a0.6__f0.1__l3__g20: 15 rows, no_model=0, 459s
+W1_zipf_a0.6__f0.05__l3__g20: 15 rows, no_model=0, 485s
+W1_zipf_a0.6__f0.001__l3__g20: 15 rows, no_model=0, 518s
+W1_zipf_a0.6__f0.01__l3__g20: 15 rows, no_model=0, 526s
+W1_zipf_a0.6__f0.4__l3__g20: 15 rows, no_model=0, 291s
+W1_zipf_a0.6__f0.2__l3__g20: 15 rows, no_model=0, 382s
+W1_zipf_a0.8__f0.01__l3__g20: 15 rows, no_model=0, 407s
+W1_zipf_a0.8__f0.001__l3__g20: 15 rows, no_model=0, 436s
+W1_zipf_a0.8__f0.05__l3__g20: 15 rows, no_model=0, 353s
+W1_zipf_a0.8__f0.1__l3__g20: 15 rows, no_model=0, 326s
+W1_zipf_a0.8__f0.4__l3__g20: 15 rows, no_model=0, 217s
+W1_zipf_a0.8__f0.2__l3__g20: 15 rows, no_model=0, 276s
+W1_zipf_a1.0__f0.05__l3__g20: 15 rows, no_model=0, 204s
+W1_zipf_a1.0__f0.1__l3__g20: 15 rows, no_model=0, 179s
+W1_zipf_a1.0__f0.01__l3__g20: 15 rows, no_model=0, 254s
+W1_zipf_a1.0__f0.001__l3__g20: 15 rows, no_model=0, 307s
+W1_zipf_a1.0__f0.4__l3__g20: 15 rows, no_model=0, 128s
+W1_zipf_a1.0__f0.2__l3__g20: 15 rows, no_model=0, 154s
+W1_zipf_a1.2__f0.01__l3__g20: 15 rows, no_model=0, 123s
+W1_zipf_a1.2__f0.001__l3__g20: 15 rows, no_model=0, 179s
+W1_zipf_a1.2__f0.05__l3__g20: 15 rows, no_model=0, 92s
+W1_zipf_a1.2__f0.1__l3__g20: 15 rows, no_model=0, 81s
+W1_zipf_a1.2__f0.2__l3__g20: 15 rows, no_model=0, 70s
+W1_zipf_a1.2__f0.4__l3__g20: 15 rows, no_model=0, 62s
+W2_uniform__f0.001__l3__g20: 15 rows, no_model=0, 492s
+W2_uniform__f0.01__l3__g20: 15 rows, no_model=0, 518s
+W2_uniform__f0.05__l3__g20: 15 rows, no_model=0, 512s
+W2_uniform__f0.1__l3__g20: 15 rows, no_model=0, 496s
+W2_uniform__f0.4__l3__g20: 15 rows, no_model=0, 370s
+W2_uniform__f0.2__l3__g20: 15 rows, no_model=0, 455s
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\process.py", line 254, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+  File "D:\Coding\adaptive-cache\sim\experiments\e2_learned.py", line 69, in run_job
+    run(replay, pol, cap, warmup=a / end, record=rec)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Coding\adaptive-cache\sim\runner.py", line 155, in run
+    record.append((t, hit, tuple(evicted)))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+MemoryError
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\Coding\adaptive-cache\sim\experiments\e2_learned.py", line 131, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "D:\Coding\adaptive-cache\sim\experiments\e2_learned.py", line 125, in main
+    print(fu.result(), flush=True)
+          ~~~~~~~~~^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+MemoryError
+=== restart Sun Dec 13 00:04:26 IST 2026 with 3 workers (previous run: MemoryError with 4 workers, 76/78 g20 done)
+jobs to run: 2
+W3_loop__f0.1__l3__g20: 15 rows, no_model=0, 170s
+W3_loop__f0.001__l3__g20: 15 rows, no_model=0, 438s
+done in 441s
+jobs to run: 39
+W1_zipf_a0.6__f0.4__l3__lr: 45 rows, no_model=0, 1627s
+W1_zipf_a0.6__f0.1__l3__lr: 45 rows, no_model=0, 2528s
+W1_zipf_a0.6__f0.01__l3__lr: 45 rows, no_model=0, 2901s
+W1_zipf_a0.8__f0.01__l3__lr: 45 rows, no_model=0, 2322s
+W1_zipf_a0.8__f0.4__l3__lr: 45 rows, no_model=0, 1171s
+W1_zipf_a0.8__f0.1__l3__lr: 45 rows, no_model=0, 1826s
+W1_zipf_a1.0__f0.4__l3__lr: 45 rows, no_model=0, 661s
+W1_zipf_a1.0__f0.1__l3__lr: 45 rows, no_model=0, 978s
+W1_zipf_a1.0__f0.01__l3__lr: 45 rows, no_model=0, 1341s
+W1_zipf_a1.2__f0.1__l3__lr: 45 rows, no_model=0, 386s
+W1_zipf_a1.2__f0.4__l3__lr: 45 rows, no_model=0, 273s
+W1_zipf_a1.2__f0.01__l3__lr: 45 rows, no_model=0, 576s
+=== restart Sun Dec 13 14:51:35 IST 2026 with 3 workers (previous run stopped with exit 4 and no traceback; 12/39 lr K-sweep jobs done)
+jobs to run: 27
+W2_uniform__f0.4__l3__lr: 45 rows, no_model=0, 1888s
+W2_uniform__f0.1__l3__lr: 45 rows, no_model=0, 2593s
+W2_uniform__f0.01__l3__lr: 45 rows, no_model=0, 2911s
+W3_loop__f0.1__l3__lr: 45 rows, no_model=0, 578s
+W3_loop__f0.4__l3__lr: 45 rows, no_model=0, 324s
+W4_scan__f0.1__l3__lr: 45 rows, no_model=0, 662s
+W3_loop__f0.01__l3__lr: 45 rows, no_model=0, 2402s
+W4_scan__f0.4__l3__lr: 45 rows, no_model=0, 1300s
+W4_scan__f0.01__l3__lr: 45 rows, no_model=0, 2316s
+W5_shift__f0.01__l3__lr: 45 rows, no_model=0, 1397s
+W5_shift__f0.1__l3__lr: 45 rows, no_model=0, 953s
+W5_shift__f0.4__l3__lr: 45 rows, no_model=0, 804s
+W6_burst__f0.4__l3__lr: 45 rows, no_model=0, 1013s
+W6_burst__f0.1__l3__lr: 45 rows, no_model=0, 1569s
+W6_burst__f0.01__l3__lr: 45 rows, no_model=0, 2078s
+W7_session__f0.4__l3__lr: 45 rows, no_model=0, 26441s
+W7_session__f0.1__l3__lr: 45 rows, no_model=0, 27107s
+W7_session__f0.01__l3__lr: 45 rows, no_model=0, 27543s
+W8_sizecost__f0.4__l3__lr: 45 rows, no_model=0, 1086s
+W8_sizecost__f0.01__l3__lr: 45 rows, no_model=0, 2123s
+W8_sizecost__f0.1__l3__lr: 45 rows, no_model=0, 1705s
+W9_session_sizecost__f0.4__l3__lr: 45 rows, no_model=0, 913s
+W9_session_sizecost__f0.1__l3__lr: 45 rows, no_model=0, 1606s
+W9_session_sizecost__f0.01__l3__lr: 45 rows, no_model=0, 2056s
+R1_cluster45_sampled.csv__f0.4__l3__lr: 45 rows, no_model=0, 1647s
+R1_cluster45_sampled.csv__f0.01__l3__lr: 45 rows, no_model=0, 2374s
+R1_cluster45_sampled.csv__f0.1__l3__lr: 45 rows, no_model=0, 1986s
+done in 39928s
+jobs to run: 39
+W1_zipf_a0.6__f0.4__l3__g20: 45 rows, no_model=0, 2052s
+W1_zipf_a0.6__f0.1__l3__g20: 45 rows, no_model=0, 3243s
+W1_zipf_a0.6__f0.01__l3__g20: 45 rows, no_model=0, 3792s
+W1_zipf_a0.8__f0.01__l3__g20: 45 rows, no_model=0, 2989s
+W1_zipf_a0.8__f0.4__l3__g20: 45 rows, no_model=0, 1426s
+W1_zipf_a0.8__f0.1__l3__g20: 45 rows, no_model=0, 2306s
+W1_zipf_a1.0__f0.4__l3__g20: 45 rows, no_model=0, 788s
+W1_zipf_a1.0__f0.1__l3__g20: 45 rows, no_model=0, 1208s
+W1_zipf_a1.0__f0.01__l3__g20: 45 rows, no_model=0, 1799s
+W1_zipf_a1.2__f0.1__l3__g20: 45 rows, no_model=0, 473s
+W1_zipf_a1.2__f0.01__l3__g20: 45 rows, no_model=0, 775s
+W1_zipf_a1.2__f0.4__l3__g20: 45 rows, no_model=0, 318s
+W2_uniform__f0.4__l3__g20: 45 rows, no_model=0, 2558s
+W2_uniform__f0.01__l3__g20: 45 rows, no_model=0, 3659s
+W2_uniform__f0.1__l3__g20: 45 rows, no_model=0, 3493s
+W3_loop__f0.4__l3__g20: 45 rows, no_model=0, 464s
+W3_loop__f0.1__l3__g20: 45 rows, no_model=0, 1004s
+W4_scan__f0.1__l3__g20: 45 rows, no_model=0, 914s
+W3_loop__f0.01__l3__g20: 45 rows, no_model=0, 3700s
+W4_scan__f0.4__l3__g20: 45 rows, no_model=0, 1905s
+W4_scan__f0.01__l3__g20: 45 rows, no_model=0, 3363s
+W5_shift__f0.01__l3__g20: 45 rows, no_model=0, 1871s
+W5_shift__f0.4__l3__g20: 45 rows, no_model=0, 1130s
+W5_shift__f0.1__l3__g20: 45 rows, no_model=0, 1340s
+W6_burst__f0.4__l3__g20: 45 rows, no_model=0, 1373s
+W6_burst__f0.1__l3__g20: 45 rows, no_model=0, 2175s
+W6_burst__f0.01__l3__g20: 45 rows, no_model=0, 2873s
+W7_session__f0.4__l3__g20: 45 rows, no_model=0, 1296s
+W7_session__f0.1__l3__g20: 45 rows, no_model=0, 2206s
+W7_session__f0.01__l3__g20: 45 rows, no_model=0, 2897s
+W8_sizecost__f0.4__l3__g20: 45 rows, no_model=0, 1464s
+W8_sizecost__f0.1__l3__g20: 45 rows, no_model=0, 2334s
+W8_sizecost__f0.01__l3__g20: 45 rows, no_model=0, 3083s
+W9_session_sizecost__f0.4__l3__g20: 45 rows, no_model=0, 1314s
+W9_session_sizecost__f0.01__l3__g20: 45 rows, no_model=0, 2929s
+W9_session_sizecost__f0.1__l3__g20: 45 rows, no_model=0, 2238s
+R1_cluster45_sampled.csv__f0.4__l3__g20: 45 rows, no_model=0, 2320s
+R1_cluster45_sampled.csv__f0.01__l3__g20: 45 rows, no_model=0, 3379s
+R1_cluster45_sampled.csv__f0.1__l3__g20: 45 rows, no_model=0, 2847s
+done in 27241s
