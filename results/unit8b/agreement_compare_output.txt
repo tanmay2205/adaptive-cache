@@ -1,0 +1,19 @@
+R1_cluster45_sampled 0.01 Learned-g20-l3-K8: sim 0.5721 server 0.5720 diff -0.006 pp ok
+R1_cluster45_sampled 0.01 Learned-lr-l3-K16: sim 0.5718 server 0.5718 diff -0.005 pp ok
+R1_cluster45_sampled 0.1 Learned-g20-l3-K8: sim 0.6314 server 0.6314 diff +0.003 pp ok
+R1_cluster45_sampled 0.1 Learned-lr-l3-K16: sim 0.6255 server 0.6255 diff -0.002 pp ok
+R1_cluster45_sampled 0.4 Learned-g20-l3-K8: sim 0.6763 server 0.6763 diff -0.002 pp ok
+R1_cluster45_sampled 0.4 Learned-lr-l3-K16: sim 0.6720 server 0.6720 diff +0.001 pp ok
+W1_zipf_a1.0_seed0 0.01 Learned-g20-l3-K8: sim 0.5819 server 0.5818 diff -0.005 pp ok
+W1_zipf_a1.0_seed0 0.01 Learned-lr-l3-K16: sim 0.5873 server 0.5872 diff -0.010 pp ok
+W1_zipf_a1.0_seed0 0.1 Learned-g20-l3-K8: sim 0.7279 server 0.7279 diff -0.001 pp ok
+W1_zipf_a1.0_seed0 0.1 Learned-lr-l3-K16: sim 0.7307 server 0.7308 diff +0.003 pp ok
+W1_zipf_a1.0_seed0 0.4 Learned-g20-l3-K8: sim 0.8088 server 0.8088 diff -0.002 pp ok
+W1_zipf_a1.0_seed0 0.4 Learned-lr-l3-K16: sim 0.8052 server 0.8052 diff -0.006 pp ok
+W4_scan_seed0 0.01 Learned-g20-l3-K8: sim 0.1674 server 0.1673 diff -0.003 pp ok
+W4_scan_seed0 0.01 Learned-lr-l3-K16: sim 0.1676 server 0.1678 diff +0.016 pp ok
+W4_scan_seed0 0.1 Learned-g20-l3-K8: sim 0.7826 server 0.7826 diff -0.003 pp ok
+W4_scan_seed0 0.1 Learned-lr-l3-K16: sim 0.7995 server 0.7995 diff +0.000 pp ok
+W4_scan_seed0 0.4 Learned-g20-l3-K8: sim 0.7697 server 0.7696 diff -0.005 pp ok
+W4_scan_seed0 0.4 Learned-lr-l3-K16: sim 0.6945 server 0.6943 diff -0.021 pp ok
+0 cell(s) outside 0.5 pp
