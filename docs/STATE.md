@@ -4,7 +4,7 @@ Tier target: 2 (decide later; Tier 1 is the guaranteed minimum)
 Last completed unit: 8A - learned eviction, models and simulator (docs/checkpoints/phase-8a.md, tag phase-8a). Verdict: PASSED WITH NOTES; H1 answer negative (pool incomplete, object-count only, D-114)
 Current unit: 8B - learned eviction, export and Go integration (blueprint Phase 8 second half); started 2026-12-14, owner choices D-116
 Next unit: 9 - safety guard and fallback (needs owner approval after Unit 8B review)
-In progress: Unit 8B inc 1 (model JSON export and Python loader). Plan D-116: export -> Go evaluator + 10,000-row equality test -> Go features + parity -> internal/policy/learned -> sim-vs-system agreement (R1, W1, W4 x 1/10/40%, 5 reps) -> Go cost (bench + node run, 5 reps)
+In progress: Unit 8B. Done [RAN-CC]: inc 1 model JSON export (18 frozen files, results/unit8b/models); inc 2 Go evaluator, Go = Python on 10,000+ rows per model (max rel. diff 1.8e-15); inc 3 Go feature state, exact parity on 39,994 rows; inc 4 Go learned policy + ByteObserver (D-117). STOPPED (R12): go test -race cannot start on this machine (ThreadSanitizer allocation error 87), also on unchanged packages such as internal/telemetry that passed in Unit 7; plain go test passes. Next: inc 5 node flag + agreement runs, inc 6 Go cost.
 GitHub: remote origin https://github.com/tanmay2205/adaptive-cache (public), branch main. Rules (D-031): commit after every increment; push in batches when the assistant says a push is due; never force-push or rewrite history; if a push is rejected stop and paste the error; paper PDFs and long quotes are never committed; sign-in is done by the user in the browser
 Frozen documents: docs/protocol.md at tag protocol-v1 (any change is a DEVIATION, protocol Section 17). Interfaces frozen: none yet (blueprint 3.3 and 3.4 are the plan)
 Key decisions in force: Part 1D (D-001 to D-011) plus D-012 to D-116   Amendments in force: A1-A7, A9 autonomous mode (A8 PROPOSED, owner decides)
@@ -29,4 +29,4 @@ Assumptions: shell is PowerShell; dates from Get-Date; fallback heuristic S3-FIF
 Environment: results/ENVIRONMENT.md (Date 2026-12-14, refreshed before the Unit 8A cost table), unchanged in Unit 1; Go 1.27.2, Python 3.13.7 (.venv), Docker 28.3.3
 Machine-local setup (not in repo): VS Code user setting terminal.integrated.env.windows; go env CC=C:\msys64\ucrt64\bin\gcc.exe
 Carry into Unit 2: docs/checkpoints/phase-1.md, this file, `git tag --list` output, protocol Sections 5 and 6, packet from `python tools/make_context_packet.py --unit 2`
-NEXT ACTION (single, concrete): Unit 8B inc 1, ml/export.py and the Python model-JSON loader with a test that the loaded scorer equals the trained one
+NEXT ACTION (single, concrete): owner decides how to handle the race-detector failure, then Unit 8B inc 5 (node -model flag and sim-vs-system agreement)
