@@ -148,7 +148,8 @@ def _one(exe, bport, tp, name, frac, cap, pol, rep, part, log_path) -> float:
         return time.time() - t0
 
 
-def run(traces: list[str], out: str, reps: int, policies, sizes, parallel: int = 1) -> None:
+def run(traces: list[str], out: str, reps: int, policies, sizes, parallel: int = 1,
+        interleave: bool = False) -> None:
     """Every trace x size x policy x repetition; `parallel` replays at a time
     (each in order on its own node; hit ratios do not depend on machine load).
     Each replay writes its own part file; finished parts are skipped on a
@@ -169,6 +170,8 @@ def run(traces: list[str], out: str, reps: int, policies, sizes, parallel: int =
                     part = os.path.join(parts_dir, f"{name}__{frac}__{pol}__{rep}.csv")
                     if not os.path.exists(part):
                         jobs.append((tp, name, frac, caps[frac], pol, rep, part))
+    if interleave:   # repetition-major order (A, B, C, A, B, C, ...) so drift does not favour a policy
+        jobs.sort(key=lambda j: (j[5], policies.index(j[4])))
     print(f"{len(jobs)} replays to run, {parallel} at a time", flush=True)
     with open(log_path, "a", encoding="utf-8") as log:
         bport = free_port()
@@ -267,13 +270,15 @@ def main(argv=None) -> int:
     r.add_argument("--policies", nargs="+", default=list(POLICIES))
     r.add_argument("--sizes", nargs="+", type=float, default=list(SIZES))
     r.add_argument("--parallel", type=int, default=1)
+    r.add_argument("--interleave", action="store_true",
+                   help="run repetition-major (policies alternate); for timing runs")
     c = sub.add_parser("compare")
     c.add_argument("--raw", required=True)
     c.add_argument("--trace-dir", nargs="+", required=True)
     c.add_argument("--out", required=True)
     a = ap.parse_args(argv)
     if a.cmd == "run":
-        run(a.traces, a.out, a.reps, a.policies, a.sizes, a.parallel)
+        run(a.traces, a.out, a.reps, a.policies, a.sizes, a.parallel, a.interleave)
         return 0
     return compare_cells(a.raw, a.trace_dir, a.out)
 
