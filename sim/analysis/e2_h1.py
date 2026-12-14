@@ -58,6 +58,36 @@ def value_on(base, learned, caps, w, pol, sizes, ref_fn) -> float | None:
     return float(np.mean(vals))
 
 
+def plot(pts: dict, hr: dict) -> None:
+    """Per-trace value (Form A against the best heuristic) for the three policies."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    pols = PRIMARIES + (P_CL,)
+    colors = ("#2a78d6", "#e8862a", "#7a7a7a")
+    y = np.arange(len(TRACES))
+    fig, ax = plt.subplots(figsize=(8, 6.5))
+    h = 0.26
+    for i, (p, c) in enumerate(zip(pols, colors)):
+        ax.barh(y + (i - 1) * h, [pts[(p, w)]["value"] * 100 for w in TRACES], height=h - 0.03,
+                color=c, label=p)
+    ax.axvline(0, color="#333", lw=1)
+    ax.axvline(2, color="#333", lw=0.8, ls="--")
+    ax.text(2.3, -0.6, "+2% (13.4/13.5)", fontsize=8, color="#333")
+    ax.set_yticks(y, [w + (" (control)" if w == CONTROL else "") for w in TRACES], fontsize=8)
+    ax.invert_yaxis()
+    ax.set_xlabel("Per-trace value: % fewer misses than the best heuristic (Form A, test window)")
+    ax.set_title("Unit 8A, simulator, object-count capacity, mean of seeds 1-5", fontsize=10)
+    ax.grid(axis="x", color="#ddd", lw=0.6)
+    ax.set_axisbelow(True)
+    for s in ("top", "right"):
+        ax.spines[s].set_visible(False)
+    ax.legend(fontsize=8, loc="lower left", frameon=False)
+    fig.tight_layout()
+    fig.savefig("results/unit8a/h1_per_trace.png", dpi=150)
+    plt.close(fig)
+
+
 def main() -> None:
     base_rows = load_rows(["results/unit8a/e2_baselines.csv"])
     base, caps = table(base_rows), capacity(base_rows)
@@ -245,6 +275,33 @@ def main() -> None:
             md.append(f"| {cfg} | {k} | {pct(pm)} | " + " | ".join(pct(vals[w]) for w in (CONTROL,) + REPORTED) + " |")
     md.append("")
     out["k_sweep"] = kout
+
+    # headroom: share of the best-heuristic-to-OPT gap closed (blueprint Phase 8, Phase 4 heat map)
+    md += ["## Headroom closed (blueprint Phase 8: did learning close any of the gap to OPT?)", "",
+           "Room = mean over sizes of (MR_best - MR_OPT) / MR_best on the test window (Unit 4 definition). "
+           "Closed = mean over sizes of (MR_best - MR_p) / (MR_best - MR_OPT), seed-mean MR_p; cells with "
+           "MR_best = MR_OPT are left out. Negative = the policy moved away from OPT.", "",
+           "| Trace | Room | " + " | ".join(f"Closed: {p}" for p in PRIMARIES + (P_CL,)) + " |",
+           "|---|---|" + "---|" * (len(PRIMARIES) + 1)]
+    hr = {}
+    for w in TRACES:
+        sizes = cells_of(base, caps, w, W)
+        room = float(np.mean([(best_heuristic(base[(w, f, W)])[1] - base[(w, f, W)]["OPT"][""])
+                              / best_heuristic(base[(w, f, W)])[1] for f in sizes]))
+        closed = {}
+        for p in PRIMARIES + (P_CL,):
+            v = []
+            for f in sizes:
+                b, o = best_heuristic(base[(w, f, W)])[1], base[(w, f, W)]["OPT"][""]
+                if b > o:
+                    v.append((b - float(np.mean(list(learned[(w, f, W)][p].values())))) / (b - o))
+            closed[p] = float(np.mean(v)) if v else math.nan
+        hr[w] = {"room": room, **closed}
+        md.append(f"| {w} | {pct(room)} | " + " | ".join(pct(closed[p]) for p in PRIMARIES + (P_CL,)) + " |")
+    md.append("")
+    out["headroom"] = hr
+    plot(pts, hr)
+    md += ["Figure: results/unit8a/h1_per_trace.png (per-trace values, all three policies).", ""]
 
     # verdict
     any_overall = any(ov[p]["helps_overall"] for p in PRIMARIES)

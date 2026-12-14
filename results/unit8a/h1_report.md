@@ -191,6 +191,28 @@ Mean over the pool of the per-trace value restricted to the three sizes. The pri
 | g20 | 32 | -6.78% | -0.07% | -3.73% | -1.49% | -3.73% |
 | g20 | 64 | -10.22% | -0.06% | -3.41% | -1.30% | -3.41% |
 
+## Headroom closed (blueprint Phase 8: did learning close any of the gap to OPT?)
+
+Room = mean over sizes of (MR_best - MR_OPT) / MR_best on the test window (Unit 4 definition). Closed = mean over sizes of (MR_best - MR_p) / (MR_best - MR_OPT), seed-mean MR_p; cells with MR_best = MR_OPT are left out. Negative = the policy moved away from OPT.
+
+| Trace | Room | Closed: Learned-lr-l3-K16 | Closed: Learned-g20-l3-K8 | Closed: CacheLevel-S3FIFO |
+|---|---|---|---|---|
+| W1_zipf_a0.6 | +27.22% | -11.19% | -12.94% | +0.08% |
+| W1_zipf_a0.8 | +24.47% | -19.38% | -15.47% | +2.16% |
+| W1_zipf_a1.0 | +20.63% | -11.06% | -20.32% | +1.11% |
+| W1_zipf_a1.2 | +19.91% | -11.64% | -20.58% | +0.76% |
+| W3_loop | +2.57% | -118.79% | -650.15% | -1104.49% |
+| W4_scan | +8.14% | -0.05% | -0.35% | -0.10% |
+| W5_shift | +23.80% | -9.87% | -5.39% | -15.03% |
+| W6_burst | +24.43% | -12.85% | -10.53% | +0.42% |
+| R1_cluster45_sampled | +17.65% | -1.73% | +7.28% | -1.22% |
+| W2_uniform | +29.12% | -0.19% | -0.19% | -0.14% |
+| W7_session | +27.28% | -5.32% | -17.98% | +2.90% |
+| W8_sizecost | +24.42% | -19.13% | -16.11% | +2.55% |
+| W9_session_sizecost | +27.28% | -5.29% | -17.98% | +2.90% |
+
+Figure: results/unit8a/h1_per_trace.png (per-trace values, all three policies).
+
 ## Rule outcome (mechanical, before interpretation)
 
 H1 not supported: no trace outside W2 meets 13.5 for either primary (H1 part (a)), and neither primary meets 13.4 on the pool.

@@ -239,6 +239,86 @@
       "W9_session_sizecost": -0.03412421462516114
     }
   },
+  "headroom": {
+    "W1_zipf_a0.6": {
+      "room": 0.272194490613753,
+      "Learned-lr-l3-K16": -0.11187803269947434,
+      "Learned-g20-l3-K8": -0.1293554326758147,
+      "CacheLevel-S3FIFO": 0.0007891309118764605
+    },
+    "W1_zipf_a0.8": {
+      "room": 0.2446804277512785,
+      "Learned-lr-l3-K16": -0.19380918797102056,
+      "Learned-g20-l3-K8": -0.15471396387585865,
+      "CacheLevel-S3FIFO": 0.02157076779417492
+    },
+    "W1_zipf_a1.0": {
+      "room": 0.20627185024980244,
+      "Learned-lr-l3-K16": -0.11057079917542406,
+      "Learned-g20-l3-K8": -0.20317166498470696,
+      "CacheLevel-S3FIFO": 0.011058862680448797
+    },
+    "W1_zipf_a1.2": {
+      "room": 0.1991475071478298,
+      "Learned-lr-l3-K16": -0.11638286813709538,
+      "Learned-g20-l3-K8": -0.20583042098608736,
+      "CacheLevel-S3FIFO": 0.00761609118250062
+    },
+    "W3_loop": {
+      "room": 0.02573951651773909,
+      "Learned-lr-l3-K16": -1.1879293815402256,
+      "Learned-g20-l3-K8": -6.501499401889921,
+      "CacheLevel-S3FIFO": -11.044906079473858
+    },
+    "W4_scan": {
+      "room": 0.08137294462102995,
+      "Learned-lr-l3-K16": -0.0005040252565648154,
+      "Learned-g20-l3-K8": -0.0034683592810225046,
+      "CacheLevel-S3FIFO": -0.0009529579616391114
+    },
+    "W5_shift": {
+      "room": 0.23797958024793794,
+      "Learned-lr-l3-K16": -0.09871895532045882,
+      "Learned-g20-l3-K8": -0.05393822623004029,
+      "CacheLevel-S3FIFO": -0.15028539917375136
+    },
+    "W6_burst": {
+      "room": 0.24426434048733445,
+      "Learned-lr-l3-K16": -0.12850052673954257,
+      "Learned-g20-l3-K8": -0.10525340116766363,
+      "CacheLevel-S3FIFO": 0.00423685433129086
+    },
+    "R1_cluster45_sampled": {
+      "room": 0.1765490849929364,
+      "Learned-lr-l3-K16": -0.01729807670427475,
+      "Learned-g20-l3-K8": 0.07276015794273422,
+      "CacheLevel-S3FIFO": -0.012190500606316726
+    },
+    "W2_uniform": {
+      "room": 0.291219386359199,
+      "Learned-lr-l3-K16": -0.0018952664733179107,
+      "Learned-g20-l3-K8": -0.0018956912550233444,
+      "CacheLevel-S3FIFO": -0.0013890828715424526
+    },
+    "W7_session": {
+      "room": 0.27281558198381584,
+      "Learned-lr-l3-K16": -0.053190547052569974,
+      "Learned-g20-l3-K8": -0.17977020707723212,
+      "CacheLevel-S3FIFO": 0.02902318042444178
+    },
+    "W8_sizecost": {
+      "room": 0.24419897790007905,
+      "Learned-lr-l3-K16": -0.19132942973020536,
+      "Learned-g20-l3-K8": -0.1610548595054801,
+      "CacheLevel-S3FIFO": 0.02551929335628759
+    },
+    "W9_session_sizecost": {
+      "room": 0.27281558198381584,
+      "Learned-lr-l3-K16": -0.052946002415714295,
+      "Learned-g20-l3-K8": -0.17977020707723212,
+      "CacheLevel-S3FIFO": 0.02902318042444178
+    }
+  },
   "verdict": "H1 not supported: no trace outside W2 meets 13.5 for either primary (H1 part (a)), and neither primary meets 13.4 on the pool.",
   "per_trace": {
     "Learned-lr-l3-K16|W1_zipf_a0.6": {
