@@ -96,7 +96,8 @@ def fit(df: pd.DataFrame, label: str, config: str) -> Model | None:
         def score(Xc: np.ndarray, w_eff=w_eff, b_eff=b_eff, miss_cols=miss_cols) -> np.ndarray:
             return _lr_transform(Xc, miss_cols) @ w_eff + b_eff
 
-        return Model(label, config, score, "lr", {"n_inputs": len(w_eff)})
+        return Model(label, config, score, "lr", {"n_inputs": len(w_eff), "weights": w_eff,
+                                                  "bias": b_eff, "missing_indicator_cols": miss_cols})
     params = dict(GBDT_CONFIGS[config], random_state=TRAIN_SEED, verbose=-1, n_jobs=1)
     if binary:
         m = lgb.LGBMClassifier(**params).fit(X, y)
@@ -111,6 +112,7 @@ def fit(df: pd.DataFrame, label: str, config: str) -> Model | None:
     gain = m.booster_.feature_importance(importance_type="gain")
     return Model(label, config, score, "gbdt",
                  {"depth": cf.depth, "nodes": len(cf.feat), "booster": m.booster_,
+                  "forest": cf, "negate": not binary,
                   "importance_gain": dict(zip(FEATURE_NAMES, map(float, gain)))})
 
 

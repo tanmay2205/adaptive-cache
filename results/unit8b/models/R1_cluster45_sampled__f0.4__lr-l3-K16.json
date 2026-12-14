@@ -1,0 +1,77 @@
+{
+ "format": "adaptive-cache-model/1",
+ "type": "lr",
+ "label": "l3",
+ "config": "lr",
+ "feature_names": [
+  "since_last",
+  "count_w1",
+  "count_w5",
+  "count_w15",
+  "gap1",
+  "gap2",
+  "gap3",
+  "gap_mean",
+  "size",
+  "age",
+  "miss_cost",
+  "last_prefetch"
+ ],
+ "missing_value": -1.0,
+ "scaler": null,
+ "K": 16,
+ "window_W": 1167576,
+ "switch_at": 1708132,
+ "trained_on": {
+  "trace": "R1_cluster45_sampled",
+  "trace_content_sha256": "bdd658dccecb3622991b23c3f8a143853a7204ac2e0cf19447258e2f239dcead",
+  "dataset_version": "a405db6f3ac9",
+  "capacity_frac": 0.4,
+  "capacity": 409936,
+  "segment": "train",
+  "time_range": [
+   341626,
+   1708132
+  ],
+  "n_requests": 3416264
+ },
+ "metrics": {
+  "train": {
+   "rows": 202488,
+   "auc": 0.6745628596141962
+  },
+  "val": {
+   "rows": 241600,
+   "auc": 0.6858988791578335
+  }
+ },
+ "code_commit": "b105347",
+ "lr": {
+  "weights": [
+   -0.16846472299267576,
+   0.31775073674992893,
+   0.1841806105814064,
+   0.18418061057546858,
+   0.031681686687128535,
+   0.032299800753042195,
+   0.03643653324842105,
+   -0.03019239996400239,
+   -0.007743799310892682,
+   0.16256589200421864,
+   -0.0,
+   -0.0,
+   0.14485799968982033,
+   0.24682135733094987,
+   0.27865989433672633,
+   0.14485799968256022
+  ],
+  "bias": -15.418412920166553,
+  "missing_indicator_features": [
+   4,
+   5,
+   6,
+   7
+  ]
+ },
+ "version": "cc130939166b"
+}
